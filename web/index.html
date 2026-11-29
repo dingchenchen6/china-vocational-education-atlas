@@ -170,12 +170,34 @@ ol.chain li { position: relative; background: var(--surface); border: 1px solid 
 ol.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); color: var(--muted) }
 ol.chain li:last-child { margin-right: 0; border-color: var(--vu) } ol.chain b { font-size: 13.5px } ol.chain span { font-size: 12px; color: var(--muted); line-height: 1.5 }
 @media (max-width: 760px) { ol.chain { grid-template-columns: minmax(0, 1fr); gap: 18px } ol.chain li { margin-right: 0 } ol.chain li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -19px; transform: none } }
+
+.lens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 6px 0 14px }
+.lens > div { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--sv); border-radius: 6px; padding: 10px 14px }
+.lens b { font-family: var(--display); font-size: 15px } .lens p { margin: 6px 0 0 !important; font-size: 13.5px; line-height: 1.7 !important }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 10px; margin-right: 4px; white-space: nowrap; border: 1px solid currentColor }
+.tag.no { color: var(--vu) } .tag.part { color: var(--hv) } .tag.ok { color: var(--tech) } .tag.info { color: var(--sv) }
+ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 6px 0 14px; display: grid; gap: 8px; max-width: 86ch }
+ol.steps li { counter-increment: st; display: grid; grid-template-columns: 30px 7.5em minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule) }
+ol.steps li::before { content: counter(st); font-family: var(--mono); color: var(--sv); font-size: 15px }
+ol.steps b { font-size: 14px } ol.steps span { font-size: 13.5px; line-height: 1.7; color: var(--ink) }
+.mcards { display: grid; gap: 14px; margin: 8px 0 14px }
+.mcard { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px }
+.mh { font-family: var(--display); font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 8px; margin-bottom: 8px }
+.mid { font-family: var(--mono); font-size: 12px; background: var(--sv); color: #fff; border-radius: 4px; padding: 1px 6px }
+.mfor { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--rule); border-radius: 10px; padding: 0 8px }
+.mcard dl { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 6px 12px; margin: 0 }
+.mcard dt { font-size: 12.5px; color: var(--muted); font-weight: 600 } .mcard dd { margin: 0; font-size: 13.5px; line-height: 1.7 }
+.eq { font-family: "Times New Roman", "STIX Two Text", var(--display), serif; font-size: 15px; background: var(--soft); border-radius: 4px; padding: 6px 10px; margin: 2px 0 6px; overflow-x: auto; white-space: nowrap }
+ul.principles { margin: 6px 0 12px; padding-left: 1.2em; display: grid; gap: 6px; max-width: 80ch } ul.principles li { font-size: 14px; line-height: 1.75 }
+table.hyp td:last-child, table.rob td:last-child { min-width: 13em } table.rob th:first-child, table.rob td:first-child { white-space: nowrap }
+@media (max-width: 760px) { .lens { grid-template-columns: minmax(0, 1fr) } .mcard dl { grid-template-columns: minmax(0, 1fr) } ol.steps li { grid-template-columns: 24px minmax(0, 1fr) } ol.steps li span { grid-column: 2 } }
 footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-width: 1200px; margin: 0 auto; padding-block: 22px 36px; font-size: 12.5px; color: var(--muted) }
 @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr) } .toc { display: none } .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) } .concl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 640px) { .kpis, .kpis4 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .abstract dl { grid-template-columns: minmax(0, 1fr) } .concl { grid-template-columns: minmax(0, 1fr) } .fl-arrow { display: none } .tb-meta { display: none } }
 .kpis .kpi { border-left: 0 !important; padding-left: 0 !important } .kpis .kpi + .kpi { padding-left: 12px !important; border-left: 1px solid var(--rule) !important }
 @media (max-width: 980px) { .kpis .kpi + .kpi { padding-left: 0 !important; border-left: 0 !important } .kpis .kpi { border-top: 1px solid var(--rule) } }
 </style>
+
 
 <div class="topbar"><div class="tb-in">
   <span class="brand">职教时空图谱</span>
@@ -193,7 +215,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-widt
     <h2 id="h-abs">摘要</h2>
     <dl>
       <dt>背景</dt><dd>2012 年以来，职业教育被定位为“与普通教育同等重要的教育类型”，同时学龄人口进入剧烈波动期。职业教育的规模与结构怎样变化，变化从何而来，差异由何决定，未来受何约束，仍缺少统一口径下的定量回答。</dd>
-      <dt>数据与方法</dt><dd>整合教育部统计公报与分省教育统计、国家统计局统计公报与统计年鉴、教育经费公告、质量年报、麦可思就业报告、农民工监测调查及河南省教育公报，协调 2021 年技工学校移出中职统计的口径断裂；综合运用分段回归、LMDI 分解、空间自相关、Theil 分解、σ/β 收敛、双向固定效应与方差分解、随机森林留一省交叉验证、Ward 聚类和队列情景推演。</dd>
+      <dt>数据与方法</dt><dd>整合教育部统计公报与分省教育统计、国家统计局统计公报与统计年鉴、教育经费公告、质量年报、麦可思就业报告、农民工监测调查及河南省教育公报，协调 2021 年技工学校移出中职统计的口径断裂；综合运用分段回归、LMDI 分解、空间自相关、Theil 分解、σ/β 收敛、双向固定效应与方差分解、随机森林留一省交叉验证、Ward 聚类和队列情景推演，并做 10 项稳健性检验。</dd>
       <dt>结果</dt><dd>（1）职教重心指数由 1.38 升至 1.53，2025 年高职招生首超中职；（2）2020–2025 年中职招生净减 118.6 万人，分流率效应（−190.0 万）远超人口效应（+71.4 万）；（3）职普比方差 59.8% 由省份制度独有解释，经济—人口变量仅 0.5%；（4）中职生均经费与普高之比由 1.00 降至 0.92，企业来源教师比例由 14.4% 降至 10.5%；（5）约一成学生未升入二年级，51.4% 的在校生位于设备与师资“双短板”省份；（6）职业本科占比 2.7%，距 10% 目标约 7 个百分点，高职起薪与农民工平均收入相当；（7）河南中职份额由 42.7% 降至 30.3%，2040 年初中毕业生仅为 2025 年的 34%。</dd>
       <dt>结论</dt><dd>中国职业教育正从“以中职为主体的分流体系”转向“以高职为重心的层级体系”。下一阶段应以质量与出口为治理目标，以财政和师资平等为制度底线，以出生队列为规划约束，并按省域模式分类施策。</dd>
     </dl>
@@ -215,7 +237,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-widt
   <div class="toc-title">目录</div>
   <ol>
     <li><a href="#s1">1 引言</a></li>
-    <li><a href="#s2">2 数据与方法</a></li>
+    <li><a href="#s2">2 数据与方法</a>
+      <ol><li><a href="#s2-3">2.3 数据处理流程</a></li><li><a href="#s2-5">2.5 统计建模与检验</a></li><li><a href="#s2-6">2.6 稳健性检验</a></li></ol></li>
     <li><a href="#s3">3 结果</a>
       <ol>
         <li><a href="#s3-1">3.1 时间演变</a></li><li><a href="#s3-2">3.2 空间格局</a></li><li><a href="#s3-3">3.3 驱动机制</a></li>
@@ -235,39 +258,95 @@ footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-widt
 
 <section id="s1">
   <h2>1 引言</h2>
-  <h3>1.1 研究背景</h3>
-  <p>职业教育同时承担教育公平、人力资本积累与产业技能供给三重功能。2014 年《关于加快发展现代职业教育的决定》、2019 年《国家职业教育改革实施方案》与高职扩招、2021 年《关于推动现代职业教育高质量发展的意见》、2022 年新修订《职业教育法》相继出台<a class="cite" href="#refs">[1–5]</a>。2022 年《中国职业教育发展白皮书》把职业教育定位为“与普通教育同等重要的教育类型”<a class="cite" href="#refs">[6]</a>，新法则以“因地制宜、统筹推进职业教育与普通教育协调发展”取代了此前“职普比大体相当”的刚性表述。</p>
-  <p>与此同时，学龄人口进入剧烈波动期：2012 年前后出生高峰的队列正在进入高中阶段，而 2017 年后出生人数持续下降，2025 年全国出生仅 792 万。职业教育要在“先挤后空”的人口周期中完成类型化转型。</p>
-  <h3>1.2 已有研究与不足</h3>
-  <p>经济学研究发现，中职在提升学生技能方面效果有限且辍学率较高<a class="cite" href="#refs">[7, 8]</a>，职业教育的早期就业优势可能在生命周期后段转为劣势<a class="cite" href="#refs">[9]</a>；社会学研究关注分流与社会再生产<a class="cite" href="#refs">[10–14]</a>；政治经济学从集体技能形成与制度演化讨论治理结构<a class="cite" href="#refs">[15, 16]</a>。已有研究的不足在于：统计口径断裂未被系统处理；中职招生变化的人口与分流来源没有被分解；省际差异的决定机制缺少可检验证据；教学过程与出口回报缺少与规模结构的联合分析。</p>
-  <h3>1.3 研究问题与贡献</h3>
-  <ol class="rq">
-    <li><b>时间</b>：规模、层级与职普结构怎样演变，变化来自人口还是分流？</li>
-    <li><b>空间</b>：省际差距在收敛还是发散，差距在区域之间还是区域内部？</li>
-    <li><b>机制</b>：职普结构由经济—产业基本面决定，还是由各省制度锚定？</li>
-    <li><b>过程与出口</b>：教学过程的短板在哪里，升学、就业与起薪如何？</li>
-    <li><b>未来与河南</b>：已出生队列给 2040 年前设定了怎样的边界，河南面临什么？</li>
-  </ol>
+
+  <h3>1.1 现实背景：从“层次”到“类型”的政策转向</h3>
+  <p>职业教育同时承担三重功能：为学龄人口提供义务教育后的分流与升学通道（教育公平），把劳动者从“普通劳动力”转化为“技术技能劳动力”（人力资本积累），并向产业持续输送一线技能人才（技能供给）。改革开放以来，中国长期把职业教育视为普通教育之外的“一个层次”，政策重心是规模扩张和“职普比大体相当”。2012 年以后，政策叙事逐步转向“类型教育”：职业教育被定位为与普通教育“同等重要”的独立教育类型，并开始向本科层次延伸。</p>
+  <div class="tablewrap"><table class="tbl">
+    <caption>表 1 | 2014–2022 年职业教育关键政策与对职普结构的含义</caption>
+    <thead><tr><th>年份</th><th>政策文件</th><th>核心表述</th><th>对职普结构的含义</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2014</td><td>国务院《关于加快发展现代职业教育的决定》<a class="cite" href="#refs">[1]</a></td><td>构建现代职业教育体系，中高职衔接</td><td>以中职为基础、高职为主体的体系框架</td></tr>
+      <tr><td class="mono">2019</td><td>国务院《国家职业教育改革实施方案》<a class="cite" href="#refs">[2]</a>；高职扩招</td><td>职业教育与普通教育是两种不同教育类型；“1+X”证书</td><td>高职规模快速扩张，中职向升学功能转变</td></tr>
+      <tr><td class="mono">2021</td><td>中办国办《关于推动现代职业教育高质量发展的意见》<a class="cite" href="#refs">[3]</a></td><td>因地制宜、统筹推进职普协调发展；职业本科招生不低于高职的 10%</td><td>不再强调全国统一的“大体相当”，比例决定权下沉</td></tr>
+      <tr><td class="mono">2022</td><td>新修订《职业教育法》施行<a class="cite" href="#refs">[4]</a>；《中国职业教育发展白皮书》<a class="cite" href="#refs">[6]</a></td><td>与普通教育具有同等重要地位</td><td>类型定位入法；各地可依实际确定职普结构</td></tr>
+      <tr><td class="mono">2022</td><td>中办国办《关于深化现代职业教育体系建设改革的意见》<a class="cite" href="#refs">[5]</a></td><td>省域现代职教体系新模式；产教融合共同体</td><td>以省为单位探索差异化路径</td></tr>
+    </tbody>
+  </table></div>
+  <p>政策转向与人口转变在同一时期叠加。2012 年前后出生高峰的队列（年出生约 1900 万）正在进入高中阶段，而 2017 年以后出生人数持续下降，2025 年全国出生仅 792 万。职业教育必须在“先挤后空”的人口周期中完成类型化转型，这使得“规模应该多大、结构应该怎样、资源应该投向哪里”成为亟需证据支撑的规划问题。</p>
+
+  <h3>1.2 理论视角</h3>
+  <p>本文从四个互补的理论视角理解职业教育的变化，并据此提出可检验的假设：</p>
+  <div class="lens">
+    <div><b>人力资本与教育回报</b><p>个体依据预期回报选择教育路径。若职业教育的起薪与晋升回报低于普通高中—本科路径，理性的家庭会减少对中职的需求。相关研究发现中职的技能增益有限，职业教育的早期就业优势可能在生命周期后段消失<a class="cite" href="#refs">[7–9]</a>。</p></div>
+    <div><b>教育分流与社会分层</b><p>分流制度既是“安全网”也是“分化器”<a class="cite" href="#refs">[10, 11]</a>。教育扩张时，优势群体率先占据新增的优质机会（最大化维持不平等，MMI），差异随后转向更隐蔽的“类型与质量”（有效维持不平等，EMI）<a class="cite" href="#refs">[12, 13]</a>；“差生上职校”的污名也影响家庭选择<a class="cite" href="#refs">[14]</a>。</p></div>
+    <div><b>集体技能形成与制度主义</b><p>职业教育的规模与结构由国家、地方、企业与学校之间的制度安排决定，并具有路径依赖<a class="cite" href="#refs">[15, 16]</a>。这意味着职普结构未必随产业结构自动调整，地方的招生、考试与财政制度可能更具决定性。</p></div>
+    <div><b>人口转变与教育规划</b><p>学龄人口规模决定了教育需求的上限。在出生人数剧烈波动时，按峰值规划会在峰后造成大量闲置，按存量规划又会在峰前出现学位紧张；高中阶段人力资本不足也被视为中等收入陷阱的风险之一<a class="cite" href="#refs">[17, 18]</a>。</p></div>
+  </div>
+
+  <h3>1.3 文献评述与研究缺口</h3>
+  <div class="tablewrap"><table class="tbl">
+    <caption>表 2 | 已有研究脉络与本文切入点</caption>
+    <thead><tr><th>研究脉络</th><th>代表研究</th><th>主要发现</th><th>尚待回答的问题</th></tr></thead>
+    <tbody>
+      <tr><td>职业教育的效果与回报</td><td>Loyalka 等<a class="cite" href="#refs">[7]</a>；Yi 等<a class="cite" href="#refs">[8]</a>；Hanushek 等<a class="cite" href="#refs">[9]</a></td><td>中职技能增益有限、辍学率高；回报存在生命周期差异</td><td>宏观层面的出口回报（升学、起薪）与规模结构变化如何关联</td></tr>
+      <tr><td>分流与社会分层</td><td>Shavit &amp; Müller<a class="cite" href="#refs">[10]</a>；Raftery &amp; Hout<a class="cite" href="#refs">[12]</a>；Lucas<a class="cite" href="#refs">[13]</a>；Ling<a class="cite" href="#refs">[14]</a></td><td>分流可能维持或强化不平等，职校存在污名化</td><td>普高扩张时期分流率下降的来源：人口还是行为</td></tr>
+      <tr><td>技能形成与治理</td><td>Busemeyer &amp; Trampusch<a class="cite" href="#refs">[15]</a>；Thelen<a class="cite" href="#refs">[16]</a></td><td>制度安排与路径依赖决定技能体系</td><td>中国省际职普结构由制度还是基本面决定，缺少可检验证据</td></tr>
+      <tr><td>人力资本与发展</td><td>Khor 等<a class="cite" href="#refs">[17]</a>；Li 等<a class="cite" href="#refs">[18]</a></td><td>高中阶段人力资本是长期增长的约束</td><td>出生队列约束下的职教规模与布局情景</td></tr>
+    </tbody>
+  </table></div>
+  <p>归纳起来，已有研究存在四点不足：（1）<b>口径问题</b>：2021 年起教育部中职统计不再包含技工学校，直接比较前后序列会高估中职收缩，现有讨论很少处理这一断裂；（2）<b>来源问题</b>：中职招生下降常被笼统归因于“生源减少”，人口与分流的贡献没有被精确分解；（3）<b>机制问题</b>：省际差异由经济—产业基本面还是由地方制度决定，缺少方差分解与样本外检验这类可证伪的证据；（4）<b>整合问题</b>：教学过程（师资、证书、流失、条件）、出口回报（升学、就业、起薪）与规模结构通常被分开研究。</p>
+
+  <h3>1.4 研究问题与研究假设</h3>
+  <p>本文回答五个研究问题，并将其转化为五个可检验假设。假设按“如果某种主流解释成立，数据应呈现什么模式”的方式表述，以便被数据否定：</p>
+  <div class="tablewrap"><table class="tbl hyp">
+    <caption>表 3 | 研究问题、研究假设与检验结果概览</caption>
+    <thead><tr><th>研究问题</th><th>可检验假设</th><th>检验方法</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>RQ1 时间：中职收缩从何而来</td><td>H1：中职招生下降主要由学龄人口减少驱动</td><td>LMDI 分解；分段回归</td><td><span class="tag no">不支持</span> 2020–2025 年分流率效应 −190 万，远超人口效应 +71 万</td></tr>
+      <tr><td>RQ2 空间：差距如何演化</td><td>H2：省际办学条件差距在收敛</td><td>σ/β 收敛；Theil 分解</td><td><span class="tag part">部分支持</span> 全国离散度下降主要由京沪驱动；其余 29 省基本稳定，师资差距扩大</td></tr>
+      <tr><td>RQ2 空间：是否集聚</td><td>H3：职普结构存在显著的空间集聚</td><td>Moran's I（两种权重）</td><td><span class="tag part">部分支持</span> Queen 权重不显著，k 近邻权重显著（I ≈ 0.23–0.26）</td></tr>
+      <tr><td>RQ3 机制：由什么决定</td><td>H4：职普比随经济发展与产业结构系统变化</td><td>双向 FE；方差分解；GAM；留一省 CV</td><td><span class="tag no">不支持</span> 协变量独有解释 0.5%，样本外 R² &lt; 0</td></tr>
+      <tr><td>RQ4 出口：回报如何</td><td>H5：职业教育的出口回报与普通高教接近</td><td>起薪、升学与目标差距的描述比较</td><td><span class="tag no">不支持</span> 高职起薪低于本科 29%，职业本科仅 2.7%</td></tr>
+      <tr><td>RQ5 未来与河南</td><td>（情景分析，不设假设）</td><td>出生与在校队列推演</td><td><span class="tag info">情景</span> 2027 年达峰，2040 年较峰值降约 60%；河南更陡</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.5 研究框架与边际贡献</h3>
   <figure class="fig">
     <div class="flow" aria-label="研究框架图">
       <div class="fl-col"><div class="fl-h">多源数据</div><div class="fl-b">统计公报 · 分省教育统计 · 统计年鉴 · 经费公告 · 质量年报 · 就业调查 · 河南公报</div></div>
       <div class="fl-arrow" aria-hidden="true">→</div>
-      <div class="fl-col"><div class="fl-h">口径协调与质控</div><div class="fl-b">技工学校双向协调 · OCR + 会计恒等式校验 · 与公报合计逐年核对</div></div>
+      <div class="fl-col"><div class="fl-h">处理与质控</div><div class="fl-b">口径协调 · OCR + 恒等式校验 · 合计核对 · 派生指标</div></div>
       <div class="fl-arrow" aria-hidden="true">→</div>
-      <div class="fl-col wide"><div class="fl-h">五类分析</div><div class="fl-b">时间（断点、LMDI）· 空间（Moran、Theil、收敛）· 机制（固定效应、方差分解、随机森林）· 过程与出口 · 队列推演与河南专题</div></div>
+      <div class="fl-col wide"><div class="fl-h">建模与检验（H1–H5）</div><div class="fl-b">断点 + LMDI（H1）· 收敛 + Theil（H2）· Moran（H3）· FE + 方差分解 + 随机森林（H4）· 出口比较（H5）· 10 项稳健性检验</div></div>
       <div class="fl-arrow" aria-hidden="true">→</div>
       <div class="fl-col"><div class="fl-h">结论与路径</div><div class="fl-b">八个命题 · 八条路径 · 河南路径</div></div>
     </div>
     <figcaption><b>图 0 | 研究框架。</b>概念示意图，不含数据。</figcaption>
   </figure>
-  <p>本文的贡献在于：构建跨 2021 年口径断裂的协调序列，并以 LMDI 对中职招生做精确的“人口—分流”分解；用方差分解与留一省交叉验证把“制度锚定”变为可检验命题；把教学过程、升学通道与起薪回报纳入同一框架；把出生与在校队列约束引入职业教育规划，并以河南为例做省级推演。</p>
+  <p>本文的边际贡献有四点：第一，构建跨 2021 年口径断裂的协调序列，并用无残差的 LMDI 分解把中职招生变化精确拆分为人口效应与分流率效应；第二，用方差分解与留一省交叉验证把“制度锚定”转化为可证伪的统计命题；第三，把教学过程、升学通道与起薪回报纳入同一分析框架，揭示“回报偏低—需求下降—投入不足—质量短板”的循环机制；第四，把出生与在校队列引入职业教育规划，给出全国与河南至 2040 年的情景边界。</p>
 </section>
 
 <section id="s2">
   <h2>2 数据与方法</h2>
-  <h3>2.1 数据来源</h3>
+
+  <h3>2.1 研究设计与分析单元</h3>
+  <p>本文是基于官方统计的观察性研究，以描述与探索性推断为主，不做因果识别。分析在三个层级展开：</p>
   <div class="tablewrap"><table class="tbl">
-    <caption>表 1 | 数据来源与用途</caption>
+    <caption>表 4 | 分析单元与样本</caption>
+    <thead><tr><th>层级</th><th>分析单元</th><th>样本量</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>全国</td><td>年份</td><td class="mono">2012–2025，n = 14</td><td>规模演变、断点、LMDI、财政与师资、出口</td></tr>
+      <tr><td>省级面板</td><td>省份 × 年份</td><td class="mono">31 × 8 = 248</td><td>空间格局、收敛、驱动机制、教学质量</td></tr>
+      <tr><td>省级截面</td><td>省份</td><td class="mono">n = 31</td><td>β 收敛、聚类、双短板</td></tr>
+      <tr><td>河南</td><td>年份</td><td class="mono">2017–2025，n = 9</td><td>河南专题与推演</td></tr>
+    </tbody>
+  </table></div>
+  <p>同一省份不同年份的观测并不独立，因此面板模型的标准误一律按省份聚类；全国序列样本量小（n = 14），断点检验的结论以效应量与置信区间为主，p 值仅作参考。</p>
+
+  <h3>2.2 数据来源</h3>
+  <div class="tablewrap"><table class="tbl">
+    <caption>表 5 | 数据来源与用途</caption>
     <thead><tr><th>来源</th><th>时段</th><th>用途</th></tr></thead>
     <tbody>
       <tr><td><a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/" target="_blank" rel="noopener">教育部 全国教育事业发展统计公报</a></td><td class="mono">2010–2025</td><td>全国规模、生师比、“双师型”、毛入学率、专升本、五年制贯通</td></tr>
@@ -280,23 +359,148 @@ footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-widt
       <tr><td><a href="https://jyt.henan.gov.cn/" target="_blank" rel="noopener">河南省教育事业发展统计公报</a>；<a href="https://tjj.henan.gov.cn/" target="_blank" rel="noopener">河南统计公报</a></td><td class="mono">2017–2025</td><td>河南专题</td></tr>
     </tbody>
   </table></div>
-  <h3>2.2 口径协调与质量控制</h3>
-  <p>2012–2020 年公报中的“中等职业教育”包含技工学校，2021 年起不含。本文构建“教育部口径”和“含技工口径”两套序列，技工学校数据取自《中国统计年鉴》。分省表为教育部口径，各年全国合计与公报一致。年鉴分地区表仅以图片发布，经 OCR 转录后逐行检验“三次产业之和 = GDP”，248 个省—年单元全部通过（其中 20 个人工核读）。</p>
-  <h3>2.3 指标与方法</h3>
+
+  <h3 id="s2-3">2.3 数据处理流程</h3>
+  <p>所有数据均从官方网页直接下载并保存原件，处理过程全部由脚本完成，人工干预只发生在 OCR 失败的少数单元格，并有记录可查。</p>
+  <ol class="steps">
+    <li><b>采集</b><span>用脚本遍历教育部“教育统计数据”栏目 2012–2024 年的目录页（约 1200 张表），按标题筛选出 13 类与职业教育相关的分省与全国表，下载 HTML 原件 94 张；同时下载 16 份教育部公报、12 份统计局公报、8 版年鉴图片表、6 份经费公告与河南 9 份教育公报。所有网址记录在 <span class="mono">raw/*/SOURCE_URLS.txt</span>。</span></li>
+    <li><b>解析</b><span>教育部表格为多级表头，编写通用解析器：以首列含“总计”的行为数据起点，把上方各行合并为列名，剔除英文译名与单位行，仅保留 31 个省级单位。列选择按表头关键词与位置规则完成（如“专科”须位于“招生数”与“在校生数”之间）。</span></li>
+    <li><b>年鉴图片表数字化</b><span>《中国统计年鉴》分地区表只以图片发布。用 Apple Vision OCR 识别，以省份名为行锚点重建表格，并采用四种策略（整图链式、整图锚定、左侧裁剪放大后链式与锚定）逐行尝试；每一行必须通过“第一产业 + 第二产业 + 第三产业 = GDP（误差 &lt; 0.4%）”才被接受。</span></li>
+    <li><b>口径协调</b><span>2012–2020 年公报的“中职”含技工学校，2021 年起不含。教育部口径 = 公报值 − 技工学校招生（2012–2020）；含技工口径 = 公报值 + 技工学校招生（2021–2024）；2025 年由统计局公报（含技工 526.5 万）与教育部公报（369.93 万）相减推得技工 156.6 万。</span></li>
+    <li><b>合并</b><span>以“省份 × 年份”为键合并教育表、GDP、人口与城镇化，形成 248 行 × 55 列的平衡面板；缺失值只来自结构性原因（职业本科 2021 年前未单列，年级巩固率在首年无法计算），不做插补。</span></li>
+    <li><b>派生指标</b><span>按表 7 的公式计算职普比、分流率、重心指数、生均设备、生师比、巩固率、获证率、教师结构等指标。</span></li>
+    <li><b>质量核对</b><span>每一步都与独立来源交叉核对（见表 6），脚本中以断言（assert）强制检查分解恒等式与合计一致性。</span></li>
+  </ol>
   <div class="tablewrap"><table class="tbl">
-    <caption>表 2 | 核心指标与分析方法</caption>
-    <thead><tr><th>维度</th><th>指标 / 方法</th><th>定义或要点</th></tr></thead>
+    <caption>表 6 | 数据质量核对结果</caption>
+    <thead><tr><th>检查项</th><th>方法</th><th>结果</th></tr></thead>
     <tbody>
-      <tr><td>结构</td><td>职普比；中职分流率</td><td>中职招生 /（中职 + 普高招生）；中职招生 / 初中毕业生</td></tr>
-      <tr><td>层级</td><td>重心指数</td><td>招生加权平均培养层级（1 中职，2 高职专科，3 职业本科）</td></tr>
-      <tr><td>条件与过程</td><td>生均设备、生师比、获证率、年级巩固率、教师职称学历</td><td>巩固率 = t 年二年级 / t−1 年一年级，为流失代理</td></tr>
-      <tr><td>时间</td><td>分段回归；LMDI-I 分解</td><td>ΔE = 队列效应 + 分流率效应，逐年精确</td></tr>
-      <tr><td>空间</td><td>Moran's I；Theil 分解；σ/β 收敛</td><td>Queen 邻接、999 次置换；四大区域分解；HC3 稳健标准误</td></tr>
-      <tr><td>机制</td><td>双向固定效应；方差分解；GAM；随机森林</td><td>省级聚类标准误；留一省交叉验证检验外推能力</td></tr>
-      <tr><td>类型与未来</td><td>Ward 聚类；队列情景推演</td><td>bootstrap Jaccard 稳定性；出生与在校队列推算至 2040 年</td></tr>
+      <tr><td>分省表合计与公报一致</td><td>31 省加总 vs 教育部公报</td><td>2017–2024 年中职招生、在校生全部一致（如 2024 年 418.33 万、1229.33 万）</td></tr>
+      <tr><td>GDP 转录准确</td><td>三次产业之和 = GDP</td><td>248/248 通过（OCR 直接通过 228，人工核读 20）</td></tr>
+      <tr><td>人口转录准确</td><td>全国 − 31 省合计 ≈ 现役军人</td><td>差值 199–232 万，年度间稳定</td></tr>
+      <tr><td>城镇化率转录</td><td>取值范围与年际平滑性</td><td>4 处丢失小数点（如 7351→73.51），对照原图还原</td></tr>
+      <tr><td>GDP 年际跳变</td><td>名义增速 −25%～+30% 的单元逐一核查</td><td>2019 年津、吉、滇等为第四次经济普查修订，保留</td></tr>
+      <tr><td>专业结构合计</td><td>各专业大类招生之和 vs 总计</td><td>中职 2017–2024、高职 2017–2022 完全一致</td></tr>
+      <tr><td>出生数重建</td><td>出生率 × 年均人口 vs 公报出生人口</td><td>2024 年 953.9 万 vs 公报 954 万</td></tr>
+      <tr><td>分解恒等式</td><td>LMDI 两效应之和 vs 净变化；Theil 区域间 + 区域内 vs 总体</td><td>全部精确成立（误差 &lt; 10<sup>−6</sup>）</td></tr>
     </tbody>
   </table></div>
+
+  <h3>2.4 指标定义</h3>
+  <div class="tablewrap"><table class="tbl">
+    <caption>表 7 | 核心指标及计算公式</caption>
+    <thead><tr><th>指标</th><th>公式</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>职普比（中职份额）</td><td class="mono">中职招生 ÷（中职招生 + 普高招生）</td><td>高中阶段新生中进入中职的比例</td></tr>
+      <tr><td>中职分流率</td><td class="mono">中职招生 ÷ 当年初中毕业生</td><td>初中毕业生流向中职的比例</td></tr>
+      <tr><td>重心指数</td><td class="mono">(1×中职 + 2×高职专科 + 3×职业本科) ÷ 三者招生之和</td><td>职业教育招生的平均培养层级</td></tr>
+      <tr><td>高职密度</td><td class="mono">高职（专科）在校生 ÷ 万人口</td><td>高职教育的人口相对规模</td></tr>
+      <tr><td>生均设备值</td><td class="mono">教学科研实习仪器设备资产值 ÷ 在校生</td><td>实训硬件条件</td></tr>
+      <tr><td>年级巩固率</td><td class="mono">t 年二年级在校生 ÷ (t−1) 年一年级在校生</td><td>流失的代理指标（含转学与学制差异）</td></tr>
+      <tr><td>财政平价比</td><td class="mono">中职生均一般公共预算教育经费 ÷ 普高</td><td>1 表示与普高持平</td></tr>
+      <tr><td>专升本比例</td><td class="mono">专科起点本科招生 ÷ 当年高职毕业生</td><td>高职毕业生升入本科的机会</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="s2-5">2.5 统计建模与检验</h3>
+  <p>下列九类方法分别对应研究问题与假设。每张卡片依次说明：要回答什么、模型怎么写、如何估计与检验、通俗地说它在做什么，以及本文的主要统计量。</p>
+  <div class="mcards">
+    <div class="mcard"><div class="mh"><span class="mid">M1</span>分段线性回归（结构断点）<span class="mfor">H1</span></div>
+      <dl><dt>问题</dt><dd>中职份额的下降速度是否在某些年份发生了突变？</dd>
+      <dt>模型</dt><dd><div class="eq">s<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub>t + δ<sub>1</sub>(t − ψ<sub>1</sub>)<sub>+</sub> + δ<sub>2</sub>(t − ψ<sub>2</sub>)<sub>+</sub> + ε<sub>t</sub></div>s<sub>t</sub> 为第 t 年中职份额，ψ 为待估断点，(x)<sub>+</sub> 表示 x 为正时取 x、否则取 0。</dd>
+      <dt>估计与检验</dt><dd>Muggeo 迭代算法<a class="cite" href="#refs">[19]</a>估计断点及其 95% 置信区间（200 次 bootstrap 重启）；先用 Davies 检验判断“斜率是否发生变化”。</dd>
+      <dt>通俗理解</dt><dd>用几段首尾相连的直线去拟合时间序列，让数据自己告诉我们“拐弯”发生在哪一年。</dd>
+      <dt>本文结果</dt><dd>Davies 检验 p = 0.003；断点 2014.6［2013.5, 2015.7］与 2021.8［2021.2, 2022.3］；三段斜率 −1.71、−0.13、−2.67 个百分点/年；调整 R² = 0.98。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M2</span>LMDI 指数分解<span class="mfor">H1</span></div>
+      <dl><dt>问题</dt><dd>中职招生的变化，有多少来自初中毕业生人数（人口），有多少来自升入中职的比例（分流）？</dd>
+      <dt>模型</dt><dd><div class="eq">E<sub>t</sub> = C<sub>t</sub> × r<sub>t</sub>　⇒　ΔE = L·ln(C<sub>t</sub>/C<sub>t−1</sub>) + L·ln(r<sub>t</sub>/r<sub>t−1</sub>)，　L = (E<sub>t</sub> − E<sub>t−1</sub>) / (ln E<sub>t</sub> − ln E<sub>t−1</sub>)</div>E 为中职招生，C 为初中毕业生，r 为分流率，L 为对数平均权重。</dd>
+      <dt>估计与检验</dt><dd>LMDI-I 方法<a class="cite" href="#refs">[20]</a>，逐年分解后按时段加总；脚本断言两项之和与净变化的误差小于 10<sup>−6</sup>。</dd>
+      <dt>通俗理解</dt><dd>把“招生少了多少人”精确拆成“毕业生少了”和“愿意去的比例低了”两块，两块相加正好等于总变化，没有说不清的剩余部分。</dd>
+      <dt>本文结果</dt><dd>2012–2016：人口 −104.4 万、分流 −56.8 万；2020–2025：人口 +71.4 万、分流 −190.0 万（教育部口径：+52.7 万、−167.3 万）。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M3</span>全局与局部空间自相关<span class="mfor">H3</span></div>
+      <dl><dt>问题</dt><dd>职业教育指标高（低）的省份是否倾向于相邻分布？</dd>
+      <dt>模型</dt><dd><div class="eq">I = (n / Σ<sub>i</sub>Σ<sub>j</sub>w<sub>ij</sub>) · Σ<sub>i</sub>Σ<sub>j</sub>w<sub>ij</sub>(x<sub>i</sub> − x̄)(x<sub>j</sub> − x̄) / Σ<sub>i</sub>(x<sub>i</sub> − x̄)<sup>2</sup></div>w<sub>ij</sub> 为空间权重（Queen 共边共点邻接，行标准化；海南与广东人为相连）。无空间相关时 E(I) = −1/(n−1) = −0.033。</dd>
+      <dt>估计与检验</dt><dd>999 次随机置换得到 p 值；局部指标 LISA 识别高—高、低—低集聚<a class="cite" href="#refs">[21]</a>；稳健性检验改用 k = 4 近邻权重。</dd>
+      <dt>通俗理解</dt><dd>把各省数值随机打乱 999 次，看真实地图的“邻里相似度”是否明显高于随机情况。</dd>
+      <dt>本文结果</dt><dd>Queen 权重下各指标 I 多在 0.15 以下（生师比 2017 年 0.30，p &lt; 0.01 为例外）；k 近邻权重下职普比 I = 0.23–0.26（p ≈ 0.01），结论对权重设定敏感。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M4</span>Theil 指数分解与 σ/β 收敛<span class="mfor">H2</span></div>
+      <dl><dt>问题</dt><dd>省际差距在扩大还是缩小？差距发生在四大区域之间还是区域内部？</dd>
+      <dt>模型</dt><dd><div class="eq">T = Σ<sub>i</sub> w<sub>i</sub>(x<sub>i</sub>/μ)ln(x<sub>i</sub>/μ) = T<sub>区域间</sub> + T<sub>区域内</sub>；　g<sub>i</sub> = α + β·ln x<sub>i,2017</sub> + ε<sub>i</sub></div>w 为人口权重；g 为 2017–2024 年年均对数增长率，β &lt; 0 表示落后省份追赶更快（β 收敛）。σ 收敛用变异系数（CV）刻画。</dd>
+      <dt>估计与检验</dt><dd>Theil 按 Shorrocks 可加分解<a class="cite" href="#refs">[22]</a>；β 收敛用 OLS 加 HC3 异方差稳健标准误<a class="cite" href="#refs">[23]</a>。</dd>
+      <dt>通俗理解</dt><dd>Theil 指数衡量“不平等程度”并能拆成“地区之间”与“地区内部”两部分；β 收敛检验“起点低的省份是不是长得更快”。</dd>
+      <dt>本文结果</dt><dd>区域内差距占 61%–83%；生均设备 Theil 0.221→0.301→0.162，β = −0.016（p = 0.071）。但剔除京沪后 Theil 为 0.055→0.075→0.062、β = −0.004（p = 0.82），说明全国“收敛”主要由京沪回落驱动。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M5</span>双向固定效应面板模型<span class="mfor">H4</span></div>
+      <dl><dt>问题</dt><dd>经济发展、产业结构、城镇化与学龄人口压力，与职普比、高职规模、办学条件有什么关系？省际差异（组间）与省内变化（组内）是否一致？</dd>
+      <dt>模型</dt><dd><div class="eq">y<sub>it</sub> = Σ<sub>k</sub>β<sub>k</sub>z<sub>k,it</sub> + α<sub>i</sub> + γ<sub>t</sub> + ε<sub>it</sub></div>y 为 logit(职普比)、ln(高职密度) 或 ln(生均设备)；z 为标准化后的四个协变量；α<sub>i</sub> 为省份固定效应，γ<sub>t</sub> 为年份固定效应。组间模型只含 γ<sub>t</sub>。</dd>
+      <dt>估计与检验</dt><dd>fixest 估计，标准误按省份聚类；24 个系数用 Holm 方法做多重比较校正；方差膨胀因子（VIF）检查共线性。</dd>
+      <dt>通俗理解</dt><dd>省份固定效应吸收了每个省“与生俱来”的特点，剩下的变化只看同一个省在不同年份之间：经济变好了，职普比会不会跟着变？</dd>
+      <dt>本文结果</dt><dd>职普比的组内 R² = 0.036，四个协变量均不显著；城镇化对高职密度 β = 0.56（SE 0.15，p = 0.001），对生均设备 β = 0.40（p = 0.016）；Holm 校正后仍显著的是“城镇化→高职密度”和“人均 GDP→生均设备（β = −0.17）”。VIF 为 1.1–4.4，无严重共线性。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M6</span>方差分解<span class="mfor">H4</span></div>
+      <dl><dt>问题</dt><dd>省际差异中，有多少能被经济—人口变量解释，有多少只能归因于“是哪个省”？</dd>
+      <dt>模型</dt><dd><div class="eq">独有(省份) = R²<sub>全模型</sub> − R²<sub>年份+协变量</sub>；独有(协变量) = R²<sub>全模型</sub> − R²<sub>年份+省份</sub></div>共享部分 = R²<sub>年份+协变量</sub> + R²<sub>年份+省份</sub> − R²<sub>年份</sub> − R²<sub>全模型</sub>。</dd>
+      <dt>估计与检验</dt><dd>四个嵌套 OLS 模型的 R² 相减（与生态学中的 varpart 思路一致）。</dd>
+      <dt>通俗理解</dt><dd>把“能解释的差异”像切蛋糕一样分给不同来源，看哪块最大。</dd>
+      <dt>本文结果</dt><dd>职普比：省份独有 59.8%、协变量独有 0.5%、共享 12.3%、年份 13.0%、残差 14.4%；剔除 4 个直辖市与西藏后省份独有仍为 53.3%。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M7</span>广义可加模型与随机森林<span class="mfor">H4</span></div>
+      <dl><dt>问题</dt><dd>关系是否存在非线性（如“倒 U 型”）？经济—人口变量能否预测一个从未见过的省份？</dd>
+      <dt>模型</dt><dd><div class="eq">logit(s<sub>it</sub>) = Σ<sub>k</sub>f<sub>k</sub>(x<sub>k,it</sub>) + γ<sub>t</sub> + u<sub>i</sub>，　u<sub>i</sub> ~ N(0, σ<sup>2</sup>)</div>f 为平滑函数（REML 估计<a class="cite" href="#refs">[24]</a>），u 为省份随机效应；随机森林以四个协变量与年份预测结果变量<a class="cite" href="#refs">[25, 26]</a>。</dd>
+      <dt>估计与检验</dt><dd>GAM 报告有效自由度（edf，≈1 表示线性）与 p 值；随机森林比较“随机 10 折”与“留一省”两种交叉验证的 R²，并计算置换重要性。</dd>
+      <dt>通俗理解</dt><dd>留一省交叉验证每次把一个省完全藏起来，只用其他 30 个省训练模型再去预测它；如果预测还不如直接猜平均值（R² &lt; 0），说明这个省的结构无法由经济变量推断。</dd>
+      <dt>本文结果</dt><dd>GAM 四个平滑项 edf ≈ 1、p &gt; 0.26，省份随机效应 edf = 27.3/30（p &lt; 0.001）；二次项检验“倒 U”p = 0.37，不支持。职普比随机 10 折 R² = 0.54、留一省 R² = −0.21～−0.24；生均设备分别为 0.85 与 0.65。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M8</span>层次聚类<span class="mfor">类型</span></div>
+      <dl><dt>问题</dt><dd>各省能否归纳为几种可识别的发展模式？</dd>
+      <dt>模型</dt><dd>九项指标 z 标准化后计算欧氏距离，Ward 最小方差法聚类。</dd>
+      <dt>估计与检验</dt><dd>比较 k = 2–7 的平均轮廓系数；对省份做 200 次 bootstrap 重抽样，计算各类的 Jaccard 相似度衡量稳定性。</dd>
+      <dt>通俗理解</dt><dd>把“各方面都相像”的省份归为一组，再反复重抽样看分组是否经得起扰动。</dd>
+      <dt>本文结果</dt><dd>轮廓系数 k = 2 时 0.38、k = 5 时 0.20（结构较弱，k = 2 仅分离京沪）；取 k = 5 以便政策沟通，Jaccard 0.66–0.91（&gt; 0.6 通常视为可接受）。</dd></dl></div>
+
+    <div class="mcard"><div class="mh"><span class="mid">M9</span>队列情景推演<span class="mfor">RQ5</span></div>
+      <dl><dt>问题</dt><dd>已经出生的人口，会让 2026–2043 年进入高中阶段和高职的人数怎样变化？</dd>
+      <dt>模型</dt><dd><div class="eq">初中毕业生<sub>t</sub> = k × 出生<sub>t−15</sub>；中职招生<sub>t</sub> = 初中毕业生<sub>t</sub> × 升学率 × 份额<sub>t</sub>；高职招生<sub>t</sub> = m × 出生<sub>t−18</sub></div>k 取 2021–2025 年均值 1.036（区间 0.837–1.083），升学率取 2025 年 0.929，m 取 2025 年 0.346；份额设 S1–S3 三种情景。河南依次用初中在校、小学在校与出生三种队列。</dd>
+      <dt>估计与检验</dt><dd>以 2016–2025 年 k 的历史范围给出不确定性区间；与公报出生数核对重建精度。</dd>
+      <dt>通俗理解</dt><dd>15 年后读高中的孩子今天已经出生，只需把出生人数按历史比例“推”到对应年份。</dd>
+      <dt>本文结果</dt><dd>高中阶段入学人口 2027 年约 1899 万，2040 年约 762 万；k 由 2012 年 0.82 升至 2025 年 1.08，反映早期出生漏报与修订，区间据此给出。</dd></dl></div>
+  </div>
+
+  <h3 id="s2-6">2.6 稳健性检验</h3>
+  <p>为检验结论是否依赖特定的分析选择，本文做了 10 项稳健性检验与诊断：</p>
+  <div class="tablewrap"><table class="tbl rob">
+    <caption>表 8 | 稳健性检验与模型诊断</caption>
+    <thead><tr><th>编号</th><th>改变了什么</th><th>结果</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>断点回归改用教育部口径</td><td>断点 2017.5［2016.3, 2018.7］与 2021.6［2021.1, 2022.1］；Davies p = 0.001</td><td><span class="tag ok">2021 年断点稳健</span> 第一个断点依赖口径</td></tr>
+      <tr><td>R2</td><td>LMDI 改用教育部口径</td><td>2020–2025：人口 +52.7 万，分流 −167.3 万</td><td><span class="tag ok">稳健</span></td></tr>
+      <tr><td>R3</td><td>空间权重改为 k = 4 近邻</td><td>职普比 I = 0.23–0.26（p ≈ 0.01）；Queen 下 0.12–0.14（p &gt; 0.07）</td><td><span class="tag part">敏感</span> 职普比存在中等程度的近邻相似</td></tr>
+      <tr><td>R4</td><td>协变量滞后一期；加入区域 × 年份固定效应</td><td>职普比三种设定均无显著协变量；城镇化对高职密度 β = 0.56/0.46/0.71</td><td><span class="tag ok">稳健</span></td></tr>
+      <tr><td>R5</td><td>剔除 4 个直辖市与西藏</td><td>省份独有解释 53.3%（全样本 59.8%），协变量独有 0.6%</td><td><span class="tag ok">稳健</span></td></tr>
+      <tr><td>R6</td><td>检验固定效应残差的空间自相关</td><td>2024 年残差 Moran's I：−0.03、−0.09、−0.01（p &gt; 0.39）</td><td><span class="tag ok">无残差空间相关</span> 推断未被空间依赖扭曲</td></tr>
+      <tr><td>R7</td><td>多重共线性诊断</td><td>VIF：人均 GDP 3.2、二产 1.1、城镇化 4.4、队列 2.0</td><td><span class="tag ok">可接受</span>（均 &lt; 5）</td></tr>
+      <tr><td>R8</td><td>Holm 多重比较校正（24 个系数）</td><td>原始 p &lt; 0.05 有 6 个，校正后保留 2 个</td><td><span class="tag part">部分保留</span> 次要系数应视为探索性</td></tr>
+      <tr><td>R9</td><td>随机 10 折 vs 留一省交叉验证</td><td>职普比 0.54 vs −0.21；生均设备 0.85 vs 0.65</td><td><span class="tag ok">支持制度锚定</span> 职普比的可预测性来自“认识这个省”</td></tr>
+      <tr><td>R10</td><td>β 收敛剔除京沪</td><td>β = −0.004（p = 0.82，n = 29）</td><td><span class="tag no">不稳健</span> 设备“收敛”主要由京沪驱动</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2.7 统计推断原则</h3>
+  <ul class="principles">
+    <li><b>效应量优先。</b>所有回归报告标准化系数及 95% 置信区间，p 值只作辅助；全国序列样本量小（n = 14），以效应方向和量级为主。</li>
+    <li><b>依赖结构。</b>面板模型的标准误按省份聚类，以容许同一省份不同年份的相关；空间自相关检验采用置换法，不依赖正态假设。</li>
+    <li><b>多重比较。</b>驱动模型共 24 个系数，报告 Holm 校正结果，未通过校正的系数只作探索性解读。</li>
+    <li><b>样本外检验。</b>用留一省交叉验证检验模型能否外推到未见过的省份，避免把“记住了某个省”误当成“解释了规律”。</li>
+    <li><b>探索性定位。</b>本文所有检验均为探索性，未经预注册；断点与政策节点的重合属于时序证据，不构成因果识别。</li>
+  </ul>
+
+  <h3>2.8 可复现性</h3>
+  <p>全部分析在 R 4.5（fixest、mgcv、ranger、spdep、segmented、sf）与 Python 3.9（pandas）中完成，随机种子固定（20261129）。原始文件、来源清单、人工核读记录、协调后的数据与代码均公开于 <a href="https://github.com/dingchenchen6/china-vocational-education-atlas" target="_blank" rel="noopener">GitHub 仓库</a>，运行 <span class="mono">run_all.sh</span> 可重现全部结果、图件与本网页。</p>
 </section>
+
 
 <section id="s3">
   <h2>3 结果</h2>
@@ -349,8 +553,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-widt
       </div>
       <figcaption><b>图 2 | 省际空间格局与收敛。</b>a，分省地图（可切换指标、年份与变化模式，底图审图号 GS(2024)0650，右下为南海诸岛，灰色为无数据）；b，五项指标的省际变异系数；c，人口加权 Theil 指数的四大区域分解。分省数据为教育部口径，不含技工学校。</figcaption>
     </figure>
-    <p><b>结果。</b>2024 年中职份额在 16.8%（甘肃）至 41.3%（青海）之间，高职密度在 35（西藏）至 182 人/万人（江西）之间，生均设备值北京是贵州的 15.9 倍。生均设备值的变异系数由 2020 年的 1.20 降至 2024 年的 0.78，Theil 指数由 0.301 降至 0.162；中职生师比的变异系数由 0.31 升至 0.43，高职密度的 Theil 指数由 0.020 升至 0.028。</p>
-    <p><b>解释。</b>全局 Moran's I 普遍低于 0.15，邻省之间几乎没有扩散；区域内差距占 61%–83%，“东中西”框架只能解释约四分之一。职业教育格局以省级行政单元为界分割：硬件在收敛，师资与高职规模在分化。</p>
+    <p><b>结果。</b>2024 年中职份额在 16.8%（甘肃）至 41.3%（青海）之间，高职密度在 35（西藏）至 182 人/万人（江西）之间，生均设备值北京是贵州的 15.9 倍。生均设备值的变异系数由 2020 年的 1.20 降至 2024 年的 0.78，Theil 指数由 0.301 降至 0.162，但剔除京沪后 Theil 仅由 0.055 变为 0.062，β 收敛也不再成立（β = −0.004，p = 0.82）；中职生师比的变异系数由 0.31 升至 0.43，高职密度的 Theil 指数由 0.020 升至 0.028。</p>
+    <p><b>解释。</b>Queen 邻接下全局 Moran's I 普遍低于 0.15，但改用 k 近邻权重后职普比呈中等程度的近邻相似（I ≈ 0.23–0.26），说明空间依赖较弱且对权重设定敏感；区域内差距占 61%–83%，“东中西”框架只能解释约四分之一。职业教育格局主要以省级行政单元为界分割：全国硬件差距的回落主要来自京沪，其余省份并未收敛，师资与高职规模在分化。</p>
   </section>
 
   <section id="s3-3" class="sub">
@@ -560,7 +764,9 @@ footer { border-top: 1px solid var(--rule); margin-top: 20px } .ft-in { max-widt
     <li>Anselin L. Local indicators of spatial association—LISA. <i>Geographical Analysis</i>, 1995, 27(2): 93–115. <a href="https://doi.org/10.1111/j.1538-4632.1995.tb00338.x" target="_blank" rel="noopener">doi</a></li>
     <li>Shorrocks A F. The class of additively decomposable inequality measures. <i>Econometrica</i>, 1980, 48(3): 613–625. <a href="https://doi.org/10.2307/1913126" target="_blank" rel="noopener">doi</a></li>
     <li>Barro R J, Sala-i-Martin X. Convergence. <i>Journal of Political Economy</i>, 1992, 100(2): 223–251. <a href="https://doi.org/10.1086/261816" target="_blank" rel="noopener">doi</a></li>
+    <li>Wood S N. Fast stable restricted maximum likelihood and marginal likelihood estimation of semiparametric generalized linear models. <i>Journal of the Royal Statistical Society Series B</i>, 2011, 73(1): 3–36. <a href="https://doi.org/10.1111/j.1467-9868.2010.00749.x" target="_blank" rel="noopener">doi</a></li>
     <li>Breiman L. Random forests. <i>Machine Learning</i>, 2001, 45(1): 5–32. <a href="https://doi.org/10.1023/A:1010933404324" target="_blank" rel="noopener">doi</a></li>
+    <li>Wright M N, Ziegler A. ranger: A fast implementation of random forests for high dimensional data in C++ and R. <i>Journal of Statistical Software</i>, 2017, 77(1): 1–17. <a href="https://doi.org/10.18637/jss.v077.i01" target="_blank" rel="noopener">doi</a></li>
   </ol>
   <p class="note">统计数据来源见表 1；全部来源网址存于仓库 <span class="mono">raw/*/SOURCE_URLS.txt</span>。</p>
 </section>
