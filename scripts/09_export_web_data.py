@@ -52,6 +52,7 @@ D = dict(
     henan_lmdi=R("henan_lmdi.csv")[["year", "cohort", "rate", "dE"]].round(3).to_dict("records"),
     henan_proj=R("henan_projection.csv").round(4).to_dict("records"),
     henan_summary=R("henan_summary.csv").round(4).to_dict("records")[0],
+    apprentice=R("apprenticeship.csv").round(4).to_dict("records"),
 )
 json.dump(D, open("web/data.json", "w"), ensure_ascii=False, separators=(",", ":"), allow_nan=False) if False else None
 txt = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("NaN", "null")

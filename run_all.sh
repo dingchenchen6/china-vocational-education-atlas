@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 python3 scripts/05_build_panel.py
 python3 scripts/06_parse_majors.py
+python3 scripts/11_apprenticeship.py
 Rscript R/01_national.R
 Rscript R/02_spatial.R
 Rscript R/03_drivers.R

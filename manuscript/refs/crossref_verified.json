@@ -254,5 +254,82 @@
   "page": "",
   "type": "book",
   "publisher": "OECD"
+ },
+ {
+  "doi": "10.3102/00346543045001089",
+  "authors": "Tinto V",
+  "year": 1975,
+  "title": "Dropout from Higher Education: A Theoretical Synthesis of Recent Research",
+  "journal": "Review of Educational Research",
+  "vol": "45",
+  "issue": "1",
+  "page": "89-125",
+  "type": "journal-article"
+ },
+ {
+  "doi": "10.1017/CBO9780511815355",
+  "authors": "Lave J, Wenger E",
+  "year": 1991,
+  "title": "Situated Learning",
+  "journal": "",
+  "vol": "",
+  "issue": "",
+  "page": "",
+  "type": "monograph"
+ },
+ {
+  "doi": "10.3102/0034654311404435",
+  "authors": "Akkerman SF, Bakker A",
+  "year": 2011,
+  "title": "Boundary Crossing and Boundary Objects",
+  "journal": "Review of Educational Research",
+  "vol": "81",
+  "issue": "2",
+  "page": "132-169",
+  "type": "journal-article"
+ },
+ {
+  "doi": "10.3102/00028312034001039",
+  "authors": "Labaree DF",
+  "year": 1997,
+  "title": "Public Goods, Private Goods: The American Struggle Over Educational                Goals",
+  "journal": "American Educational Research Journal",
+  "vol": "34",
+  "issue": "1",
+  "page": "39-81",
+  "type": "journal-article"
+ },
+ {
+  "doi": "10.1007/978-94-007-1954-5",
+  "authors": "Billett S",
+  "year": 2011,
+  "title": "Vocational Education",
+  "journal": "",
+  "vol": "",
+  "issue": "",
+  "page": "",
+  "type": "book"
+ },
+ {
+  "doi": "10.1080/13639080020028747",
+  "authors": "Engeström Y",
+  "year": 2001,
+  "title": "Expansive Learning at Work: Toward an activity theoretical reconceptualization",
+  "journal": "Journal of Education and Work",
+  "vol": "14",
+  "issue": "1",
+  "page": "133-156",
+  "type": "journal-article"
+ },
+ {
+  "doi": "10.3102/00346543074001059",
+  "authors": "Fredricks JA, Blumenfeld PC, Paris AH",
+  "year": 2004,
+  "title": "School Engagement: Potential of the Concept, State of the Evidence",
+  "journal": "Review of Educational Research",
+  "vol": "74",
+  "issue": "1",
+  "page": "59-109",
+  "type": "journal-article"
  }
 ]
