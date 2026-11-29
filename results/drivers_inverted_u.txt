@@ -1,0 +1,16 @@
+OLS estimation, Dep. Var.: y_vg
+Observations: 248
+Fixed-effects: year: 8
+Standard-errors: Clustered (region) 
+              Estimate Std. Error   t value Pr(>|t|)    
+lgdp          4.126392   4.165671  0.990571 0.329818    
+I(I(lgdp^2)) -0.170547   0.186044 -0.916703 0.366609    
+ind2         -0.000253   0.008175 -0.030934 0.975527    
+urban        -0.002663   0.005497 -0.484444 0.631589    
+cohort        0.043138   0.021356  2.019920 0.052401 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 0.240527     Adj. R2: 0.230883
+                 Within R2: 0.159257
+
+Turning point (元/人): 179421 

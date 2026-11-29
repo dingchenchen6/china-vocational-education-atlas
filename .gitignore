@@ -1,0 +1,13 @@
+# 临时与本地文件 / temp & local
+temp/
+.claude/
+.DS_Store
+*.Rhistory
+.Rproj.user/
+# 编译产物 / compiled binaries
+scripts/bin/
+# 非本项目目录 / not part of this project
+vocational_edu_agy_v1/
+# 已发布到 Artifact 的片段版 / artifact fragment (docs/index.html is the site)
+web/artifact.html
+web/src/template_v1.html

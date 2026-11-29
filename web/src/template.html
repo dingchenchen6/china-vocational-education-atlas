@@ -1,0 +1,860 @@
+<title>中国职业教育时空图谱</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="基于 2012–2025 年统计公报与分省面板的中国职业教育时空格局、驱动机制、结构性矛盾与发展路径交互图谱">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: 一份可交互的“统计年鉴式”研究报告——左对齐长栏 + 图表面板；数字用等宽字体，结论句用宋体粗体。 */
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --ink: #17212b; --muted: #5a6673; --rule: #d9e0e7; --soft: #eef2f6;
+  --sv: #2166ac; --tech: #009e73; --hv: #d55e00; --vu: #b2182b; --extra: #7b4fb8; --gh: #8a9099;
+  --pos: #b2182b; --neg: #2166ac; --mid: #f2f2f0;
+  --display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --maxw: 1120px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141a; --surface: #161d25; --ink: #e5eaef; --muted: #9aa6b2; --rule: #2b3541; --soft: #1c2530;
+  --sv: #5ea3e4; --tech: #2fc49b; --hv: #f08b3d; --vu: #e5596a; --extra: #ad8fe6; --gh: #9aa3ad;
+  --pos: #e5596a; --neg: #5ea3e4; --mid: #2a3138; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #161d25; --ink: #e5eaef; --muted: #9aa6b2; --rule: #2b3541; --soft: #1c2530;
+  --sv: #5ea3e4; --tech: #2fc49b; --hv: #f08b3d; --vu: #e5596a; --extra: #ad8fe6; --gh: #9aa3ad;
+  --pos: #e5596a; --neg: #5ea3e4; --mid: #2a3138; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.wrap { max-width: var(--maxw); margin: 0 auto }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule) }
+nav.top .wrap { display: flex; gap: 4px 18px; flex-wrap: wrap; align-items: center; padding-block: 10px; font-size: 13px }
+nav.top .brand { font-family: var(--display); font-weight: 900; margin-right: auto; letter-spacing: .02em }
+nav.top .links { display: flex; gap: 4px 16px; flex-wrap: wrap }
+nav.top a { color: var(--muted); text-decoration: none } nav.top a:hover, nav.top a:focus-visible { color: var(--ink) }
+a { color: var(--sv) }
+:focus-visible { outline: 2px solid var(--sv); outline-offset: 2px }
+header.hero { padding-block: 48px 28px; display: grid; gap: 22px }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 5vw, 52px); line-height: 1.15; margin: 0; text-wrap: balance }
+h1 em { font-style: normal; color: var(--sv) } h1 em.b { color: var(--hv) }
+.lede { max-width: 66ch; font-size: 16.5px; color: var(--ink); margin: 0 }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule) }
+.kpi { padding: 14px 14px 14px 0; display: grid; gap: 2px; align-content: start }
+.kpi + .kpi { padding-left: 14px; border-left: 1px solid var(--rule) }
+.kpi b { font-family: var(--mono); font-weight: 500; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; font-variant-numeric: tabular-nums }
+.kpi span { font-size: 13px; color: var(--muted) }
+section { padding-block: 34px; border-top: 1px solid var(--rule) }
+h2 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3vw, 30px); margin: 0 0 6px; text-wrap: balance }
+h2 .num { font-family: var(--mono); font-weight: 400; font-size: .55em; color: var(--muted); margin-right: 10px; vertical-align: middle }
+h3 { font-size: 15px; margin: 0 0 4px; font-weight: 700 }
+.claim { font-family: var(--display); font-weight: 600; font-size: 18px; max-width: 62ch; margin: 4px 0 18px; color: var(--ink) }
+p.note, .cap { color: var(--muted); font-size: 13px; max-width: 75ch; margin: 6px 0 0 }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 14px 10px; min-width: 0 }
+.panel h3 small { font-weight: 400; color: var(--muted); margin-left: 6px }
+.chart { width: 100%; min-height: 240px; position: relative }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible }
+.chart text { fill: var(--muted); font-family: var(--body); font-size: 11px }
+.chart .axis line, .chart .grid line { stroke: var(--rule) } .chart .zero { stroke: var(--muted) }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 6px }
+.legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
+.legend i.sq { height: 10px; width: 10px; border-radius: 2px }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 10px; font-size: 13px }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden }
+.seg button { font: inherit; font-size: 12.5px; padding: 5px 10px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer }
+.seg button + button { border-left: 1px solid var(--rule) }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+select, input[type=range] { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px }
+input[type=range] { padding: 0; accent-color: var(--sv); width: 160px }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
+.map-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px }
+.rank { max-height: 470px; overflow-y: auto; font-size: 12.5px }
+.rank .r { display: grid; grid-template-columns: 56px minmax(0, 1fr) 64px; gap: 8px; align-items: center; padding: 2px 0 }
+.rank .bar { height: 9px; border-radius: 0 3px 3px 0; background: var(--sv) }
+.rank .r.on { background: var(--soft) }
+.map path.prov { stroke: var(--surface); stroke-width: .7; cursor: pointer; transition: opacity .15s }
+.map path.prov:hover, .map path.prov.on { stroke: var(--ink); stroke-width: 1.4 }
+.ramp { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted) }
+.ramp .bar { width: 160px; height: 10px; border-radius: 2px }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 7px 9px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 6px 20px rgba(0,0,0,.12); max-width: 260px }
+#tip b { font-weight: 700 } #tip .mono { font-size: 12px }
+.types { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px }
+.type { border-top: 4px solid var(--c); padding: 10px 2px 0; display: grid; gap: 4px; align-content: start }
+.type h3 { font-family: var(--display) } .type .who { font-size: 12.5px; color: var(--muted) } .type p { margin: 0; font-size: 13.5px }
+ul.paths { counter-reset: p; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px }
+ul.paths li { display: grid; gap: 4px; padding-left: 14px; border-left: 3px solid var(--sv) }
+ul.paths li b { font-family: var(--display) } ul.paths li span { font-size: 13.5px; color: var(--muted) }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.figs figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 8px }
+.figs img { width: 100%; height: auto; display: block; background: #fff; border-radius: 3px }
+.figs figcaption { font-size: 12.5px; color: var(--muted); padding: 6px 2px 0 }
+table.src { width: 100%; border-collapse: collapse; font-size: 13px }
+table.src th, table.src td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top }
+table.src th { font-weight: 700; border-bottom: 1.5px solid var(--ink) }
+.tablewrap { overflow-x: auto }
+footer { padding-block: 26px 40px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rule) }
+@media (max-width: 860px) {
+  .grid2, .grid3, .map-wrap, ul.paths { grid-template-columns: minmax(0, 1fr) }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .kpi:nth-child(3) { border-left: 0; padding-left: 0 } .kpi:nth-child(n+3) { border-top: 1px solid var(--rule) }
+  nav.top .links { display: none }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+<style>
+.kpis6 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.kpis6 .kpi:nth-child(4) { border-left: 0; padding-left: 0 } .kpis6 .kpi:nth-child(n+4) { border-top: 1px solid var(--rule) }
+.kpis4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.kpis4 .kpi b { font-size: clamp(22px, 2.8vw, 30px) }
+.text p { max-width: 68ch; margin: 0 0 10px } .text h3 { font-family: var(--display); font-size: 17px; margin-bottom: 8px }
+ul.qs { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px } ul.qs li { padding-left: 12px; border-left: 2px solid var(--rule) }
+.interp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 18px; border-top: 2px solid var(--ink) }
+.interp > div { padding: 12px 16px 4px 0 } .interp > div + div { padding-left: 16px; border-left: 1px solid var(--rule) }
+.interp h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); font-weight: 500 }
+.interp p { margin: 0; font-size: 14px; line-height: 1.75 }
+.concl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 20px }
+.concl > div { padding-top: 8px; border-top: 3px solid var(--sv) } .concl > div:nth-child(n+5) { border-top-color: var(--hv) }
+.concl b { font-family: var(--display); font-size: 16px } .concl p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted) }
+#t-hn td, #t-hn th { padding: 5px 8px }
+@media (max-width: 860px) {
+  .kpis6, .kpis4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .kpis6 .kpi, .kpis4 .kpi { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--rule) }
+  .interp, .concl { grid-template-columns: minmax(0, 1fr) } .interp > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule) }
+}
+</style>
+
+<nav class="top" aria-label="章节导航"><div class="wrap">
+  <span class="brand">职教时空图谱</span>
+  <span class="links">
+    <a href="#bg">背景</a><a href="#time">时间</a><a href="#space">空间</a><a href="#mech">机制</a><a href="#struct">结构</a><a href="#teach">教学</a><a href="#exit">出口</a><a href="#henan">河南</a><a href="#types">模式</a><a href="#future">人口</a><a href="#concl">结论</a><a href="#path">路径</a><a href="#figs">图件</a><a href="#data">数据</a>
+  </span>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">中国职业教育 · 2012–2025 · 31 省 × 8 年面板 · 河南专题</div>
+  <h1>重心<em>上移</em>，结构<em class="b">锚定</em>：<br>中国职业教育时空图谱</h1>
+  <p class="lede">中国职业教育在过去十余年完成了一次静悄悄的重构：中职收缩、高职扩张、职业本科起步，区域格局分化，人口周期逼近拐点。本页用官方统计公报、分省教育统计、统计年鉴、经费公告、质量年报与就业调查，回答五个问题：规模与结构怎样变化，省际差距怎样演化，职普结构由什么决定，学生“教得怎样、出路如何”，以及已出生人口给未来设定了怎样的边界。</p>
+  <div class="kpis kpis6" role="list">
+    <div class="kpi" role="listitem"><b>1.38→1.53</b><span>职教重心指数（2017→2025）；2025 年高职招生首超中职</span></div>
+    <div class="kpi" role="listitem"><b>−190 万</b><span>2020–2025 年分流率效应；同期人口效应 +71 万</span></div>
+    <div class="kpi" role="listitem"><b>59.8%</b><span>职普比方差由省份制度独有解释；经济变量仅 0.5%</span></div>
+    <div class="kpi" role="listitem"><b>51.4%</b><span>中职在校生所在省份处于设备与师资“双短板”</span></div>
+    <div class="kpi" role="listitem"><b>4683 元</b><span>2023 届高职起薪，与当年农民工月均收入（4780 元）相当</span></div>
+    <div class="kpi" role="listitem"><b>0.34</b><span>河南 2040 年初中毕业生为 2025 年的 34%（全国 48%）</span></div>
+  </div>
+</header>
+
+<section id="bg" aria-labelledby="h-bg">
+  <h2 id="h-bg"><span class="num">00</span>背景与问题</h2>
+  <div class="grid2 text">
+    <div>
+      <h3>为什么现在讨论职业教育</h3>
+      <p>职业教育同时承担教育公平、人力资本积累和产业技能供给三重功能。2012 年以来，国家把职业教育定位为“与普通教育同等重要的教育类型”，连续出台政策：2014 年《关于加快发展现代职业教育的决定》，2019 年“职教 20 条”与高职扩招，2021 年《关于推动现代职业教育高质量发展的意见》，2022 年新修订《职业教育法》施行。新法以“因地制宜、统筹推进职业教育与普通教育协调发展”取代了此前“职普比大体相当”的刚性表述。</p>
+      <p>与此同时，学龄人口进入剧烈波动期：2012 年前后出生高峰的队列正在进入高中阶段，而 2017 年后出生人数持续下降，2025 年全国出生仅 792 万。职业教育要在“先挤后空”的人口周期里完成类型化转型。</p>
+    </div>
+    <div>
+      <h3>本页回答的问题</h3>
+      <ul class="qs">
+        <li><b>时间</b>：规模、层级与职普结构怎样演变？变化来自人口还是分流？</li>
+        <li><b>空间</b>：省际差距在收敛还是发散？差距在区域之间还是区域内部？</li>
+        <li><b>机制</b>：职普结构由产业与经济基本面决定，还是由各省制度锚定？</li>
+        <li><b>教学与出口</b>：师资、证书、流失、条件短板在哪里？升学通道、就业与起薪如何？</li>
+        <li><b>河南</b>：人口第一大省的职业教育处于什么位置，面临怎样的人口断崖？</li>
+        <li><b>未来</b>：已出生队列约束下，2040 年前的情景与可行路径是什么？</li>
+      </ul>
+      <p class="note">口径说明：2021 年起教育部中职统计不含人社部门技工学校；本页同时给出“教育部口径”和“含技工口径”。分省分析为教育部口径。</p>
+    </div>
+  </div>
+</section>
+
+<section id="time" aria-labelledby="h-time">
+  <h2 id="h-time"><span class="num">01</span>时间：分化、断点与重心上移</h2>
+  <p class="claim">中职招生在 2020–2025 年净减 118.6 万人，原因是分流率下降，而非学龄人口减少。</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>招生规模<small>万人</small></h3>
+      <div class="controls"><span class="seg" role="group" aria-label="中职口径">
+        <button type="button" data-cal="both" aria-pressed="true">两种口径</button>
+        <button type="button" data-cal="moe" aria-pressed="false">教育部口径</button>
+        <button type="button" data-cal="incl" aria-pressed="false">含技工</button></span></div>
+      <div class="chart" id="c-enroll"></div>
+      <div class="legend" id="l-enroll"></div>
+    </div>
+    <div class="panel">
+      <h3>中职占高中阶段招生比例<small>分段回归断点 2014.6、2021.8</small></h3>
+      <div class="chart" id="c-share"></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>含技工口径</span><span><i style="background:var(--gh)"></i>教育部口径</span><span><i class="sq" style="background:color-mix(in srgb,var(--extra) 25%,transparent)"></i>断点 95% CI</span></div>
+    </div>
+    <div class="panel">
+      <h3>LMDI 分解：中职（含技工）招生年变化<small>万人</small></h3>
+      <div class="chart" id="c-lmdi"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--gh)"></i>队列规模效应</span><span><i class="sq" style="background:var(--sv)"></i>分流率效应</span><span><i class="sq" style="background:var(--ink);border-radius:50%"></i>净变化</span></div>
+    </div>
+    <div class="panel">
+      <h3>职教重心指数<small>1=中职，2=高职专科，3=职业本科</small></h3>
+      <div class="chart" id="c-gravity"></div>
+    </div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>中职（含技工）占高中阶段招生比例由 2012 年的 47.2% 降至 2025 年的 32.9%（教育部口径 25.6%），2021.8 年出现明显断点。2020–2025 年初中毕业生增加带来 +71.4 万人的潜在增量，分流率下降却带来 −190.0 万人。重心指数由 1.38 升至 1.53。</p></div>
+    <div><h4>解释</h4><p>2012–2016 年的下降主要来自学龄人口减少；2021 年后的下降发生在学龄人口增长期，与家庭对普高—本科路径的偏好、地方普高扩容和“协调发展”的政策表述同步。断点与政策节点在时间上重合，但这只是时序证据，不是因果识别。</p></div>
+    <div><h4>启示</h4><p>职业教育正在从“义务教育后的分流教育”转为“高等教育阶段的技术技能教育”。中职的功能应转向基础性、贯通性培养，政策评价不宜再以中职招生份额为单一目标。</p></div>
+  </div>
+</section>
+
+<section id="space" aria-labelledby="h-space">
+  <h2 id="h-space"><span class="num">02</span>空间：省际格局与变化</h2>
+  <p class="claim">31 个省份中有 28 个中职份额下降；差距的六成以上发生在四大区域内部。</p>
+  <div class="panel">
+    <div class="controls">
+      <label for="sel-ind">指标</label>
+      <select id="sel-ind">
+        <option value="vg_ratio_enroll">中职占高中阶段招生比例</option>
+        <option value="hv_per_10k">每万人高职（专科）在校生</option>
+        <option value="sv_equip_per_stu">中职生均教学仪器设备值（元）</option>
+        <option value="sv_stu_teacher">中职生师比</option>
+        <option value="ext_teacher_ratio">校外教师+行业导师 / 专任教师</option>
+      </select>
+      <label for="sel-year">年份 <span class="mono" id="yr-lab">2024</span></label>
+      <input type="range" id="sel-year" min="2017" max="2024" step="1" value="2024">
+      <span class="seg" role="group" aria-label="显示方式"><button type="button" data-mode="level" aria-pressed="true">水平值</button><button type="button" data-mode="change" aria-pressed="false">相对 2017 变化</button></span>
+    </div>
+    <div class="map-wrap">
+      <div><div class="map chart" id="map"></div><div class="ramp" id="ramp"></div></div>
+      <div class="rank" id="rank" aria-label="省份排序"></div>
+    </div>
+    <p class="cap">底图审图号 GS(2024)0650，右下为南海诸岛；灰色为港澳台（无数据）。点击省份或排序条可高亮。分省数据为教育部口径，不含技工学校；高职在校生按学校所在地统计。</p>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel"><h3>σ 收敛：省际变异系数</h3><div class="chart" id="c-sigma"></div><div class="legend" id="l-sigma"></div></div>
+    <div class="panel"><h3>Theil 分解：区域间与区域内<small>人口加权</small></h3>
+      <div class="controls"><span class="seg" role="group" aria-label="Theil 指标"><button type="button" data-th="sv_equip_per_stu" aria-pressed="true">中职生均设备</button><button type="button" data-th="hv_per_10k" aria-pressed="false">高职密度</button><button type="button" data-th="vg_ratio_enroll" aria-pressed="false">职普比</button></span></div>
+      <div class="chart" id="c-theil"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--vu)"></i>区域间</span><span><i class="sq" style="background:var(--gh)"></i>区域内</span></div></div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>2024 年中职份额在 16.8%（甘肃）至 41.3%（青海）之间；高职密度在 35（西藏）至 182 人/万人（江西）之间；生均设备值北京是贵州的 15.9 倍。设备差距在 2020 年后收敛，生师比差距和高职规模差距在扩大。</p></div>
+    <div><h4>解释</h4><p>全局 Moran's I 普遍低于 0.15，邻省之间几乎没有扩散效应；Theil 分解中区域内差距占 61%–83%。职业教育格局以省级行政单元为界分割，“东中西”框架只能解释约四分之一的差距。</p></div>
+    <div><h4>启示</h4><p>区域政策不能只按东中西分档。财政转移与质量评估应直接对准省内和省际的具体短板：生师比极端省份（贵州 43:1、青海 40:1）和设备低位省份（贵州、河南、云南）。</p></div>
+  </div>
+</section>
+
+<section id="mech" aria-labelledby="h-mech">
+  <h2 id="h-mech"><span class="num">03</span>机制：结构由制度锚定，条件随基本面变化</h2>
+  <p class="claim">职普比的省际差异主要来自各省固有的制度安排，产业结构与经济水平几乎没有独立解释力。</p>
+  <div class="grid2">
+    <div class="panel"><h3>方差分解<small>R² 各组成部分</small></h3><div class="chart" id="c-vp"></div><div class="legend" id="l-vp"></div>
+      <p class="cap">随机森林留一省外推 R²：职普比 −0.24，高职密度 0.23，生均设备 0.65。</p></div>
+    <div class="panel"><h3>标准化系数<small>95% CI，省级聚类稳健标准误</small></h3>
+      <div class="controls"><span class="seg" role="group" aria-label="结果变量"><button type="button" data-out="y_vg" aria-pressed="true">职普比</button><button type="button" data-out="y_hv" aria-pressed="false">高职密度</button><button type="button" data-out="y_eq" aria-pressed="false">生均设备</button></span></div>
+      <div class="chart" id="c-coef"></div>
+      <div class="legend"><span><i style="background:var(--sv)"></i>组间（年份 FE）</span><span><i style="background:var(--hv)"></i>组内（省份+年份 FE）</span><span>实心 = p &lt; 0.05</span></div></div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>职普比方差中省份固定效应独有部分占 59.8%，人均 GDP、产业结构、城镇化与学龄人口合计独有部分仅 0.5%；用其他 30 省的规律预测第 31 省，R² 为负。生均设备值则有 67.5% 由省份特征与基本面共同解释，外推 R² 达 0.65。</p></div>
+    <div><h4>解释</h4><p>各省招生计划、中考政策与普高建设的历史路径决定了职普格局，产业结构与职普比基本脱钩。这与新《职业教育法》把比例决定权下放、允许“因地制宜”的制度设计一致，也符合集体技能形成理论关于制度路径依赖的判断。</p></div>
+    <div><h4>启示</h4><p>仅靠“产业需要技能人才”的宏观论证改变不了职普结构，改革必须作用于招生、升学与考试制度本身；而办学条件的改善主要依赖财力，需要以转移支付补齐低收入省份。</p></div>
+  </div>
+</section>
+
+<section id="struct" aria-labelledby="h-struct">
+  <h2 id="h-struct"><span class="num">04</span>结构性矛盾</h2>
+  <p class="claim">“同等重要的教育类型”在财政与师资两个维度尚未兑现。</p>
+  <div class="grid3">
+    <div class="panel"><h3>财政平价比</h3><div class="chart" id="c-fiscal"></div><div class="legend"><span><i style="background:var(--sv)"></i>中职/普高</span><span><i style="background:var(--hv)"></i>中职/普通高校</span></div>
+      <p class="cap">生均一般公共预算教育经费之比；1 表示持平。</p></div>
+    <div class="panel"><h3>生师比</h3><div class="chart" id="c-st"></div><div class="legend"><span><i style="background:var(--sv)"></i>中职</span><span><i style="background:var(--hv)"></i>高职（专科）</span></div>
+      <p class="cap">阴影为 2019–2021 年高职扩招期，虚线为 18:1。</p></div>
+    <div class="panel"><h3>产教融合师资</h3><div class="chart" id="c-teach"></div><div class="legend"><span><i style="background:var(--extra)"></i>校外教师+行业导师/专任</span><span><i style="background:var(--tech)"></i>“双师型”占专业课教师</span></div></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <h3>专业结构调整<small>招生占比变化（百分点），右侧为招生增幅</small></h3>
+    <div class="controls"><span class="seg" role="group" aria-label="层次"><button type="button" data-maj="hv" aria-pressed="true">高职 2017→2022</button><button type="button" data-maj="sv" aria-pressed="false">中职 2021→2024</button></span></div>
+    <div class="chart" id="c-major"></div>
+    <div class="legend"><span><i class="sq" style="background:var(--tech)"></i>第一产业类</span><span><i class="sq" style="background:var(--sv)"></i>第二产业类</span><span><i class="sq" style="background:var(--extra)"></i>电子与信息类</span><span><i class="sq" style="background:var(--hv)"></i>其他第三产业类</span></div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>中职与普高的生均财政经费之比由 2017 年的 1.00 降至 2023 年的 0.92；高职扩招期生师比升至 20.3:1；企业来源教师比例由 14.4% 降至 10.5%，而“双师型”认定比例上升；中职教育与体育类招生降 47.5%、土木建筑类降 49.5%；技工学校份额升至 29.7%。</p></div>
+    <div><h4>解释</h4><p>财政投入的相对地位下降与“类型平等”定位相悖；“双师型”的提升更多来自既有教师的资格认定，企业人员进入学校任教的规模在收缩；专业结构对出生人口骤降、房地产下行这类“看得见的冲击”反应迅速，但第二产业类专业份额长期低于第二产业增加值占比。</p></div>
+    <div><h4>启示</h4><p>需要以制度形式确立中职生均拨款不低于普高；以税费抵扣与职称互认吸引企业人员任教；用就业与薪酬数据驱动专业设置；打通教育与人社两套体系的统计和资源。</p></div>
+  </div>
+</section>
+
+<section id="teach" aria-labelledby="h-teach">
+  <h2 id="h-teach"><span class="num">05</span>教育教学难点</h2>
+  <p class="claim">约一成中职学生没能升入二年级，一半学生在“双短板”省份就读，新进教师大量积压在职称体系之外。</p>
+  <div class="grid2">
+    <div class="panel"><h3>获证率与年级巩固率<small>全国中职</small></h3><div class="chart" id="c-quality"></div>
+      <div class="legend"><span><i style="background:var(--extra)"></i>毕业生获证率</span><span><i style="background:var(--sv)"></i>一→二年级巩固率</span><span><i style="background:var(--tech)"></i>二→三年级巩固率</span></div>
+      <p class="cap">灰底为 2021 年起改按“职业类证书”统计；巩固率 = t 年二年级 / t−1 年一年级，为流失代理指标。</p></div>
+    <div class="panel"><h3>专任教师结构<small>2017 与 2024</small></h3><div class="chart" id="c-tq"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--gh)"></i>2017</span><span><i class="sq" style="background:var(--sv)"></i>2024</span></div></div>
+    <div class="panel"><h3>各省一→二年级巩固率</h3>
+      <div class="controls"><label for="sel-ret">高亮省份</label><select id="sel-ret"></select></div>
+      <div class="chart" id="c-ret"></div><p class="cap">灰点为各省，黑线为 31 省中位数，红线为所选省份。</p></div>
+    <div class="panel"><h3>办学条件“双短板”（2024）</h3><div class="chart" id="c-dual"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--vu)"></i>双短板</span><span><i class="sq" style="background:var(--hv)"></i>设备短板</span><span><i class="sq" style="background:var(--extra)"></i>师资短板</span><span><i class="sq" style="background:var(--sv)"></i>相对充足</span><span>点大小 = 在校生</span></div></div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>毕业生获证率由 79.2% 降至 51.8%（2021 年口径调整）；一→二年级巩固率在 88%–91%；教师研究生比例由 7.6% 升至 10.1%，副高及以上职称由 25.4% 降至 23.4%，“未定职级”由 10.3% 升至 21.9%；11 个双短板省份合计 631.5 万在校生，占全国 51.4%。</p></div>
+    <div><h4>解释</h4><p>证书制度转轨期间，职业技能等级证书尚未补上原职业资格证书的覆盖面；学生学业基础薄弱、专业认同低与学校条件不足共同导致流失；教师队伍学历升级快于职业发展通道建设；条件短板集中在人口大省，全国平均值会低估多数学生面对的真实条件。</p></div>
+    <div><h4>启示</h4><p>把一年级巩固率纳入中职办学考核并建立学籍追踪；为新进教师设置企业实践与职称评聘的衔接通道；把“生均设备 + 生师比”的双短板省份作为中央财政优先支持对象；理顺“1+X”证书与毕业要求的衔接。</p></div>
+  </div>
+</section>
+
+<section id="exit" aria-labelledby="h-exit">
+  <h2 id="h-exit"><span class="num">06</span>升学、就业与收入</h2>
+  <p class="claim">“高就业率、中对口、低起薪”：高职起薪与农民工平均收入相当，职业本科离 10% 目标还差约 7 个百分点。</p>
+  <div class="grid2">
+    <div class="panel"><h3>初中后去向<small>占当年初中毕业生比例</small></h3><div class="chart" id="c-trans"></div>
+      <div class="legend"><span><i style="background:var(--gh)"></i>普高招生</span><span><i style="background:var(--tech)"></i>中职（含技工）招生</span></div></div>
+    <div class="panel"><h3>专升本比例<small>专科起点本科招生 / 当年高职毕业生</small></h3><div class="chart" id="c-zsb"></div></div>
+    <div class="panel"><h3>职业本科占高等职业教育招生</h3><div class="chart" id="c-vu"></div>
+      <p class="cap">红色虚线为 2021 年《关于推动现代职业教育高质量发展的意见》提出的 2025 年目标（不低于 10%）。</p></div>
+    <div class="panel"><h3>起薪与收入<small>元/月，名义值</small></h3><div class="chart" id="c-wage"></div>
+      <div class="legend"><span><i style="background:var(--hv)"></i>高职毕业生半年后月收入</span><span><i style="background:var(--sv)"></i>本科毕业生半年后月收入</span><span><i style="background:var(--gh)"></i>农民工月均收入（全体）</span></div>
+      <p class="cap">起薪来自麦可思抽样调查；农民工为国家统计局全体农民工月均收入，人群与职业阶段不同，仅作量级参照。</p></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>就业率、对口度与起薪分布<small>不同来源与口径，仅作量级比较</small></h3><div class="chart" id="c-emp"></div></div>
+  <div class="interp">
+    <div><h4>结果</h4><p>普高吸纳了新增学龄人口（占初中毕业生比例 50.9%→62.4%）；专升本比例 2021 年达 18.4% 后回落至 15.7%；职业本科占比 2.7%；中职就业率（含升学）96% 以上、高职 91% 以上，对口度约 71%–75%；2023 届高职起薪 4683 元，本科高出 29%，81.7% 的高职起薪低于 6000 元。</p></div>
+    <div><h4>解释</h4><p>高就业率主要反映“有工作”，对口度与起薪反映工作质量。在学历—收入梯度明显的劳动力市场中，高职起薪与非学历劳动力相当，家庭理性地选择普高—本科路径，分流率下降并不只是观念问题。</p></div>
+    <div><h4>启示</h4><p>提升吸引力的关键在出口：扩大职业本科与专业学位的上升通道，推动技能等级与薪酬挂钩，公开分专业就业与薪酬数据，让学生和家庭依据真实回报做选择。</p></div>
+  </div>
+</section>
+
+<section id="henan" aria-labelledby="h-henan">
+  <h2 id="h-henan"><span class="num">07</span>河南专题</h2>
+  <p class="claim">河南是全国问题的“放大样本”：最大的学龄人口、最薄的生均条件、最高的流失信号、最陡的人口断崖。</p>
+  <div class="kpis kpis4" role="list">
+    <div class="kpi" role="listitem"><b>42.7%→30.3%</b><span>河南中职（含技工）占高中阶段招生（2017→2025）</span></div>
+    <div class="kpi" role="listitem"><b>78.2%</b><span>2024 年中职一→二年级巩固率，全国倒数第二</span></div>
+    <div class="kpi" role="listitem"><b>5450 元</b><span>中职生均设备值，约为全国平均的 54%，倒数第二</span></div>
+    <div class="kpi" role="listitem"><b>170→57 万</b><span>初中毕业生：2027 年峰值→2040 年推演值</span></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3>中职份额：河南与全国<small>含技工口径</small></h3><div class="chart" id="c-hn-share"></div>
+      <div class="legend"><span><i style="background:var(--vu)"></i>河南</span><span><i style="background:var(--gh)"></i>全国</span></div></div>
+    <div class="panel"><h3>河南在 31 省中的百分位<small>0 = 最低，100% = 最高</small></h3><div class="chart" id="c-hn-rank"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--gh);border-radius:50%"></i>2018</span><span><i class="sq" style="background:var(--vu);border-radius:50%"></i>2024</span></div></div>
+    <div class="panel"><h3>河南 LMDI 分解<small>中职（含技工）招生年变化，万人</small></h3><div class="chart" id="c-hn-lmdi"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--gh)"></i>队列规模效应</span><span><i class="sq" style="background:var(--vu)"></i>分流率效应</span><span><i class="sq" style="background:var(--ink);border-radius:50%"></i>净变化</span></div></div>
+    <div class="panel"><h3>初中毕业生指数<small>2025 = 1</small></h3><div class="chart" id="c-hn-proj"></div>
+      <div class="legend"><span><i style="background:var(--vu)"></i>河南</span><span><i style="background:var(--gh)"></i>全国</span></div>
+      <p class="cap">河南推演：2026–28 年用初中在校队列，2029–34 年用小学在校队列，2035–40 年用出生队列（2020 年出生为推算值）。</p></div>
+    <div class="panel"><h3>河南高等教育招生<small>万人</small></h3><div class="chart" id="c-hn-he"></div>
+      <div class="legend"><span><i class="sq" style="background:var(--hv)"></i>高职（专科）</span><span><i class="sq" style="background:var(--sv)"></i>本科（普通+职业）</span></div></div>
+    <div class="panel"><h3>河南中职关键指标<small>与全国比较</small></h3><div class="tablewrap"><table class="src" id="t-hn"></table></div></div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>河南中职份额降幅（12.4 个百分点）大于全国（9.2），2018 年起低于全国；2017–2025 年人口效应 +12.3 万、分流率效应 −21.4 万；高职密度稳居全国前列，但生均设备与巩固率处于末位；初中毕业生 2027 年达峰后，2040 年仅为 2025 年的 34%。</p></div>
+    <div><h4>解释</h4><p>河南普高招生 8 年增长 42%，承接了人口增长和家庭升学需求；中职在校生规模大、校均规模高、投入相对不足，条件短板与流失信号叠加；2025 年出生 61.1 万（2019 年为 120 万），小学招生已下降 34.5%，人口断崖已经写入入学数据。</p></div>
+    <div><h4>启示</h4><p>河南应以 2027 年峰值为界：近期以集团化办学和共享实训基地补设备，不新建永久校舍；把一年级巩固率纳入县域考核并开展学籍核查；扩大职业本科布点，把高职规模优势转为层次优势；2033 年后推动县域中职向综合高中与技能培训中心转型。</p></div>
+  </div>
+</section>
+
+<section id="types" aria-labelledby="h-types">
+  <h2 id="h-types"><span class="num">08</span>五类省域模式</h2>
+  <p class="claim">九项指标的 Ward 聚类给出五种发展模式，各需不同的政策组合。</p>
+  <div class="panel"><div class="map chart" id="map-type" style="max-width:760px;margin:0 auto"></div></div>
+  <div class="types" id="type-cards"></div>
+  <p class="note">平均轮廓系数 0.20，bootstrap Jaccard 稳定性 0.66–0.91：省域差异更接近连续谱，类型用于政策沟通。</p>
+</section>
+
+<section id="future" aria-labelledby="h-future">
+  <h2 id="h-future"><span class="num">09</span>人口情景：先挤后空</h2>
+  <p class="claim">高中阶段入学人口约在 2027 年达峰，2040 年将比峰值少约六成。</p>
+  <div class="grid2">
+    <div class="panel"><h3>中职（含技工）招生情景<small>万人</small></h3>
+      <div class="controls" id="scn-ctl"></div>
+      <div class="chart" id="c-proj-sv"></div>
+      <p class="cap">初中毕业生 = 1.036 × 15 年前出生数；阴影为系数历史区间。情景分析，非预测。</p></div>
+    <div class="panel"><h3>高职（专科）招生情景<small>万人</small></h3>
+      <div class="chart" id="c-proj-hv"></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>观测</span><span><i style="background:var(--hv)"></i>H1 参与率维持 2025</span><span><i style="background:var(--extra)"></i>H2 参与率年增 1.5%（至 2035）</span></div></div>
+  </div>
+  <div class="interp">
+    <div><h4>结果</h4><p>高中阶段入学人口 2027 年约 1899 万，2040 年约 762 万；维持 2025 年职普份额时，中职招生由峰值约 624 万降至约 251 万；高职招生约 2030 年达峰（约 683 万），2043 年降至约 274 万。</p></div>
+    <div><h4>解释</h4><p>未来 15 年的学龄人口已经出生，这是职业教育规划中最确定的约束。2026–2032 年是学位紧张期，2033 年后进入学位过剩期，生源收缩型省份已提前进入这一阶段。</p></div>
+    <div><h4>启示</h4><p>按峰值扩建的永久学位将在 2033 年后闲置。应以集团化、共享化应对峰值，并提前规划学校向终身学习、社区教育与在职培训转型。</p></div>
+  </div>
+</section>
+
+<section id="concl" aria-labelledby="h-concl">
+  <h2 id="h-concl"><span class="num">10</span>结论与启示</h2>
+  <div class="concl">
+    <div><b>重心上移</b><p>职业教育正从“以中职为主体的分流体系”转为“以高职为重心的层级体系”。</p></div>
+    <div><b>逆人口退潮</b><p>2020 年后的中职收缩来自分流率下降，而非学龄人口减少。</p></div>
+    <div><b>制度锚定</b><p>职普结构由各省制度安排决定，与产业结构脱钩；办学条件随财力变化。</p></div>
+    <div><b>类型地位未兑现</b><p>财政平价逆转、企业师资退潮、技工“双轨”管理，类型定位缺少资源支撑。</p></div>
+    <div><b>教学过程短板</b><p>获证率收缩、约一成学生流失、新进教师职称积压、半数学生处于双短板省份。</p></div>
+    <div><b>出口回报偏低</b><p>高职起薪与农民工平均收入相当，职业本科远未达标，吸引力赤字有经济根源。</p></div>
+    <div><b>先挤后空</b><p>2027 年前后达峰、2040 年减少约六成，规划必须以出生队列为硬约束。</p></div>
+    <div><b>河南放大样本</b><p>河南集中呈现上述全部问题，人口断崖更陡，是检验改革成效的关键省份。</p></div>
+  </div>
+  <div class="grid3 text" style="margin-top:18px">
+    <div><h3>对政策制定者</h3><p>放弃全国统一职普比，转向质量与出口治理；以制度确立中职财政平价；以出生队列为约束做“峰谷弹性”规划；按省域模式分类施策。</p></div>
+    <div><h3>对学校与行业</h3><p>把一年级巩固率、对口就业与起薪作为办学核心指标；建立企业人员任教与教师企业实践的双向通道；按就业数据动态调整专业。</p></div>
+    <div><h3>对研究者</h3><p>利用省级中考政策变化开展因果识别；建设中职学生学籍追踪与毕业生收入的长期数据；把技工学校重新纳入完整的中等职业教育统计。</p></div>
+  </div>
+</section>
+
+<section id="path" aria-labelledby="h-path">
+  <h2 id="h-path"><span class="num">11</span>发展路径</h2>
+  <ul class="paths">
+    <li><b>治理目标从比例转向出口</b><span>不设全国统一职普比；以升学与就业去向、对口就业与薪酬、职业本科学位认可为考核重点，省级比例公开备案。</span></li>
+    <li><b>财政平价写入制度</b><span>中职生均拨款标准不低于普高并年度监测；2023 年中职/普高仅为 0.92。</span></li>
+    <li><b>企业师资实质化</b><span>以税费抵扣、职称互认与专项经费吸引企业人员任教；企业来源教师比例已由 14.4% 降至 10.5%。</span></li>
+    <li><b>教学过程质量</b><span>一年级巩固率纳入考核、建立学籍追踪；为“未定职级”新教师设置企业实践与职称衔接通道；理顺技能等级证书与毕业要求。</span></li>
+    <li><b>打通上升通道</b><span>扩大职业本科与专升本、中本贯通，向 10% 目标靠拢；推动技能等级与薪酬挂钩，公开分专业就业与薪酬数据。</span></li>
+    <li><b>峰谷弹性规划</b><span>2026–2032 年以集团化办学与共享实训基地应对学位紧张，不新建永久校舍；2033 年后推动学校转型为综合高中、社区学院与终身学习机构。</span></li>
+    <li><b>专业与产业数据联动</b><span>提高装备制造、新能源与数字类专业比重，引导受冲击专业转向托育、养老与城市运维。</span></li>
+    <li><b>“双轨”数据与资源整合</b><span>打通教育与人社两套体系的学籍、经费、证书与质量数据，恢复含技工学校的完整中职统计。</span></li>
+  </ul>
+</section>
+
+<section id="figs" aria-labelledby="h-figs">
+  <h2 id="h-figs"><span class="num">12</span>出版级图件</h2>
+  <p class="note" style="margin-bottom:14px">与研究报告配套的 10 幅多面板图；原始 600 dpi PNG 与矢量 PDF 见项目 figures 目录。</p>
+  <div class="figs">
+    <figure><img src="figs/Fig1_national_dynamics.jpg" alt="图1 全国时间演变" loading="lazy"><figcaption>图 1 时间演变</figcaption></figure>
+    <figure><img src="figs/Fig2_spatial_maps.jpg" alt="图2 省际空间格局" loading="lazy"><figcaption>图 2 空间格局</figcaption></figure>
+    <figure><img src="figs/Fig3_inequality_convergence.jpg" alt="图3 不平等与收敛" loading="lazy"><figcaption>图 3 不平等与收敛</figcaption></figure>
+    <figure><img src="figs/Fig4_drivers.jpg" alt="图4 驱动机制" loading="lazy"><figcaption>图 4 驱动机制</figcaption></figure>
+    <figure><img src="figs/Fig5_structural_problems.jpg" alt="图5 结构性矛盾" loading="lazy"><figcaption>图 5 结构性矛盾</figcaption></figure>
+    <figure><img src="figs/Fig6_demographic_projection.jpg" alt="图6 人口情景" loading="lazy"><figcaption>图 6 人口情景</figcaption></figure>
+    <figure><img src="figs/Fig7_typology.jpg" alt="图7 省域模式" loading="lazy"><figcaption>图 7 省域模式</figcaption></figure>
+    <figure><img src="figs/Fig8_teaching_quality.jpg" alt="图8 教育教学难点" loading="lazy"><figcaption>图 8 教育教学难点</figcaption></figure>
+    <figure><img src="figs/Fig9_progression_wages.jpg" alt="图9 升学就业与收入" loading="lazy"><figcaption>图 9 升学、就业与收入</figcaption></figure>
+    <figure><img src="figs/Fig10_henan.jpg" alt="图10 河南专题" loading="lazy"><figcaption>图 10 河南专题</figcaption></figure>
+  </div>
+</section>
+
+<section id="data" aria-labelledby="h-data">
+  <h2 id="h-data"><span class="num">13</span>数据、方法与局限</h2>
+  <div class="tablewrap"><table class="src">
+    <thead><tr><th>来源</th><th>时段</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/" target="_blank" rel="noopener">教育部 全国教育事业发展统计公报</a></td><td class="mono">2010–2025</td><td>全国规模、生师比、“双师型”、毛入学率、专升本、五年制贯通</td></tr>
+      <tr><td><a href="http://www.moe.gov.cn/jyb_sjzl/moe_560/" target="_blank" rel="noopener">教育部 教育统计数据（全国与分地区表）</a></td><td class="mono">2017–2024</td><td>分省招生、在校生（分年级）、学校、教师（职称学历）、资产、证书；专业大类</td></tr>
+      <tr><td><a href="https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html" target="_blank" rel="noopener">国家统计局 国民经济和社会发展统计公报</a></td><td class="mono">2008–2025</td><td>出生人口、中职（含技工）总量</td></tr>
+      <tr><td><a href="https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm" target="_blank" rel="noopener">国家统计局 中国统计年鉴</a></td><td class="mono">2018–2025 版</td><td>分省 GDP、人口、城镇化（OCR + 恒等式校验）；出生率；技工学校</td></tr>
+      <tr><td><a href="http://www.moe.gov.cn/srcsite/A05/s3040/202412/t20241219_1167656.html" target="_blank" rel="noopener">全国教育经费执行情况统计公告</a></td><td class="mono">2017–2023</td><td>分学段生均一般公共预算教育经费</td></tr>
+      <tr><td><a href="https://www.stats.gov.cn/sj/zxfb/202504/t20250430_1959523.html" target="_blank" rel="noopener">国家统计局 农民工监测调查报告</a></td><td class="mono">2022–2025</td><td>农民工月均收入</td></tr>
+      <tr><td><a href="https://news.eol.cn/yaowen/202306/t20230612_2435553.shtml" target="_blank" rel="noopener">麦可思 中国高职生/本科生就业报告（转引）</a></td><td class="mono">2012–2023 届</td><td>毕业半年后月收入、起薪分布</td></tr>
+      <tr><td><a href="https://www.news.cn/fortune/20240129/e8237945915f4ce1965b6dcd79083931/c.html" target="_blank" rel="noopener">《2023 中国职业教育质量年度报告》（新华网）</a>；<a href="http://www.moe.gov.cn/fbh/live/2022/54487/mtbd/202205/t20220524_630019.html" target="_blank" rel="noopener">教育部发布会</a></td><td class="mono">2021–2022</td><td>就业率、就业对口度</td></tr>
+      <tr><td><a href="https://jyt.henan.gov.cn/" target="_blank" rel="noopener">河南省教育厅 教育事业发展统计公报</a>；<a href="https://tjj.henan.gov.cn/" target="_blank" rel="noopener">河南省统计局 统计公报</a></td><td class="mono">2017–2025</td><td>河南专题</td></tr>
+      <tr><td><a href="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202208/t20220820_654207.html" target="_blank" rel="noopener">教育部《中国职业教育发展白皮书》</a>；<a href="https://www.gov.cn/zhengce/2021-10/12/content_5642120.htm" target="_blank" rel="noopener">2021 年《意见》</a></td><td class="mono">2021–2022</td><td>政策定位与目标</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>方法</b>：分段回归；LMDI-I 分解（逐年精确）；Queen 邻接 Moran's I（999 次置换）；人口加权 Theil 分解；σ/β 收敛（HC3）；双向固定效应、方差分解、GAM 与随机森林留一省交叉验证；Ward 聚类与 bootstrap 稳定性；出生与在校队列情景推演。</p>
+  <p class="note"><b>局限</b>：观察性研究，结论是关联而非因果；年级巩固率为流失代理；证书口径 2021 年变化；起薪为抽样调查，与农民工收入口径不同；分省分析不含技工学校；年鉴数据经 OCR 转录并逐行校验；河南 2020 年出生为推算值。</p>
+</section>
+</div>
+
+<footer><div class="wrap">数据截至 2025 年统计公报（2026 年发布）。推演为情景分析而非预测。研究报告、代码与原始文件见项目目录。</div></footer>
+<div id="tip" hidden></div>
+<script id="data-json" type="application/json">/*__DATA__*/</script>
+<script id="geo-json" type="application/json">/*__GEO__*/</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('data-json').textContent);
+const G = JSON.parse(document.getElementById('geo-json').textContent);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip = document.getElementById('tip');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const fmt = (v, d = 1) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 1) => v == null ? '—' : (v * 100).toFixed(d) + '%';
+function showTip(html, ev) { tip.innerHTML = html; tip.hidden = false; moveTip(ev); }
+function moveTip(ev) { const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip() { tip.hidden = true; }
+function niceTicks(min, max, n = 5) { const span = max - min, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const err = step0 / mag, step = (err >= 7 ? 10 : err >= 3 ? 5 : err >= 1.5 ? 2 : 1) * mag; const t = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) t.push(+v.toFixed(10)); return t; }
+
+/* ---------- 通用折线图 / generic line chart with crosshair ---------- */
+function lineChart(id, cfg) {
+  const host = document.getElementById(id); host.innerHTML = '';
+  const W = Math.max(300, host.clientWidth), H = cfg.h || 260, m = Object.assign({ t: 12, r: cfg.rpad || 16, b: 26, l: 44 }, cfg.m || {});
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.label || '' }, host);
+  const xs = cfg.series.flatMap(s => s.pts.map(p => p[0])), ys = cfg.series.flatMap(s => s.pts.flatMap(p => [p[1], p[2] ?? p[1], p[3] ?? p[1]])).filter(v => v != null);
+  const x0 = cfg.xmin ?? Math.min(...xs), x1 = cfg.xmax ?? Math.max(...xs);
+  const y0 = cfg.ymin ?? Math.min(0, ...ys), y1 = cfg.ymax ?? Math.max(...ys) * 1.06;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const g = el('g', { class: 'grid' }, svg);
+  (cfg.yticks || niceTicks(y0, y1, 4)).forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, g);
+    el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = cfg.yfmt ? cfg.yfmt(t) : t; });
+  const xt = cfg.xticks || niceTicks(x0, x1, Math.min(7, Math.floor(W / 70)));
+  xt.forEach(t => { el('text', { x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = t; });
+  (cfg.bands || []).forEach(b => el('rect', { x: X(b[0]), y: m.t, width: X(b[1]) - X(b[0]), height: H - m.t - m.b, fill: b[2], opacity: b[3] ?? 0.18 }, svg));
+  (cfg.hlines || []).forEach(h => el('line', { x1: m.l, x2: W - m.r, y1: Y(h[0]), y2: Y(h[0]), stroke: css('--muted'), 'stroke-dasharray': '4 3', 'stroke-width': 1 }, svg));
+  (cfg.vlines || []).forEach(v => { el('line', { x1: X(v[0]), x2: X(v[0]), y1: m.t, y2: H - m.b, stroke: css('--muted'), 'stroke-dasharray': '2 3' }, svg);
+    if (v[1]) el('text', { x: X(v[0]) + 4, y: m.t + 10 }, svg).textContent = v[1]; });
+  cfg.series.forEach(s => {
+    if (s.ribbon) { const up = s.pts.filter(p => p[2] != null); if (up.length) {
+      const d = 'M' + up.map(p => X(p[0]) + ',' + Y(p[3])).join('L') + 'L' + up.slice().reverse().map(p => X(p[0]) + ',' + Y(p[2])).join('L') + 'Z';
+      el('path', { d, fill: s.color, opacity: 0.14 }, svg); } }
+    const pts = s.pts.filter(p => p[1] != null);
+    el('path', { d: 'M' + pts.map(p => X(p[0]) + ',' + Y(p[1])).join('L'), fill: 'none', stroke: s.color, 'stroke-width': s.w || 2, 'stroke-dasharray': s.dash || '', 'stroke-linejoin': 'round' }, svg);
+    if (s.dots !== false) pts.forEach(p => el('circle', { cx: X(p[0]), cy: Y(p[1]), r: s.r || 2.6, fill: s.hollow ? css('--surface') : s.color, stroke: s.color, 'stroke-width': 1.4 }, svg));
+    if (s.endLabel) { const p = pts[pts.length - 1]; el('text', { x: X(p[0]) + 6, y: Y(p[1]) + 4, fill: s.color, style: `fill:${s.color}` }, svg).textContent = s.endLabel; }
+  });
+  (cfg.extra || []).forEach(f => f(svg, X, Y));
+  const cross = el('line', { y1: m.t, y2: H - m.b, stroke: css('--muted'), 'stroke-width': 1, opacity: 0 }, svg);
+  const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+  const allx = [...new Set(xs)].sort((a, b) => a - b);
+  hit.addEventListener('pointermove', ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const xv = allx.reduce((a, b) => Math.abs(X(b) - px) < Math.abs(X(a) - px) ? b : a); cross.setAttribute('x1', X(xv)); cross.setAttribute('x2', X(xv)); cross.setAttribute('opacity', .6);
+    const rows = cfg.series.map(s => { const p = s.pts.find(q => q[0] === xv); return p && p[1] != null ? `<div><span style="color:${s.color}">●</span> ${s.name}：<span class="mono">${cfg.tfmt ? cfg.tfmt(p[1]) : fmt(p[1])}</span></div>` : ''; }).join('');
+    showTip(`<b>${xv}</b>${rows}`, ev); });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); hideTip(); });
+}
+function legend(id, items) { document.getElementById(id).innerHTML = items.map(i => `<span><i style="background:${i[1]}"></i>${i[0]}</span>`).join(''); }
+
+/* ---------- 01 时间 ---------- */
+const NAT = D.national; const yrs = NAT.map(d => d.year);
+let calMode = 'both';
+function drawEnroll() {
+  const S = [
+    { name: '普通高中', color: css('--gh'), pts: NAT.map(d => [d.year, d.gh_enroll]) },
+    { name: '中职（含技工）', color: css('--tech'), pts: NAT.map(d => [d.year, d.sv_enroll_incl]), show: calMode !== 'moe' },
+    { name: '中职（教育部口径）', color: css('--sv'), pts: NAT.map(d => [d.year, d.sv_enroll_moe]), show: calMode !== 'incl' },
+    { name: '高职（专科）', color: css('--hv'), pts: NAT.filter(d => d.hv_enroll != null).map(d => [d.year, d.hv_enroll]) },
+    { name: '职业本科', color: css('--vu'), pts: NAT.filter(d => d.vu_enroll != null).map(d => [d.year, d.vu_enroll]) },
+  ].filter(s => s.show !== false);
+  lineChart('c-enroll', { series: S, ymin: 0, ymax: 1150, xmin: 2012, xmax: 2025, vlines: [[2020.5, '口径调整']], label: '招生规模折线图' });
+  legend('l-enroll', S.map(s => [s.name, s.color]));
+}
+document.querySelectorAll('[data-cal]').forEach(b => b.addEventListener('click', () => { calMode = b.dataset.cal;
+  document.querySelectorAll('[data-cal]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawEnroll(); }));
+function drawShare() {
+  const fit = y => y <= 2014.61 ? 0.4717 + (y - 2012) * (-0.017065) : y <= 2021.78 ? 0.4717 - 2.61 * 0.017065 + (y - 2014.61) * (-0.0012853) : 0.4717 - 2.61 * 0.017065 - 7.17 * 0.0012853 + (y - 2021.78) * (-0.026725);
+  const fpts = [2012, 2014.61, 2021.78, 2025].map(y => [y, fit(y)]);
+  lineChart('c-share', { series: [
+      { name: '含技工', color: css('--ink'), pts: NAT.map(d => [d.year, d.share_sv_incl]), w: 0.01 },
+      { name: '教育部口径', color: css('--gh'), pts: NAT.map(d => [d.year, d.share_sv_moe]), w: 0.01, hollow: true },
+      { name: '分段拟合', color: css('--extra'), pts: fpts, dots: false, w: 2 }],
+    ymin: 0.2, ymax: 0.5, xmin: 2012, xmax: 2025, yfmt: v => (v * 100).toFixed(0) + '%', tfmt: v => pct(v),
+    bands: [[2013.54, 2015.68, css('--extra')], [2021.23, 2022.33, css('--extra')]], label: '中职份额与断点' });
+}
+function drawLmdi() {
+  const host = document.getElementById('c-lmdi'); host.innerHTML = ''; const L = D.lmdi;
+  const W = Math.max(300, host.clientWidth), H = 260, m = { t: 12, r: 12, b: 26, l: 44 };
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'LMDI 分解柱状图' }, host);
+  const lo = -90, hi = 60, X = i => m.l + (i + 0.5) * (W - m.l - m.r) / L.length, bw = (W - m.l - m.r) / L.length * 0.66, Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+  niceTicks(lo, hi, 5).forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? css('--muted') : css('--rule') }, svg);
+    el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = t; });
+  L.forEach((d, i) => { let pos = 0, neg = 0;
+    [['cohort', css('--gh')], ['rate', css('--sv')]].forEach(([k, c]) => { const v = d[k]; const y0 = v >= 0 ? pos : neg, y1 = y0 + v; if (v >= 0) pos = y1; else neg = y1;
+      el('rect', { x: X(i) - bw / 2, y: Math.min(Y(y0), Y(y1)), width: bw, height: Math.abs(Y(y0) - Y(y1)), fill: c, rx: 1.5 }, svg); });
+    el('circle', { cx: X(i), cy: Y(d.dE), r: 3.4, fill: css('--surface'), stroke: css('--ink'), 'stroke-width': 1.5 }, svg);
+    if (i % 2 === 0 || W > 520) el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = d.year;
+    const hit = el('rect', { x: X(i) - bw / 2 - 2, y: m.t, width: bw + 4, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', ev => showTip(`<b>${d.year}</b><div>队列效应 <span class="mono">${fmt(d.cohort)}</span></div><div>分流率效应 <span class="mono">${fmt(d.rate)}</span></div><div>净变化 <span class="mono">${fmt(d.dE)}</span> 万人</div>`, ev));
+    hit.addEventListener('pointerleave', hideTip); });
+}
+function drawGravity() {
+  const pts = NAT.filter(d => d.gravity != null).map(d => [d.year, d.gravity]);
+  lineChart('c-gravity', { series: [{ name: '重心指数', color: css('--hv'), pts }], ymin: 1.3, ymax: 1.6, tfmt: v => v.toFixed(3),
+    extra: [(svg, X, Y) => pts.forEach(p => { const t = el('text', { x: X(p[0]), y: Y(p[1]) - 8, 'text-anchor': 'middle' }, svg); t.textContent = p[1].toFixed(2); })], label: '重心指数' });
+}
+
+/* ---------- 02 空间：地图 ---------- */
+const PANEL = D.panel, TYPE = Object.fromEntries(D.typology.map(d => [d.region, d.type]));
+const IND = { vg_ratio_enroll: { f: v => pct(v), d: v => (v * 100).toFixed(1) + ' pp', c: '--sv' }, hv_per_10k: { f: v => fmt(v, 0) + ' 人/万人', d: v => fmt(v, 0), c: '--hv' },
+  sv_equip_per_stu: { f: v => fmt(v, 0) + ' 元', d: v => fmt(v, 0) + ' 元', c: '--tech', log: true }, sv_stu_teacher: { f: v => fmt(v, 1) + ' : 1', d: v => fmt(v, 1), c: '--vu' },
+  ext_teacher_ratio: { f: v => pct(v), d: v => (v * 100).toFixed(1) + ' pp', c: '--extra' } };
+let ind = 'vg_ratio_enroll', year = 2024, mode = 'level', selected = null;
+function mix(a, b, t) { const pa = a.match(/\w\w/g).map(h => parseInt(h, 16)), pb = b.match(/\w\w/g).map(h => parseInt(h, 16));
+  return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+function drawMap(hostId, colorOf, tipOf) {
+  const host = document.getElementById(hostId); host.innerHTML = '';
+  const svg = el('svg', { viewBox: `0 0 ${G.width} ${G.height}`, role: 'img', 'aria-label': '中国分省地图' }, host);
+  const paths = {};
+  for (const [r, d] of Object.entries(G.main)) { const p = el('path', { d, class: 'prov', fill: colorOf(r) }, svg); paths[r] = p;
+    p.addEventListener('pointermove', ev => showTip(tipOf(r), ev)); p.addEventListener('pointerleave', hideTip);
+    p.addEventListener('click', () => { if (hostId === 'map') { selected = selected === r ? null : r; renderSpace(); } }); }
+  const [bx, by, bw, bh] = G.inset_box; el('rect', { x: bx, y: by, width: bw, height: bh, fill: css('--surface'), stroke: css('--muted'), 'stroke-width': .8 }, svg);
+  for (const [r, d] of Object.entries(G.inset)) el('path', { d, fill: colorOf(r), stroke: css('--surface'), 'stroke-width': .4 }, svg);
+  el('path', { d: G.line10, fill: 'none', stroke: css('--muted'), 'stroke-width': 1.1 }, svg);
+  return paths;
+}
+function renderSpace() {
+  const I = IND[ind]; const cur = PANEL.filter(d => d.year === year), base = PANEL.filter(d => d.year === 2017);
+  const val = r => { const a = cur.find(d => d.region === r); if (!a) return null; if (mode === 'level') return a[ind]; const b = base.find(d => d.region === r); return a[ind] - b[ind]; };
+  const vals = cur.map(d => val(d.region)), lo = Math.min(...vals), hi = Math.max(...vals), amax = Math.max(Math.abs(lo), Math.abs(hi));
+  const surf = css('--mid').replace('#', ''), hue = css(I.c).replace('#', ''), pos = css('--pos').replace('#', ''), neg = css('--neg').replace('#', ''), soft = css('--soft');
+  const tr = v => I.log && mode === 'level' ? Math.log(v) : v;
+  const color = r => { const v = val(r); if (v == null) return soft;
+    if (mode === 'change') { const t = Math.min(1, Math.abs(v) / amax); return mix(surf, v >= 0 ? pos : neg, 0.12 + 0.88 * t); }
+    const t = (tr(v) - tr(lo)) / (tr(hi) - tr(lo) || 1); return mix(surf, hue, 0.1 + 0.9 * t); };
+  const tipFix = r => { const a = cur.find(d => d.region === r), b = base.find(d => d.region === r); if (!a) return `<b>${r}</b><div>无数据</div>`;
+    return `<b>${r}</b> <span style="color:var(--muted)">${a.region4} · ${TYPE[r] || ''}</span><div>${year} 年：<span class="mono">${I.f(a[ind])}</span></div><div>2017 年：<span class="mono">${I.f(b[ind])}</span></div>`; };
+  const paths = drawMap('map', color, tipFix); if (selected && paths[selected]) paths[selected].classList.add('on');
+  const lab = mode === 'change' ? ['减少', '增加'] : ['低', '高'];
+  const g1 = mode === 'change' ? `linear-gradient(90deg, #${neg}, #${surf}, #${pos})` : `linear-gradient(90deg, #${mix(surf, hue, .1).slice(1)}, #${hue})`;
+  document.getElementById('ramp').innerHTML = `<span>${lab[0]}</span><span class="bar" style="background:${g1}"></span><span>${lab[1]}</span><span class="mono">${mode === 'change' ? '±' + I.d(amax) : I.f(lo) + ' – ' + I.f(hi)}</span>${I.log && mode === 'level' ? '<span>（对数色阶）</span>' : ''}`;
+  const rows = cur.map(d => ({ r: d.region, v: val(d.region) })).sort((a, b) => b.v - a.v);
+  const mx = Math.max(...rows.map(x => Math.abs(x.v)));
+  document.getElementById('rank').innerHTML = rows.map(x => `<div class="r${x.r === selected ? ' on' : ''}" data-r="${x.r}"><span>${x.r}</span><span><span class="bar" style="display:block;width:${Math.max(2, Math.abs(x.v) / mx * 100)}%;background:${mode === 'change' ? (x.v >= 0 ? 'var(--pos)' : 'var(--neg)') : 'var(' + I.c + ')'}"></span></span><span class="mono" style="text-align:right">${mode === 'change' ? I.d(x.v) : I.f(x.v)}</span></div>`).join('');
+  document.querySelectorAll('#rank .r').forEach(n => n.addEventListener('click', () => { selected = selected === n.dataset.r ? null : n.dataset.r; renderSpace(); }));
+}
+document.getElementById('sel-ind').addEventListener('change', e => { ind = e.target.value; renderSpace(); });
+document.getElementById('sel-year').addEventListener('input', e => { year = +e.target.value; document.getElementById('yr-lab').textContent = year; renderSpace(); });
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderSpace(); }));
+
+const SIG_LAB = { vg_ratio_enroll: ['中职招生比例', '--sv'], hv_per_10k: ['万人高职在校生', '--hv'], sv_equip_per_stu: ['中职生均设备', '--tech'], sv_stu_teacher: ['中职生师比', '--vu'], ext_teacher_ratio: ['校外/行业教师比', '--extra'] };
+function drawSigma() { const S = Object.entries(SIG_LAB).map(([k, [n, c]]) => ({ name: n, color: css(c), pts: D.sigma.filter(d => d.var === k).map(d => [d.year, d.CV]) }));
+  lineChart('c-sigma', { series: S, ymin: 0, ymax: 1.3, xmin: 2017, xmax: 2024, tfmt: v => v.toFixed(3), label: '变异系数' }); legend('l-sigma', S.map(s => [s.name, s.color])); }
+let thVar = 'sv_equip_per_stu';
+function drawTheil() { const host = document.getElementById('c-theil'); host.innerHTML = ''; const T = D.theil.filter(d => d.var === thVar);
+  const W = Math.max(300, host.clientWidth), H = 230, m = { t: 12, r: 12, b: 26, l: 48 }, hi = Math.max(...T.map(d => d.T)) * 1.12;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Theil 分解' }, host);
+  const X = i => m.l + (i + .5) * (W - m.l - m.r) / T.length, bw = (W - m.l - m.r) / T.length * .62, Y = v => H - m.b - v / hi * (H - m.t - m.b);
+  niceTicks(0, hi, 4).forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: css('--rule') }, svg); el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = t; });
+  T.forEach((d, i) => { el('rect', { x: X(i) - bw / 2, y: Y(d.within), width: bw, height: Y(0) - Y(d.within), fill: css('--gh') }, svg);
+    el('rect', { x: X(i) - bw / 2, y: Y(d.T), width: bw, height: Y(d.within) - Y(d.T) - 1, fill: css('--vu') }, svg);
+    el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = d.year;
+    const hit = el('rect', { x: X(i) - bw / 2, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', ev => showTip(`<b>${d.year}</b><div>Theil <span class="mono">${d.T.toFixed(4)}</span></div><div>区域间占比 <span class="mono">${pct(d.between_share)}</span></div>`, ev)); hit.addEventListener('pointerleave', hideTip); }); }
+document.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => { thVar = b.dataset.th; document.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawTheil(); }));
+
+/* ---------- 03 机制 ---------- */
+const OUTL = { y_vg: '职普比', y_hv: '高职密度', y_eq: '生均设备' };
+function drawVP() { const host = document.getElementById('c-vp'); host.innerHTML = '';
+  const parts = [['省份固定效应（独有）', '--vu'], ['共享部分', '--pos'], ['经济—人口协变量（独有）', '--sv'], ['年份', '--gh'], ['残差', '--rule']];
+  const W = Math.max(300, host.clientWidth), H = 190, m = { t: 8, r: 10, b: 24, l: 70 }, rh = (H - m.t - m.b) / 3;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '方差分解' }, host); const X = v => m.l + v * (W - m.l - m.r);
+  D.varpart.forEach((d, i) => { let acc = 0; const y = m.t + i * rh + rh * .18;
+    el('text', { x: m.l - 8, y: y + rh * .36 + 4, 'text-anchor': 'end' }, svg).textContent = OUTL[d.outcome];
+    parts.forEach(([k, c], j) => { const v = Math.max(0, d[k]); const r = el('rect', { x: X(acc), y, width: Math.max(0, X(acc + v) - X(acc) - 1), height: rh * .64, fill: css(c), opacity: j === 1 ? .45 : 1 }, svg);
+      if (v > .07) { const t = el('text', { x: X(acc + v / 2), y: y + rh * .36 + 4, 'text-anchor': 'middle', style: `fill:${j >= 3 ? 'var(--ink)' : '#fff'};font-size:11px` }, svg); t.textContent = (v * 100).toFixed(0) + '%'; }
+      r.addEventListener('pointermove', ev => showTip(`<b>${OUTL[d.outcome]}</b><div>${k}：<span class="mono">${pct(v)}</span></div>`, ev)); r.addEventListener('pointerleave', hideTip); acc += v; }); });
+  [0, .25, .5, .75, 1].forEach(t => { el('text', { x: X(t), y: H - 6, 'text-anchor': 'middle' }, svg).textContent = t * 100 + '%'; });
+  document.getElementById('l-vp').innerHTML = parts.map(([k, c], j) => `<span><i class="sq" style="background:var(${c});opacity:${j === 1 ? .45 : 1}"></i>${k}</span>`).join(''); }
+let outSel = 'y_vg';
+const TERM = { lgdp: '人均GDP（对数）', ind2: '第二产业占比', urban: '城镇化率', cohort: '队列压力' };
+function drawCoef() { const host = document.getElementById('c-coef'); host.innerHTML = ''; const C = D.coef.filter(d => d.outcome === outSel);
+  const W = Math.max(300, host.clientWidth), H = 210, m = { t: 8, r: 14, b: 26, l: 104 }, terms = Object.keys(TERM), rh = (H - m.t - m.b) / terms.length;
+  const lo = Math.min(-.3, ...C.map(d => d.lo)), hi = Math.max(.3, ...C.map(d => d.hi)); const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '系数图' }, host);
+  niceTicks(lo, hi, 5).forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: t === 0 ? css('--muted') : css('--rule') }, svg); el('text', { x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = t; });
+  terms.forEach((tm, i) => { const yc = m.t + (i + .5) * rh; el('text', { x: m.l - 8, y: yc + 4, 'text-anchor': 'end' }, svg).textContent = TERM[tm];
+    [['pool', '--sv', -7], ['twfe', '--hv', 7]].forEach(([sp, c, dy]) => { const d = C.find(q => q.term === tm && q.spec === sp); if (!d) return; const col = css(c);
+      el('line', { x1: X(d.lo), x2: X(d.hi), y1: yc + dy, y2: yc + dy, stroke: col, 'stroke-width': 2 }, svg);
+      const pt = el('circle', { cx: X(d.est), cy: yc + dy, r: 4.2, fill: d.p < .05 ? col : css('--surface'), stroke: col, 'stroke-width': 1.6 }, svg);
+      pt.addEventListener('pointermove', ev => showTip(`<b>${TERM[tm]}</b><div>${sp === 'pool' ? '组间' : '组内'}：<span class="mono">${d.est.toFixed(3)} [${d.lo.toFixed(2)}, ${d.hi.toFixed(2)}]</span></div><div>p = <span class="mono">${d.p.toFixed(3)}</span></div>`, ev)); pt.addEventListener('pointerleave', hideTip); }); }); }
+document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', () => { outSel = b.dataset.out; document.querySelectorAll('[data-out]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawCoef(); }));
+
+/* ---------- 04 结构 ---------- */
+function drawStruct() {
+  lineChart('c-fiscal', { h: 220, series: [{ name: '中职/普高', color: css('--sv'), pts: D.fiscal.map(d => [d.year, d.sv_gh]) }, { name: '中职/普通高校', color: css('--hv'), pts: D.fiscal.map(d => [d.year, d.sv_he]) }],
+    ymin: .6, ymax: 1.05, hlines: [[1]], tfmt: v => v.toFixed(3), label: '财政平价比' });
+  lineChart('c-st', { h: 220, series: [{ name: '中职', color: css('--sv'), pts: NAT.filter(d => d.sv_ratio_st != null).map(d => [d.year, d.sv_ratio_st]) }, { name: '高职（专科）', color: css('--hv'), pts: NAT.filter(d => d.hv_ratio_st != null).map(d => [d.year, d.hv_ratio_st]) }],
+    ymin: 14, ymax: 25.5, bands: [[2018.5, 2021.5, css('--hv'), .12]], hlines: [[18]], tfmt: v => v.toFixed(2) + ' : 1', label: '生师比' });
+  lineChart('c-teach', { h: 220, series: [{ name: '校外+行业导师/专任', color: css('--extra'), pts: D.ext.filter(d => d.sv_ext_total != null).map(d => [d.year, d.sv_ext_total / d.sv_teachers]) },
+      { name: '“双师型”占专业课教师', color: css('--tech'), pts: D.ext.filter(d => d.dual_teacher_share_new != null).map(d => [d.year, d.dual_teacher_share_new / 100]) }],
+    ymin: 0, ymax: .7, xmin: 2017, xmax: 2025, yfmt: v => (v * 100).toFixed(0) + '%', tfmt: v => pct(v), label: '产教融合师资' });
+}
+let majSel = 'hv';
+const SEC_C = { '第一产业类': '--tech', '第二产业类': '--sv', '电子与信息类': '--extra', '其他第三产业类': '--hv' };
+function drawMajor() { const host = document.getElementById('c-major'); host.innerHTML = ''; const M = (majSel === 'hv' ? D.hv_major : D.sv_major).slice().sort((a, b) => b.dpp - a.dpp);
+  const W = Math.max(300, host.clientWidth), rh = 19, m = { t: 6, r: 58, b: 24, l: 132 }, H = m.t + m.b + rh * M.length;
+  const lo = Math.min(-1, ...M.map(d => d.dpp)), hi = Math.max(1, ...M.map(d => d.dpp)); const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '专业结构变化' }, host);
+  niceTicks(lo, hi, 6).forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: t === 0 ? css('--muted') : css('--rule') }, svg); el('text', { x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = t; });
+  M.forEach((d, i) => { const y = m.t + i * rh; el('text', { x: m.l - 8, y: y + rh * .68, 'text-anchor': 'end' }, svg).textContent = d.major.replace(/大类$|类$/, '');
+    const r = el('rect', { x: Math.min(X(0), X(d.dpp)), y: y + 3, width: Math.max(1, Math.abs(X(d.dpp) - X(0))), height: rh - 6, fill: css(SEC_C[d.sector]), rx: 1.5 }, svg);
+    el('text', { x: W - 4, y: y + rh * .68, 'text-anchor': 'end', class: 'mono' }, svg).textContent = (d.growth >= 0 ? '+' : '') + (d.growth * 100).toFixed(0) + '%';
+    r.addEventListener('pointermove', ev => showTip(`<b>${d.major}</b><div>占比变化 <span class="mono">${d.dpp >= 0 ? '+' : ''}${d.dpp.toFixed(2)} pp</span></div><div>招生增幅 <span class="mono">${(d.growth * 100).toFixed(1)}%</span></div>`, ev)); r.addEventListener('pointerleave', hideTip); }); }
+document.querySelectorAll('[data-maj]').forEach(b => b.addEventListener('click', () => { majSel = b.dataset.maj; document.querySelectorAll('[data-maj]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawMajor(); }));
+
+/* ---------- 05 类型 ---------- */
+const TYPES = [
+  ['Ⅰ 都市升级型', '--extra', '高职密度低、生均设备与人均 GDP 高；高等教育以本科为主。', '发展高端职业本科、产业学院与国际化办学。'],
+  ['Ⅱ 人口—高职扩张型', '--hv', '学龄队列仍在增长，高职密度高并持续扩张。', '保障扩张期师资与质量，提前规划峰后转型。'],
+  ['Ⅲ 生源收缩型', '--sv', '职普比低、学龄队列收缩、生师比已降至低位。', '学校布局调整与功能转型，面向成人和再就业培训。'],
+  ['Ⅳ 中职急退型', '--vu', '2017–2024 年中职份额降幅最大，校外/行业教师比较高。', '在快速普高化中保障农村和低收入家庭的升学通道。'],
+  ['Ⅴ 中职坚守—条件短板型', '--tech', '职普比高且上升，生师比极高（贵州 43:1），设备不足。', '优先补足专任教师与实训设备，把规模转化为质量。']];
+function drawTypes() {
+  drawMap('map-type', r => { const t = TYPE[r]; const k = TYPES.find(x => x[0] === t); return k ? css(k[1]) : css('--soft'); },
+    r => `<b>${r}</b><div>${TYPE[r] || '无数据'}</div>`);
+  const byT = {}; D.typology.forEach(d => (byT[d.type] ||= []).push(d.region));
+  document.getElementById('type-cards').innerHTML = TYPES.map(([n, c, f, p]) => `<div class="type" style="--c:var(${c})"><h3>${n}</h3><div class="who">${(byT[n] || []).join('、')}</div><p>${f}</p><p><b>路径：</b>${p}</p></div>`).join('');
+}
+
+/* ---------- 06 人口情景 ---------- */
+const SCN = [['S1 延续近期下行', '--vu'], ['S2 维持 2025 比例', '--sv'], ['S3 回升至 40%', '--tech']];
+const onS = new Set(SCN.map(s => s[0]));
+document.getElementById('scn-ctl').innerHTML = '<span class="seg" role="group" aria-label="情景">' + SCN.map(([n]) => `<button type="button" data-scn="${n}" aria-pressed="true">${n.split(' ')[0]}</button>`).join('') + '</span>' +
+  '<span class="legend" style="margin:0">' + SCN.map(([n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join('') + '</span>';
+document.querySelectorAll('[data-scn]').forEach(b => b.addEventListener('click', () => { const n = b.dataset.scn; onS.has(n) ? onS.delete(n) : onS.add(n); b.setAttribute('aria-pressed', onS.has(n)); drawProj(); }));
+function drawProj() {
+  const obs = { name: '观测', color: css('--ink'), pts: NAT.map(d => [d.year, d.sv_enroll_incl]) };
+  const S = SCN.filter(([n]) => onS.has(n)).map(([n, c]) => ({ name: n, color: css(c), ribbon: true, dots: false, pts: D.proj_sv.filter(d => d.scn === n).map(d => [d.year, d.sv, d.sv_lo, d.sv_hi]) }));
+  lineChart('c-proj-sv', { series: [obs, ...S], ymin: 0, ymax: 800, xmin: 2012, xmax: 2040, bands: [[2025.5, 2040, css('--soft'), .9]], label: '中职情景' });
+  const H1 = D.proj_hv.filter(d => d.scn.startsWith('H1')), H2 = D.proj_hv.filter(d => d.scn.startsWith('H2'));
+  lineChart('c-proj-hv', { series: [{ name: '观测', color: css('--ink'), pts: NAT.filter(d => d.hv_enroll != null).map(d => [d.year, d.hv_enroll]) },
+      { name: 'H1', color: css('--hv'), dots: false, pts: H1.map(d => [d.year, d.hv]) }, { name: 'H2', color: css('--extra'), dots: false, pts: H2.map(d => [d.year, d.hv]) }],
+    ymin: 0, ymax: 800, xmin: 2017, xmax: 2043, bands: [[2025.5, 2043, css('--soft'), .9]], label: '高职情景' });
+}
+
+
+/* ---------- 新增通用图表 / extra chart helpers ---------- */
+function frame(id, H, m) { const host = document.getElementById(id); host.innerHTML = '';
+  const W = Math.max(300, host.clientWidth); const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, host); return { svg, W, H, m }; }
+function vbar(id, cfg) { const { svg, W, H } = frame(id, cfg.h || 230); const m = { t: 18, r: 12, b: 26, l: 44 }; const it = cfg.items;
+  const ymax = cfg.ymax, X = i => m.l + (i + .5) * (W - m.l - m.r) / it.length, bw = (W - m.l - m.r) / it.length * .6, Y = v => H - m.b - v / ymax * (H - m.t - m.b);
+  niceTicks(0, ymax, 4).forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: css('--rule') }, svg); el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = cfg.yfmt(t); });
+  if (cfg.target) { el('line', { x1: m.l, x2: W - m.r, y1: Y(cfg.target.v), y2: Y(cfg.target.v), stroke: css('--vu'), 'stroke-dasharray': '5 3', 'stroke-width': 1.5 }, svg);
+    el('text', { x: m.l + 4, y: Y(cfg.target.v) - 5, style: 'fill:var(--vu)' }, svg).textContent = cfg.target.label; }
+  it.forEach((d, i) => { const r = el('rect', { x: X(i) - bw / 2, y: Y(d.v), width: bw, height: Y(0) - Y(d.v), fill: cfg.color, rx: 1.5 }, svg);
+    el('text', { x: X(i), y: Y(d.v) - 4, 'text-anchor': 'middle', style: 'fill:var(--ink)' }, svg).textContent = cfg.lfmt(d.v);
+    el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = d.x;
+    r.addEventListener('pointermove', ev => showTip(`<b>${d.x}</b><div>${cfg.name}：<span class="mono">${cfg.lfmt(d.v)}</span></div>${d.extra || ''}`, ev)); r.addEventListener('pointerleave', hideTip); }); }
+function hbars(id, cfg) { const rows = cfg.rows, rh = cfg.rh || 26; const m = { t: 6, r: cfg.rpad || 150, b: 24, l: cfg.lpad || 140 };
+  const host = document.getElementById(id); host.innerHTML = ''; const W = Math.max(300, host.clientWidth), H = m.t + m.b + rh * rows.length;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, host); const X = v => m.l + v / cfg.xmax * (W - m.l - m.r);
+  niceTicks(0, cfg.xmax, 4).forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: css('--rule') }, svg); el('text', { x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = cfg.xfmt(t); });
+  rows.forEach((r, i) => { const y = m.t + i * rh; el('text', { x: m.l - 8, y: y + rh * .62, 'text-anchor': 'end', style: 'fill:var(--ink)' }, svg).textContent = r.lab;
+    const n = r.vals.length, bh = (rh - 8) / n;
+    r.vals.forEach((v, j) => { const rect = el('rect', { x: X(0), y: y + 4 + j * bh, width: Math.max(1, X(v.v) - X(0)), height: bh - 1, fill: v.color, rx: 1.5 }, svg);
+      el('text', { x: X(v.v) + 5, y: y + 4 + j * bh + bh * .72, style: 'fill:var(--ink);font-size:10.5px' }, svg).textContent = cfg.vfmt(v.v) + (v.note ? '  ' + v.note : '');
+      rect.addEventListener('pointermove', ev => showTip(`<b>${r.lab}</b><div>${v.name || ''} <span class="mono">${cfg.vfmt(v.v)}</span></div>${v.note ? '<div>' + v.note + '</div>' : ''}`, ev)); rect.addEventListener('pointerleave', hideTip); }); }); }
+function stackBars(id, data, colors, cfg) { const { svg, W, H } = frame(id, cfg.h || 250); const m = { t: 12, r: 12, b: 26, l: 44 }; const L = data;
+  const lo = cfg.lo, hi = cfg.hi, X = i => m.l + (i + .5) * (W - m.l - m.r) / L.length, bw = (W - m.l - m.r) / L.length * .62, Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+  niceTicks(lo, hi, 5).forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? css('--muted') : css('--rule') }, svg); el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = t; });
+  L.forEach((d, i) => { let pos = 0, neg = 0;
+    colors.forEach(([k, c]) => { const v = d[k]; const y0 = v >= 0 ? pos : neg, y1 = y0 + v; if (v >= 0) pos = y1; else neg = y1;
+      el('rect', { x: X(i) - bw / 2, y: Math.min(Y(y0), Y(y1)), width: bw, height: Math.abs(Y(y0) - Y(y1)), fill: css(c), rx: 1.5 }, svg); });
+    el('circle', { cx: X(i), cy: Y(d.dE), r: 3.4, fill: css('--surface'), stroke: css('--ink'), 'stroke-width': 1.5 }, svg);
+    el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = d.year;
+    const hit = el('rect', { x: X(i) - bw / 2 - 2, y: m.t, width: bw + 4, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', ev => showTip(`<b>${d.year}</b><div>队列效应 <span class="mono">${fmt(d.cohort, 2)}</span></div><div>分流率效应 <span class="mono">${fmt(d.rate, 2)}</span></div><div>净变化 <span class="mono">${fmt(d.dE, 2)}</span> 万人</div>`, ev));
+    hit.addEventListener('pointerleave', hideTip); }); }
+
+/* ---------- 05 教学难点 ---------- */
+function drawTeach() {
+  const Q = D.quality;
+  lineChart('c-quality', { series: [
+      { name: '毕业生获证率', color: css('--extra'), pts: Q.map(d => [d.year, d.cert]) },
+      { name: '一→二年级巩固率', color: css('--sv'), pts: Q.filter(d => d.ret12 != null).map(d => [d.year, d.ret12]) },
+      { name: '二→三年级巩固率', color: css('--tech'), pts: Q.filter(d => d.ret23 != null).map(d => [d.year, d.ret23]) }],
+    ymin: .45, ymax: 1, xmin: 2017, xmax: 2024, yfmt: v => (v * 100).toFixed(0) + '%', tfmt: v => pct(v), bands: [[2020.5, 2024, css('--gh'), .14]], label: '获证率与巩固率' });
+  const q17 = Q.find(d => d.year === 2017), q24 = Q.find(d => d.year === 2024);
+  const rows = [['高级职称（副高及以上）', 'senior'], ['未定职级', 'untitled'], ['研究生学历', 'postgrad'], ['专科及以下学历', 'subba']]
+    .map(([lab, k]) => ({ lab, vals: [{ v: q17[k], color: css('--gh'), name: '2017' }, { v: q24[k], color: css('--sv'), name: '2024' }] }));
+  hbars('c-tq', { rows, xmax: .3, xfmt: t => (t * 100).toFixed(0) + '%', vfmt: v => pct(v), rh: 44, lpad: 150, rpad: 56 });
+  drawRet(); drawDual();
+}
+const RET = D.retention; let retSel = '河南';
+(() => { const sel = document.getElementById('sel-ret'); const regs = [...new Set(RET.map(d => d.region))];
+  sel.innerHTML = regs.map(r => `<option${r === retSel ? ' selected' : ''}>${r}</option>`).join(''); sel.addEventListener('change', e => { retSel = e.target.value; drawRet(); }); })();
+function drawRet() { const yrs = [...new Set(RET.map(d => d.year))].sort();
+  const med = yrs.map(y => { const v = RET.filter(d => d.year === y).map(d => d.retention_g12).sort((a, b) => a - b); return [y, (v[15] + v[15]) / 2]; });
+  const sel = RET.filter(d => d.region === retSel).map(d => [d.year, d.retention_g12]);
+  lineChart('c-ret', { series: [{ name: '31 省中位数', color: css('--ink'), pts: med, dots: false }, { name: retSel, color: css('--vu'), pts: sel, r: 3.4 }],
+    ymin: .68, ymax: 1.03, xmin: 2017.6, xmax: 2024.4, xticks: yrs, yfmt: v => (v * 100).toFixed(0) + '%', tfmt: v => pct(v), hlines: [[1]],
+    extra: [(svg, X, Y) => RET.forEach(d => { if (d.region === retSel) return; const c = el('circle', { cx: X(d.year) + ((d.region.charCodeAt(0) % 9) - 4) * 2, cy: Y(d.retention_g12), r: 2.3, fill: css('--gh'), opacity: .45 }, svg); })], label: '巩固率' });
+}
+function drawDual() { const { svg, W, H } = frame('c-dual', 300); const m = { t: 10, r: 14, b: 34, l: 44 }; const P = D.dual;
+  const xlo = Math.log10(3), xhi = Math.log10(70), X = v => m.l + (Math.log10(v) - xlo) / (xhi - xlo) * (W - m.l - m.r), Y = v => H - m.b - (v - 6) / (46 - 6) * (H - m.t - m.b);
+  [3, 5, 10, 20, 50].forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: css('--rule') }, svg); el('text', { x: X(t), y: H - 18, 'text-anchor': 'middle' }, svg).textContent = t; });
+  [10, 20, 30, 40].forEach(t => { el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: css('--rule') }, svg); el('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }, svg).textContent = t; });
+  el('text', { x: (W + m.l) / 2, y: H - 3, 'text-anchor': 'middle' }, svg).textContent = '中职生均设备值（千元，对数轴）';
+  const med = a => { const s = a.slice().sort((x, y) => x - y); return (s[15]); };
+  const em = med(P.map(d => d.equip)), sm = med(P.map(d => d.st));
+  el('line', { x1: X(em), x2: X(em), y1: m.t, y2: H - m.b, stroke: css('--muted'), 'stroke-dasharray': '3 3' }, svg); el('line', { x1: m.l, x2: W - m.r, y1: Y(sm), y2: Y(sm), stroke: css('--muted'), 'stroke-dasharray': '3 3' }, svg);
+  const QC = { '双短板': '--vu', '设备短板': '--hv', '师资短板': '--extra', '相对充足': '--sv' };
+  P.slice().sort((a, b) => b.students - a.students).forEach(d => { const c = el('circle', { cx: X(d.equip), cy: Y(d.st), r: 3 + Math.sqrt(d.students) * .9, fill: css(QC[d.quad]), 'fill-opacity': .75, stroke: css('--surface'), 'stroke-width': 1 }, svg);
+    if (['河南', '贵州', '青海', '北京', '上海', '海南', '吉林'].includes(d.region)) el('text', { x: X(d.equip) + 7, y: Y(d.st) - 6, style: `fill:var(--ink);font-weight:${d.region === '河南' ? 700 : 400}` }, svg).textContent = d.region;
+    c.addEventListener('pointermove', ev => showTip(`<b>${d.region}</b> · ${d.quad}<div>生均设备 <span class="mono">${fmt(d.equip, 1)} 千元</span></div><div>生师比 <span class="mono">${fmt(d.st, 1)}</span></div><div>在校生 <span class="mono">${fmt(d.students, 1)} 万</span></div>`, ev)); c.addEventListener('pointerleave', hideTip); });
+  el('text', { x: m.l + 4, y: Y(36.5), style: 'fill:var(--vu);font-weight:700' }, svg).textContent = '双短板区（左上）';
+}
+
+/* ---------- 06 出口 ---------- */
+function drawExit() {
+  lineChart('c-trans', { series: [{ name: '普高招生', color: css('--gh'), pts: NAT.map(d => [d.year, d.gh_enroll / d.junior_grad]) },
+      { name: '中职（含技工）招生', color: css('--tech'), pts: NAT.map(d => [d.year, d.transition_incl]) }],
+    ymin: .25, ymax: .7, xmin: 2012, xmax: 2025, yfmt: v => (v * 100).toFixed(0) + '%', tfmt: v => pct(v), label: '初中后去向' });
+  vbar('c-zsb', { items: D.progression.map(d => ({ x: d.year, v: d.zsb_rate, extra: `<div>专升本招生 <span class="mono">${fmt(d.zsb, 2)} 万</span></div><div>高职毕业生 <span class="mono">${fmt(d.hv_grad, 1)} 万</span></div>` })),
+    ymax: .22, color: css('--hv'), yfmt: t => (t * 100).toFixed(0) + '%', lfmt: v => pct(v), name: '专升本比例' });
+  vbar('c-vu', { items: D.vu_share.map(d => ({ x: d.year, v: d.vu_share })), ymax: .12, color: css('--vu'), yfmt: t => (t * 100).toFixed(0) + '%', lfmt: v => pct(v), name: '职业本科占比',
+    target: { v: .10, label: '2025 年目标 ≥10%' } });
+  const Wg = k => D.wages.filter(d => d.indicator === k).map(d => [d.year, d.value]);
+  lineChart('c-wage', { series: [{ name: '高职起薪', color: css('--hv'), pts: Wg('hv_start_wage') }, { name: '本科起薪', color: css('--sv'), pts: Wg('ug_start_wage') }, { name: '农民工月均收入', color: css('--gh'), pts: Wg('migrant_monthly_income') }],
+    ymin: 2400, ymax: 6500, xmin: 2012, xmax: 2025, tfmt: v => fmt(v, 0) + ' 元', yfmt: v => v.toLocaleString(), label: '起薪' });
+  hbars('c-emp', { rows: [
+      { lab: '中职就业率（含升学）', vals: [{ v: 96, color: css('--tech'), note: '2021，教育部' }] },
+      { lab: '高职就业率', vals: [{ v: 91, color: css('--tech'), note: '2021，教育部' }] },
+      { lab: '中职就业对口度', vals: [{ v: 75.14, color: css('--extra'), note: '2022 届，质量年报' }] },
+      { lab: '高职就业对口度', vals: [{ v: 70.56, color: css('--extra'), note: '2022 届，质量年报' }] },
+      { lab: '高职起薪＜6000 元占比', vals: [{ v: 81.7, color: css('--hv'), note: '2023 届，麦可思' }] },
+      { lab: '本科起薪＜6000 元占比', vals: [{ v: 57.8, color: css('--hv'), note: '2023 届，麦可思' }] }],
+    xmax: 100, xfmt: t => t + '%', vfmt: v => v + '%', rh: 26, lpad: 150, rpad: 150 });
+}
+
+/* ---------- 07 河南 ---------- */
+function drawHenan() {
+  const C = D.henan_cmp;
+  lineChart('c-hn-share', { series: [{ name: '河南', color: css('--vu'), pts: C.map(d => [d.year, d.h_share]) }, { name: '全国', color: css('--gh'), pts: C.map(d => [d.year, d.n_share]) }],
+    ymin: .28, ymax: .46, xmin: 2017, xmax: 2025, yfmt: v => (v * 100).toFixed(0) + '%', tfmt: v => pct(v), label: '河南中职份额' });
+  // 百分位哑铃图 / percentile dumbbell
+  const LAB = { vg_ratio_enroll: '中职招生比例', sv_transition: '中职分流率', hv_per_10k: '高职密度', sv_equip_per_stu: '生均设备值', sv_stu_teacher: '生师比（越高越差）',
+    ext_teacher_ratio: '校外/行业教师比', cert_rate: '毕业生获证率', retention_g12: '一→二年级巩固率', postgrad_share: '教师研究生比例', gdp_pc: '人均 GDP' };
+  const host = document.getElementById('c-hn-rank'); host.innerHTML = ''; const W = Math.max(300, host.clientWidth), rh = 24, m = { t: 6, r: 16, b: 24, l: 130 }, keys = Object.keys(LAB), H = m.t + m.b + rh * keys.length;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '河南百分位' }, host); const X = v => m.l + v * (W - m.l - m.r);
+  el('rect', { x: X(0), y: m.t, width: X(1 / 3) - X(0), height: H - m.t - m.b, fill: css('--soft') }, svg);
+  [0, .25, .5, .75, 1].forEach(t => { el('line', { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: css('--rule') }, svg); el('text', { x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = t * 100 + '%'; });
+  keys.forEach((k, i) => { const a = D.henan_rank.find(d => d.var === k && d.year === 2018), b = D.henan_rank.find(d => d.var === k && d.year === 2024); const y = m.t + (i + .5) * rh;
+    el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', style: 'fill:var(--ink)' }, svg).textContent = LAB[k];
+    el('line', { x1: X(a.pr), x2: X(b.pr), y1: y, y2: y, stroke: css('--gh'), 'stroke-width': 2 }, svg);
+    el('circle', { cx: X(a.pr), cy: y, r: 4.5, fill: css('--gh') }, svg); const c = el('circle', { cx: X(b.pr), cy: y, r: 5, fill: css('--vu') }, svg);
+    c.addEventListener('pointermove', ev => showTip(`<b>${LAB[k]}</b><div>2018 百分位 <span class="mono">${pct(a.pr, 0)}</span>（${fmt(a.val, 3)}）</div><div>2024 百分位 <span class="mono">${pct(b.pr, 0)}</span>（${fmt(b.val, 3)}）</div>`, ev)); c.addEventListener('pointerleave', hideTip); });
+  stackBars('c-hn-lmdi', D.henan_lmdi, [['cohort', '--gh'], ['rate', '--vu']], { lo: -10, hi: 6, h: 240 });
+  const n25 = NAT.find(d => d.year === 2025).junior_grad;
+  const natIdx = [...NAT.filter(d => d.year >= 2017).map(d => [d.year, d.junior_grad / n25]), ...[...new Map(D.proj_sv.map(d => [d.year, d.junior])).entries()].filter(([y]) => y <= 2040).map(([y, j]) => [y, j / n25])];
+  lineChart('c-hn-proj', { series: [{ name: '全国', color: css('--gh'), pts: natIdx, dots: false }, { name: '河南', color: css('--vu'), pts: D.henan_proj.map(d => [d.year, d.idx]) }],
+    ymin: .2, ymax: 1.25, xmin: 2017, xmax: 2040, hlines: [[1]], bands: [[2025.5, 2040, css('--soft'), .9]], tfmt: v => v.toFixed(2), label: '初中毕业生指数' });
+  const HE = D.henan.filter(d => d.hv_enroll_zk != null);
+  const host2 = document.getElementById('c-hn-he'); host2.innerHTML = ''; const W2 = Math.max(300, host2.clientWidth), H2 = 240, m2 = { t: 22, r: 10, b: 26, l: 40 };
+  const svg2 = el('svg', { viewBox: `0 0 ${W2} ${H2}`, role: 'img', 'aria-label': '河南高等教育招生' }, host2); const gw = (W2 - m2.l - m2.r) / HE.length, Y2 = v => H2 - m2.b - v / 65 * (H2 - m2.t - m2.b);
+  [0, 20, 40, 60].forEach(t => { el('line', { x1: m2.l, x2: W2 - m2.r, y1: Y2(t), y2: Y2(t), stroke: css('--rule') }, svg2); el('text', { x: m2.l - 6, y: Y2(t) + 4, 'text-anchor': 'end' }, svg2).textContent = t; });
+  HE.forEach((d, i) => { const x0 = m2.l + i * gw + gw * .14, bw = gw * .34;
+    [[d.ug_enroll, '--sv'], [d.hv_enroll_zk, '--hv']].forEach(([v, c], j) => { const r = el('rect', { x: x0 + j * bw, y: Y2(v), width: bw - 1, height: Y2(0) - Y2(v), fill: css(c), rx: 1.5 }, svg2);
+      r.addEventListener('pointermove', ev => showTip(`<b>${d.year}</b><div>${j ? '高职（专科）' : '本科'}：<span class="mono">${fmt(v, 2)} 万</span></div><div>毛入学率 <span class="mono">${d.ger_higher}%</span></div>`, ev)); r.addEventListener('pointerleave', hideTip); });
+    el('text', { x: x0 + bw, y: H2 - 8, 'text-anchor': 'middle' }, svg2).textContent = d.year;
+    el('text', { x: x0 + bw, y: 12, 'text-anchor': 'middle', style: 'font-size:10px' }, svg2).textContent = Math.round(d.ger_higher) + '%'; });
+  el('text', { x: m2.l - 4, y: 12, 'text-anchor': 'end', style: 'font-size:10px' }, svg2).textContent = '毛入学率';
+  // 表格 / comparison table
+  const hp = PANEL.filter(d => d.region === '河南' && d.year === 2024)[0]; const tot = PANEL.filter(d => d.year === 2024);
+  const nat = { equip: tot.reduce((a, d) => a + d.sv_equip_per_stu * d.sv_students, 0) / tot.reduce((a, d) => a + d.sv_students, 0),
+    st: tot.reduce((a, d) => a + d.sv_students, 0) / tot.reduce((a, d) => a + d.sv_students / d.sv_stu_teacher, 0) };
+  const hr = D.retention.find(d => d.region === '河南' && d.year === 2024).retention_g12;
+  const qn = D.quality.find(d => d.year === 2024);
+  document.getElementById('t-hn').innerHTML = `<thead><tr><th>指标（2024，教育部口径）</th><th>河南</th><th>全国</th></tr></thead><tbody>
+    <tr><td>中职占高中阶段招生</td><td class="mono">${pct(hp.vg_ratio_enroll)}</td><td class="mono">${pct(NAT.find(d => d.year === 2024).share_sv_moe)}</td></tr>
+    <tr><td>中职在校生（万人）</td><td class="mono">${fmt(hp.sv_students / 1e4, 1)}</td><td class="mono">${fmt(tot.reduce((a, d) => a + d.sv_students, 0) / 1e4, 1)}</td></tr>
+    <tr><td>中职生均设备值（元）</td><td class="mono">${fmt(hp.sv_equip_per_stu, 0)}</td><td class="mono">${fmt(nat.equip, 0)}</td></tr>
+    <tr><td>中职生师比</td><td class="mono">${fmt(hp.sv_stu_teacher, 1)}</td><td class="mono">${fmt(nat.st, 1)}</td></tr>
+    <tr><td>一→二年级巩固率</td><td class="mono">${pct(hr)}</td><td class="mono">${pct(qn.ret12)}</td></tr>
+    <tr><td>每万人高职在校生</td><td class="mono">${fmt(hp.hv_per_10k, 0)}</td><td class="mono">${fmt(tot.reduce((a, d) => a + d.hv_per_10k * d.pop_10k, 0) / tot.reduce((a, d) => a + d.pop_10k, 0), 0)}</td></tr>
+    <tr><td>人均 GDP（元）</td><td class="mono">${fmt(hp.gdp_pc, 0)}</td><td class="mono">—</td></tr></tbody>`;
+}
+
+/* ---------- 渲染 ---------- */
+function renderAll() { drawEnroll(); drawShare(); drawLmdi(); drawGravity(); renderSpace(); drawSigma(); drawTheil(); drawVP(); drawCoef(); drawStruct(); drawMajor(); drawTeach(); drawExit(); drawHenan(); drawTypes(); drawProj(); }
+renderAll();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>

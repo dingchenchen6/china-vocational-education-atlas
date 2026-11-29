@@ -1,0 +1,414 @@
+
+<div class="topbar"><div class="tb-in">
+  <span class="brand">职教时空图谱</span>
+  <span class="tb-meta">研究论文 · 数据报告 · 交互版</span>
+  <a class="tb-link" href="https://github.com/dingchenchen6/china-vocational-education-atlas" target="_blank" rel="noopener">代码与数据</a>
+</div></div>
+
+<header class="paper-head">
+  <div class="kicker">研究论文 · 数据报告</div>
+  <h1>“上移”与“锚定”：中国职业教育的时空格局、驱动机制、结构性矛盾与发展路径</h1>
+  <p class="subtitle">基于 2012–2025 年统计公报、31 省 × 8 年面板与河南专题的多源数据挖掘</p>
+  <p class="meta"><span>数据截至 2025 年统计公报（2026 年发布）</span><span>版本 2026-11</span><span>交互图可悬停查看数值</span></p>
+
+  <section class="abstract" aria-labelledby="h-abs">
+    <h2 id="h-abs">摘要</h2>
+    <dl>
+      <dt>背景</dt><dd>2012 年以来，职业教育被定位为“与普通教育同等重要的教育类型”，同时学龄人口进入剧烈波动期。职业教育的规模与结构怎样变化，变化从何而来，差异由何决定，未来受何约束，仍缺少统一口径下的定量回答。</dd>
+      <dt>数据与方法</dt><dd>整合教育部统计公报与分省教育统计、国家统计局统计公报与统计年鉴、教育经费公告、质量年报、麦可思就业报告、农民工监测调查及河南省教育公报，协调 2021 年技工学校移出中职统计的口径断裂；综合运用分段回归、LMDI 分解、空间自相关、Theil 分解、σ/β 收敛、双向固定效应与方差分解、随机森林留一省交叉验证、Ward 聚类和队列情景推演。</dd>
+      <dt>结果</dt><dd>（1）职教重心指数由 1.38 升至 1.53，2025 年高职招生首超中职；（2）2020–2025 年中职招生净减 118.6 万人，分流率效应（−190.0 万）远超人口效应（+71.4 万）；（3）职普比方差 59.8% 由省份制度独有解释，经济—人口变量仅 0.5%；（4）中职生均经费与普高之比由 1.00 降至 0.92，企业来源教师比例由 14.4% 降至 10.5%；（5）约一成学生未升入二年级，51.4% 的在校生位于设备与师资“双短板”省份；（6）职业本科占比 2.7%，距 10% 目标约 7 个百分点，高职起薪与农民工平均收入相当；（7）河南中职份额由 42.7% 降至 30.3%，2040 年初中毕业生仅为 2025 年的 34%。</dd>
+      <dt>结论</dt><dd>中国职业教育正从“以中职为主体的分流体系”转向“以高职为重心的层级体系”。下一阶段应以质量与出口为治理目标，以财政和师资平等为制度底线，以出生队列为规划约束，并按省域模式分类施策。</dd>
+    </dl>
+    <p class="kw"><b>关键词</b>职业教育；职普比；LMDI 分解；省级面板；空间不平等；人口队列；就业与收入；河南</p>
+  </section>
+
+  <div class="kpis" role="list" aria-label="主要发现">
+    <div class="kpi" role="listitem"><b>1.38→1.53</b><span>职教重心指数（2017→2025）</span></div>
+    <div class="kpi" role="listitem"><b>−190 万</b><span>2020–2025 年分流率效应</span></div>
+    <div class="kpi" role="listitem"><b>59.8%</b><span>职普比方差的省份制度独有解释</span></div>
+    <div class="kpi" role="listitem"><b>51.4%</b><span>在“双短板”省份就读的中职生</span></div>
+    <div class="kpi" role="listitem"><b>2.7%</b><span>职业本科占比（目标 ≥10%）</span></div>
+    <div class="kpi" role="listitem"><b>0.34</b><span>河南 2040 年初中毕业生指数</span></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <div class="toc-title">目录</div>
+  <ol>
+    <li><a href="#s1">1 引言</a></li>
+    <li><a href="#s2">2 数据与方法</a></li>
+    <li><a href="#s3">3 结果</a>
+      <ol>
+        <li><a href="#s3-1">3.1 时间演变</a></li><li><a href="#s3-2">3.2 空间格局</a></li><li><a href="#s3-3">3.3 驱动机制</a></li>
+        <li><a href="#s3-4">3.4 结构性矛盾</a></li><li><a href="#s3-5">3.5 教育教学难点</a></li><li><a href="#s3-6">3.6 升学、就业与收入</a></li>
+        <li><a href="#s3-7">3.7 河南专题</a></li><li><a href="#s3-8">3.8 省域模式</a></li><li><a href="#s3-9">3.9 人口情景</a></li>
+      </ol></li>
+    <li><a href="#s4">4 讨论</a></li>
+    <li><a href="#s5">5 政策启示与发展路径</a></li>
+    <li><a href="#s6">6 局限与展望</a></li>
+    <li><a href="#s7">7 结论</a></li>
+    <li><a href="#refs">参考文献</a></li>
+    <li><a href="#appx">附录</a></li>
+  </ol>
+</nav>
+
+<article class="paper">
+
+<section id="s1">
+  <h2>1 引言</h2>
+  <h3>1.1 研究背景</h3>
+  <p>职业教育同时承担教育公平、人力资本积累与产业技能供给三重功能。2014 年《关于加快发展现代职业教育的决定》、2019 年《国家职业教育改革实施方案》与高职扩招、2021 年《关于推动现代职业教育高质量发展的意见》、2022 年新修订《职业教育法》相继出台<a class="cite" href="#refs">[1–5]</a>。2022 年《中国职业教育发展白皮书》把职业教育定位为“与普通教育同等重要的教育类型”<a class="cite" href="#refs">[6]</a>，新法则以“因地制宜、统筹推进职业教育与普通教育协调发展”取代了此前“职普比大体相当”的刚性表述。</p>
+  <p>与此同时，学龄人口进入剧烈波动期：2012 年前后出生高峰的队列正在进入高中阶段，而 2017 年后出生人数持续下降，2025 年全国出生仅 792 万。职业教育要在“先挤后空”的人口周期中完成类型化转型。</p>
+  <h3>1.2 已有研究与不足</h3>
+  <p>经济学研究发现，中职在提升学生技能方面效果有限且辍学率较高<a class="cite" href="#refs">[7, 8]</a>，职业教育的早期就业优势可能在生命周期后段转为劣势<a class="cite" href="#refs">[9]</a>；社会学研究关注分流与社会再生产<a class="cite" href="#refs">[10–14]</a>；政治经济学从集体技能形成与制度演化讨论治理结构<a class="cite" href="#refs">[15, 16]</a>。已有研究的不足在于：统计口径断裂未被系统处理；中职招生变化的人口与分流来源没有被分解；省际差异的决定机制缺少可检验证据；教学过程与出口回报缺少与规模结构的联合分析。</p>
+  <h3>1.3 研究问题与贡献</h3>
+  <ol class="rq">
+    <li><b>时间</b>：规模、层级与职普结构怎样演变，变化来自人口还是分流？</li>
+    <li><b>空间</b>：省际差距在收敛还是发散，差距在区域之间还是区域内部？</li>
+    <li><b>机制</b>：职普结构由经济—产业基本面决定，还是由各省制度锚定？</li>
+    <li><b>过程与出口</b>：教学过程的短板在哪里，升学、就业与起薪如何？</li>
+    <li><b>未来与河南</b>：已出生队列给 2040 年前设定了怎样的边界，河南面临什么？</li>
+  </ol>
+  <figure class="fig">
+    <div class="flow" aria-label="研究框架图">
+      <div class="fl-col"><div class="fl-h">多源数据</div><div class="fl-b">统计公报 · 分省教育统计 · 统计年鉴 · 经费公告 · 质量年报 · 就业调查 · 河南公报</div></div>
+      <div class="fl-arrow" aria-hidden="true">→</div>
+      <div class="fl-col"><div class="fl-h">口径协调与质控</div><div class="fl-b">技工学校双向协调 · OCR + 会计恒等式校验 · 与公报合计逐年核对</div></div>
+      <div class="fl-arrow" aria-hidden="true">→</div>
+      <div class="fl-col wide"><div class="fl-h">五类分析</div><div class="fl-b">时间（断点、LMDI）· 空间（Moran、Theil、收敛）· 机制（固定效应、方差分解、随机森林）· 过程与出口 · 队列推演与河南专题</div></div>
+      <div class="fl-arrow" aria-hidden="true">→</div>
+      <div class="fl-col"><div class="fl-h">结论与路径</div><div class="fl-b">八个命题 · 八条路径 · 河南路径</div></div>
+    </div>
+    <figcaption><b>图 0 | 研究框架。</b>概念示意图，不含数据。</figcaption>
+  </figure>
+  <p>本文的贡献在于：构建跨 2021 年口径断裂的协调序列，并以 LMDI 对中职招生做精确的“人口—分流”分解；用方差分解与留一省交叉验证把“制度锚定”变为可检验命题；把教学过程、升学通道与起薪回报纳入同一框架；把出生与在校队列约束引入职业教育规划，并以河南为例做省级推演。</p>
+</section>
+
+<section id="s2">
+  <h2>2 数据与方法</h2>
+  <h3>2.1 数据来源</h3>
+  <div class="tablewrap"><table class="tbl">
+    <caption>表 1 | 数据来源与用途</caption>
+    <thead><tr><th>来源</th><th>时段</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/" target="_blank" rel="noopener">教育部 全国教育事业发展统计公报</a></td><td class="mono">2010–2025</td><td>全国规模、生师比、“双师型”、毛入学率、专升本、五年制贯通</td></tr>
+      <tr><td><a href="http://www.moe.gov.cn/jyb_sjzl/moe_560/" target="_blank" rel="noopener">教育部 教育统计数据（全国与分地区表）</a></td><td class="mono">2017–2024</td><td>分省招生、分年级在校生、学校、教师职称学历、资产、证书；专业大类</td></tr>
+      <tr><td><a href="https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html" target="_blank" rel="noopener">国家统计局 国民经济和社会发展统计公报</a></td><td class="mono">2008–2025</td><td>出生人口、中职（含技工）总量</td></tr>
+      <tr><td><a href="https://www.stats.gov.cn/sj/ndsj/2025/indexch.htm" target="_blank" rel="noopener">国家统计局 中国统计年鉴</a></td><td class="mono">2018–2025 版</td><td>分省 GDP、人口、城镇化；出生率；技工学校序列</td></tr>
+      <tr><td><a href="http://www.moe.gov.cn/srcsite/A05/s3040/202412/t20241219_1167656.html" target="_blank" rel="noopener">全国教育经费执行情况统计公告</a></td><td class="mono">2017–2023</td><td>分学段生均一般公共预算教育经费</td></tr>
+      <tr><td><a href="https://news.eol.cn/yaowen/202306/t20230612_2435553.shtml" target="_blank" rel="noopener">麦可思就业报告（转引）</a>；<a href="https://www.stats.gov.cn/sj/zxfb/202504/t20250430_1959523.html" target="_blank" rel="noopener">农民工监测调查报告</a></td><td class="mono">2012–2025</td><td>起薪与收入</td></tr>
+      <tr><td><a href="https://www.news.cn/fortune/20240129/e8237945915f4ce1965b6dcd79083931/c.html" target="_blank" rel="noopener">《2023 中国职业教育质量年度报告》</a>；<a href="http://www.moe.gov.cn/fbh/live/2022/54487/mtbd/202205/t20220524_630019.html" target="_blank" rel="noopener">教育部发布会</a></td><td class="mono">2021–2022</td><td>就业率、对口度</td></tr>
+      <tr><td><a href="https://jyt.henan.gov.cn/" target="_blank" rel="noopener">河南省教育事业发展统计公报</a>；<a href="https://tjj.henan.gov.cn/" target="_blank" rel="noopener">河南统计公报</a></td><td class="mono">2017–2025</td><td>河南专题</td></tr>
+    </tbody>
+  </table></div>
+  <h3>2.2 口径协调与质量控制</h3>
+  <p>2012–2020 年公报中的“中等职业教育”包含技工学校，2021 年起不含。本文构建“教育部口径”和“含技工口径”两套序列，技工学校数据取自《中国统计年鉴》。分省表为教育部口径，各年全国合计与公报一致。年鉴分地区表仅以图片发布，经 OCR 转录后逐行检验“三次产业之和 = GDP”，248 个省—年单元全部通过（其中 20 个人工核读）。</p>
+  <h3>2.3 指标与方法</h3>
+  <div class="tablewrap"><table class="tbl">
+    <caption>表 2 | 核心指标与分析方法</caption>
+    <thead><tr><th>维度</th><th>指标 / 方法</th><th>定义或要点</th></tr></thead>
+    <tbody>
+      <tr><td>结构</td><td>职普比；中职分流率</td><td>中职招生 /（中职 + 普高招生）；中职招生 / 初中毕业生</td></tr>
+      <tr><td>层级</td><td>重心指数</td><td>招生加权平均培养层级（1 中职，2 高职专科，3 职业本科）</td></tr>
+      <tr><td>条件与过程</td><td>生均设备、生师比、获证率、年级巩固率、教师职称学历</td><td>巩固率 = t 年二年级 / t−1 年一年级，为流失代理</td></tr>
+      <tr><td>时间</td><td>分段回归；LMDI-I 分解</td><td>ΔE = 队列效应 + 分流率效应，逐年精确</td></tr>
+      <tr><td>空间</td><td>Moran's I；Theil 分解；σ/β 收敛</td><td>Queen 邻接、999 次置换；四大区域分解；HC3 稳健标准误</td></tr>
+      <tr><td>机制</td><td>双向固定效应；方差分解；GAM；随机森林</td><td>省级聚类标准误；留一省交叉验证检验外推能力</td></tr>
+      <tr><td>类型与未来</td><td>Ward 聚类；队列情景推演</td><td>bootstrap Jaccard 稳定性；出生与在校队列推算至 2040 年</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s3">
+  <h2>3 结果</h2>
+
+  <section id="s3-1" class="sub">
+    <h3>3.1 时间演变：分化、断点与重心上移</h3>
+    <p class="lead">中职招生在 2020–2025 年净减 118.6 万人，原因是分流率下降，而非学龄人口减少。</p>
+    <figure class="fig">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span class="pl">a</span>招生规模<small>万人</small></div>
+          <div class="controls"><span class="seg" role="group" aria-label="中职口径"><button type="button" data-cal="both" aria-pressed="true">两种口径</button><button type="button" data-cal="moe" aria-pressed="false">教育部口径</button><button type="button" data-cal="incl" aria-pressed="false">含技工</button></span></div>
+          <div class="chart" id="c-enroll"></div><div class="legend" id="l-enroll"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>中职占高中阶段招生比例</div><div class="chart" id="c-share"></div>
+          <div class="legend"><span><i style="background:var(--ink)"></i>含技工</span><span><i style="background:var(--gh)"></i>教育部口径</span><span><i class="sq" style="background:color-mix(in srgb,var(--extra) 25%,transparent)"></i>断点 95% CI</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">c</span>LMDI 分解<small>万人</small></div><div class="chart" id="c-lmdi"></div>
+          <div class="legend"><span><i class="sq" style="background:var(--gh)"></i>队列规模效应</span><span><i class="sq" style="background:var(--sv)"></i>分流率效应</span><span><i class="sq" style="background:var(--ink);border-radius:50%"></i>净变化</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">d</span>职教重心指数</div><div class="chart" id="c-gravity"></div></div>
+      </div>
+      <figcaption><b>图 1 | 2012–2025 年职业教育的时间演变。</b>a，各类教育招生，2020.5 竖线为 2021 年统计口径调整；b，中职份额与分段回归（断点 2014.6、2021.8）；c，中职（含技工）招生年变化的 LMDI 分解，两效应之和逐年等于净变化；d，招生加权平均培养层级。</figcaption>
+    </figure>
+    <p><b>结果。</b>中职（含技工）占高中阶段招生比例由 2012 年的 47.2% 降至 2025 年的 32.9%（教育部口径 25.6%），Davies 检验拒绝斜率不变（p = 0.003），两个断点为 2014.6 年与 2021.8 年［95% CI：2021.2–2022.3］。2012–2016 年中职净减 161.3 万人，主要来自队列收缩（−104.4 万）；2020–2025 年初中毕业生由 1535 万增至 1724 万，队列效应 +71.4 万，分流率效应 −190.0 万。重心指数由 1.38 升至 1.53，2025 年高职（专科）招生 551.7 万人，首次超过中职（含技工）的 526.5 万人。</p>
+    <p><b>解释。</b>本轮收缩发生在学龄人口增长期，与家庭对普高—本科路径的偏好、地方普高扩容以及“协调发展”的政策表述同步。断点与政策节点在时间上重合，属于时序证据，不构成因果识别。</p>
+  </section>
+
+  <section id="s3-2" class="sub">
+    <h3>3.2 空间格局：省际分化与收敛</h3>
+    <p class="lead">31 个省份中有 28 个中职份额下降；差距的六成以上发生在四大区域内部。</p>
+    <figure class="fig">
+      <div class="panel">
+        <div class="controls">
+          <label for="sel-ind">指标</label>
+          <select id="sel-ind">
+            <option value="vg_ratio_enroll">中职占高中阶段招生比例</option>
+            <option value="hv_per_10k">每万人高职（专科）在校生</option>
+            <option value="sv_equip_per_stu">中职生均教学仪器设备值（元）</option>
+            <option value="sv_stu_teacher">中职生师比</option>
+            <option value="ext_teacher_ratio">校外教师+行业导师 / 专任教师</option>
+          </select>
+          <label for="sel-year">年份 <span class="mono" id="yr-lab">2024</span></label>
+          <input type="range" id="sel-year" min="2017" max="2024" step="1" value="2024">
+          <span class="seg" role="group" aria-label="显示方式"><button type="button" data-mode="level" aria-pressed="true">水平值</button><button type="button" data-mode="change" aria-pressed="false">相对 2017 变化</button></span>
+        </div>
+        <div class="map-wrap"><div><div class="map chart" id="map"></div><div class="ramp" id="ramp"></div></div><div class="rank" id="rank" aria-label="省份排序"></div></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="panel"><div class="ph"><span class="pl">b</span>σ 收敛：省际变异系数</div><div class="chart" id="c-sigma"></div><div class="legend" id="l-sigma"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">c</span>Theil 分解<small>人口加权</small></div>
+          <div class="controls"><span class="seg" role="group" aria-label="Theil 指标"><button type="button" data-th="sv_equip_per_stu" aria-pressed="true">生均设备</button><button type="button" data-th="hv_per_10k" aria-pressed="false">高职密度</button><button type="button" data-th="vg_ratio_enroll" aria-pressed="false">职普比</button></span></div>
+          <div class="chart" id="c-theil"></div><div class="legend"><span><i class="sq" style="background:var(--vu)"></i>区域间</span><span><i class="sq" style="background:var(--gh)"></i>区域内</span></div></div>
+      </div>
+      <figcaption><b>图 2 | 省际空间格局与收敛。</b>a，分省地图（可切换指标、年份与变化模式，底图审图号 GS(2024)0650，右下为南海诸岛，灰色为无数据）；b，五项指标的省际变异系数；c，人口加权 Theil 指数的四大区域分解。分省数据为教育部口径，不含技工学校。</figcaption>
+    </figure>
+    <p><b>结果。</b>2024 年中职份额在 16.8%（甘肃）至 41.3%（青海）之间，高职密度在 35（西藏）至 182 人/万人（江西）之间，生均设备值北京是贵州的 15.9 倍。生均设备值的变异系数由 2020 年的 1.20 降至 2024 年的 0.78，Theil 指数由 0.301 降至 0.162；中职生师比的变异系数由 0.31 升至 0.43，高职密度的 Theil 指数由 0.020 升至 0.028。</p>
+    <p><b>解释。</b>全局 Moran's I 普遍低于 0.15，邻省之间几乎没有扩散；区域内差距占 61%–83%，“东中西”框架只能解释约四分之一。职业教育格局以省级行政单元为界分割：硬件在收敛，师资与高职规模在分化。</p>
+  </section>
+
+  <section id="s3-3" class="sub">
+    <h3>3.3 驱动机制：结构由制度锚定，条件随基本面变化</h3>
+    <p class="lead">职普比的省际差异主要来自各省固有的制度安排，产业结构与经济水平几乎没有独立解释力。</p>
+    <figure class="fig">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span class="pl">a</span>方差分解<small>R² 各组成部分</small></div><div class="chart" id="c-vp"></div><div class="legend" id="l-vp"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>标准化系数<small>95% CI</small></div>
+          <div class="controls"><span class="seg" role="group" aria-label="结果变量"><button type="button" data-out="y_vg" aria-pressed="true">职普比</button><button type="button" data-out="y_hv" aria-pressed="false">高职密度</button><button type="button" data-out="y_eq" aria-pressed="false">生均设备</button></span></div>
+          <div class="chart" id="c-coef"></div><div class="legend"><span><i style="background:var(--sv)"></i>组间（年份 FE）</span><span><i style="background:var(--hv)"></i>组内（省份+年份 FE）</span><span>实心 = p &lt; 0.05</span></div></div>
+      </div>
+      <figcaption><b>图 3 | 驱动机制。</b>a，R² 分解为省份固定效应独有、共享、协变量独有、年份与残差；b，人均 GDP、第二产业占比、城镇化率、队列压力的标准化系数，标准误按省份聚类。n = 248（31 省 × 8 年）。</figcaption>
+    </figure>
+    <p><b>结果。</b>职普比方差中省份固定效应独有部分占 59.8%，四个经济—人口协变量独有部分仅 0.5%；组内模型无任何协变量在 5% 水平显著；随机森林留一省外推 R² 为 −0.24。生均设备值有 67.5% 由省份特征与基本面共同解释，外推 R² 为 0.65；城镇化是高职密度（β = 0.56）与生均设备（β = 0.40）最稳健的省内驱动因素。</p>
+    <p><b>解释。</b>各省招生计划、中考政策与普高建设的历史路径决定职普格局，与产业结构基本脱钩。这与新《职业教育法》允许“因地制宜”的制度设计一致，也符合集体技能形成理论关于制度路径依赖的判断<a class="cite" href="#refs">[15, 16]</a>。</p>
+  </section>
+
+  <section id="s3-4" class="sub">
+    <h3>3.4 结构性矛盾：财政、师资、专业与“双轨”</h3>
+    <p class="lead">“同等重要的教育类型”在财政与师资两个维度尚未兑现。</p>
+    <figure class="fig">
+      <div class="grid3">
+        <div class="panel"><div class="ph"><span class="pl">a</span>财政平价比</div><div class="chart" id="c-fiscal"></div><div class="legend"><span><i style="background:var(--sv)"></i>中职/普高</span><span><i style="background:var(--hv)"></i>中职/普通高校</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>生师比</div><div class="chart" id="c-st"></div><div class="legend"><span><i style="background:var(--sv)"></i>中职</span><span><i style="background:var(--hv)"></i>高职（专科）</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">c</span>产教融合师资</div><div class="chart" id="c-teach"></div><div class="legend"><span><i style="background:var(--extra)"></i>校外+行业导师/专任</span><span><i style="background:var(--tech)"></i>“双师型”占专业课教师</span></div></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><span class="pl">d</span>专业结构调整<small>招生占比变化（百分点），右侧为招生增幅</small></div>
+        <div class="controls"><span class="seg" role="group" aria-label="层次"><button type="button" data-maj="hv" aria-pressed="true">高职 2017→2022</button><button type="button" data-maj="sv" aria-pressed="false">中职 2021→2024</button></span></div>
+        <div class="chart" id="c-major"></div>
+        <div class="legend"><span><i class="sq" style="background:var(--tech)"></i>第一产业类</span><span><i class="sq" style="background:var(--sv)"></i>第二产业类</span><span><i class="sq" style="background:var(--extra)"></i>电子与信息类</span><span><i class="sq" style="background:var(--hv)"></i>其他第三产业类</span></div></div>
+      <figcaption><b>图 4 | 结构性矛盾。</b>a，生均一般公共预算教育经费之比（1 = 持平）；b，生师比，阴影为 2019–2021 年高职扩招期，虚线为 18:1；c，企业来源教师与“双师型”比例；d，专业大类招生占比变化。</figcaption>
+    </figure>
+    <p><b>结果。</b>中职与普高的生均财政经费之比由 2017 年的 1.00 降至 2023 年的 0.92；高职生师比在扩招期升至 20.3:1；企业来源教师比例由 14.4% 降至 10.5%，“双师型”认定比例则由 55.5% 升至 57.5%；2021–2024 年中职教育与体育类招生降 47.5%、土木建筑类降 49.5%；技工学校占中职招生比例由 20.8% 升至 29.7%。</p>
+    <p><b>解释。</b>财政投入的相对地位下降与“类型平等”定位相悖；“双师型”提升更多来自资格认定；专业结构对出生人口骤降、房地产下行这类“看得见的冲击”反应迅速，但第二产业类专业份额长期低于第二产业增加值占比；教育与人社两套体系并行，统计与资源分割。</p>
+  </section>
+
+  <section id="s3-5" class="sub">
+    <h3>3.5 教育教学难点：过程质量与办学条件</h3>
+    <p class="lead">约一成学生没能升入二年级，半数学生在“双短板”省份就读，新进教师大量积压在职称体系之外。</p>
+    <figure class="fig">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span class="pl">a</span>获证率与年级巩固率</div><div class="chart" id="c-quality"></div>
+          <div class="legend"><span><i style="background:var(--extra)"></i>毕业生获证率</span><span><i style="background:var(--sv)"></i>一→二年级巩固率</span><span><i style="background:var(--tech)"></i>二→三年级巩固率</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>专任教师结构<small>2017 与 2024</small></div><div class="chart" id="c-tq"></div>
+          <div class="legend"><span><i class="sq" style="background:var(--gh)"></i>2017</span><span><i class="sq" style="background:var(--sv)"></i>2024</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">c</span>各省一→二年级巩固率</div>
+          <div class="controls"><label for="sel-ret">高亮省份</label><select id="sel-ret"></select></div><div class="chart" id="c-ret"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">d</span>办学条件“双短板”<small>2024</small></div><div class="chart" id="c-dual"></div>
+          <div class="legend"><span><i class="sq" style="background:var(--vu)"></i>双短板</span><span><i class="sq" style="background:var(--hv)"></i>设备短板</span><span><i class="sq" style="background:var(--extra)"></i>师资短板</span><span><i class="sq" style="background:var(--sv)"></i>相对充足</span></div></div>
+      </div>
+      <figcaption><b>图 5 | 教育教学难点。</b>a，全国中职毕业生获证率（灰底为 2021 年起“职业类证书”新口径）与年级巩固率；b，专任教师职称与学历结构；c，各省巩固率（灰点为各省，黑线为 31 省中位数，红线为所选省份）；d，生均设备值与生师比，虚线为 31 省中位数，点大小为在校生。</figcaption>
+    </figure>
+    <p><b>结果。</b>毕业生获证率由 79.2% 降至 51.8%（2021 年口径调整）；一→二年级巩固率在 88%–91%；教师研究生学历比例由 7.6% 升至 10.1%，副高及以上职称由 25.4% 降至 23.4%，“未定职级”由 10.3% 升至 21.9%；2024 年 11 个双短板省份合计 631.5 万在校生，占全国 51.4%，云南、河南、青海的巩固率低于 80%。</p>
+    <p><b>解释。</b>证书制度转轨期间，技能等级证书尚未补上原职业资格证书的覆盖面；学业基础、专业认同与学校条件共同作用于流失；师资学历升级快于职业发展通道建设；条件短板集中在人口大省，全国平均值会低估多数学生实际面对的条件。巩固率含转学与学制差异，仅为流失代理。</p>
+  </section>
+
+  <section id="s3-6" class="sub">
+    <h3>3.6 升学、就业与收入：出口结构</h3>
+    <p class="lead">“高就业率、中对口、低起薪”：高职起薪与农民工平均收入相当，职业本科离 10% 目标约差 7 个百分点。</p>
+    <figure class="fig">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span class="pl">a</span>初中后去向<small>占初中毕业生比例</small></div><div class="chart" id="c-trans"></div>
+          <div class="legend"><span><i style="background:var(--gh)"></i>普高招生</span><span><i style="background:var(--tech)"></i>中职（含技工）招生</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>专升本比例</div><div class="chart" id="c-zsb"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">c</span>职业本科占高等职业教育招生</div><div class="chart" id="c-vu"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">d</span>起薪与收入<small>元/月，名义值</small></div><div class="chart" id="c-wage"></div>
+          <div class="legend"><span><i style="background:var(--hv)"></i>高职起薪</span><span><i style="background:var(--sv)"></i>本科起薪</span><span><i style="background:var(--gh)"></i>农民工月均收入</span></div></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><span class="pl">e</span>就业率、对口度与起薪分布<small>不同来源与口径，仅作量级比较</small></div><div class="chart" id="c-emp"></div></div>
+      <figcaption><b>图 6 | 升学、就业与收入。</b>a，普高与中职招生占初中毕业生比例；b，专科起点本科招生 / 当年高职毕业生；c，职业本科占比，红线为 2021 年《意见》的 2025 年目标；d，麦可思毕业半年后月收入与国家统计局农民工月均收入（人群与职业阶段不同，仅作量级参照）；e，就业与收入指标汇总。</figcaption>
+    </figure>
+    <p><b>结果。</b>普高招生占初中毕业生比例由 50.9% 升至 62.4%；专升本比例 2021 年达 18.4% 后回落至 15.7%；职业本科占比由 0.7% 升至 2.7%；中职就业率（含升学）96% 以上、高职 91% 以上，对口度 70.6%–75.1%；2023 届高职起薪 4683 元（2012 届 2731 元，年均名义增长 5.0%），本科高出 29%，81.7% 的高职起薪低于 6000 元；同年农民工月均收入 4780 元。</p>
+    <p><b>解释。</b>高就业率主要反映“有工作”，对口度与起薪反映工作质量。在学历—收入梯度明显的劳动力市场中，高职起薪与非学历劳动力相当，家庭理性地选择普高—本科路径，分流率下降并不只是观念问题。</p>
+  </section>
+
+  <section id="s3-7" class="sub">
+    <h3>3.7 河南专题：全国问题的“放大样本”</h3>
+    <p class="lead">河南同时承受最大的学龄人口规模、最薄的生均条件、最高水平的流失信号与最陡的人口断崖。</p>
+    <div class="kpis kpis4" role="list">
+      <div class="kpi" role="listitem"><b>42.7→30.3%</b><span>中职（含技工）份额 2017→2025</span></div>
+      <div class="kpi" role="listitem"><b>78.2%</b><span>2024 年一→二年级巩固率，全国倒数第二</span></div>
+      <div class="kpi" role="listitem"><b>5450 元</b><span>中职生均设备值，约为全国 54%</span></div>
+      <div class="kpi" role="listitem"><b>170→57 万</b><span>初中毕业生 2027 峰值→2040 推演</span></div>
+    </div>
+    <figure class="fig">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span class="pl">a</span>中职份额：河南与全国</div><div class="chart" id="c-hn-share"></div>
+          <div class="legend"><span><i style="background:var(--vu)"></i>河南</span><span><i style="background:var(--gh)"></i>全国</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>河南在 31 省中的百分位</div><div class="chart" id="c-hn-rank"></div>
+          <div class="legend"><span><i class="sq" style="background:var(--gh);border-radius:50%"></i>2018</span><span><i class="sq" style="background:var(--vu);border-radius:50%"></i>2024</span><span>灰底为后三分之一</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">c</span>河南 LMDI 分解<small>万人</small></div><div class="chart" id="c-hn-lmdi"></div>
+          <div class="legend"><span><i class="sq" style="background:var(--gh)"></i>队列规模效应</span><span><i class="sq" style="background:var(--vu)"></i>分流率效应</span><span><i class="sq" style="background:var(--ink);border-radius:50%"></i>净变化</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">d</span>初中毕业生指数<small>2025 = 1</small></div><div class="chart" id="c-hn-proj"></div>
+          <div class="legend"><span><i style="background:var(--vu)"></i>河南</span><span><i style="background:var(--gh)"></i>全国</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">e</span>河南高等教育招生<small>万人；顶部为毛入学率</small></div><div class="chart" id="c-hn-he"></div>
+          <div class="legend"><span><i class="sq" style="background:var(--sv)"></i>本科（普通+职业）</span><span><i class="sq" style="background:var(--hv)"></i>高职（专科）</span></div></div>
+        <div class="panel"><div class="ph"><span class="pl">f</span>河南中职关键指标<small>2024</small></div><div class="tablewrap"><table class="tbl" id="t-hn"></table></div></div>
+      </div>
+      <figcaption><b>图 7 | 河南专题。</b>a，中职（含技工）占高中阶段招生比例（河南公报口径，技工数据滞后一年）；b，十项指标在 31 省中的百分位；c，中职招生年变化的 LMDI 分解；d，初中毕业生指数，河南推演依次基于初中在校、小学在校与出生队列（2020 年出生为推算值）；e，高职与本科招生；f，与全国比较。</figcaption>
+    </figure>
+    <p><b>结果。</b>河南中职份额降幅（12.4 个百分点）大于全国（9.2），2018 年起低于全国；2017–2025 年人口效应 +12.3 万、分流率效应 −21.4 万；高职密度稳居全国前列（百分位 93%），生均设备与巩固率处于末位；河南初中毕业生约 2027 年达峰（约 170 万），2040 年降至约 56.5 万，仅为 2025 年的 34%（全国 48%）。若维持 30.3% 的份额，河南中职招生将由 43.8 万降至约 14.7 万。</p>
+    <p><b>解释。</b>河南普高招生 8 年增长 42%，承接了人口增长与家庭升学需求；中职在校生规模大、投入相对不足，条件短板与流失信号叠加；2025 年出生 61.1 万（2019 年为 120 万），小学招生已比 2019 年下降 34.5%，人口断崖已写入入学数据。</p>
+  </section>
+
+  <section id="s3-8" class="sub">
+    <h3>3.8 省域模式</h3>
+    <p class="lead">九项指标的 Ward 聚类给出五种发展模式，各需不同的政策组合。</p>
+    <figure class="fig">
+      <div class="panel"><div class="map chart" id="map-type" style="max-width:720px;margin:0 auto"></div></div>
+      <div class="types" id="type-cards"></div>
+      <figcaption><b>图 8 | 省级职业教育发展模式。</b>Ward 层次聚类（k = 5），平均轮廓系数 0.20，bootstrap Jaccard 稳定性 0.66–0.91；省域差异更接近连续谱，类型用于政策沟通。</figcaption>
+    </figure>
+  </section>
+
+  <section id="s3-9" class="sub">
+    <h3>3.9 人口情景：先挤后空</h3>
+    <p class="lead">高中阶段入学人口约在 2027 年达峰，2040 年将比峰值少约六成。</p>
+    <figure class="fig">
+      <div class="grid2">
+        <div class="panel"><div class="ph"><span class="pl">a</span>中职（含技工）招生情景<small>万人</small></div><div class="controls" id="scn-ctl"></div><div class="chart" id="c-proj-sv"></div></div>
+        <div class="panel"><div class="ph"><span class="pl">b</span>高职（专科）招生情景<small>万人</small></div><div class="chart" id="c-proj-hv"></div>
+          <div class="legend"><span><i style="background:var(--ink)"></i>观测</span><span><i style="background:var(--hv)"></i>H1 参与率维持</span><span><i style="background:var(--extra)"></i>H2 参与率年增 1.5%</span></div></div>
+      </div>
+      <figcaption><b>图 9 | 出生队列约束下的情景推演。</b>初中毕业生 = 1.036 × 15 年前出生数，阴影为系数历史区间；S1 延续近期下行、S2 维持 2025 年份额、S3 回升至 40%。情景分析，非预测。</figcaption>
+    </figure>
+    <p><b>结果。</b>高中阶段入学人口 2027 年约 1899 万，2040 年约 762 万；维持 2025 年份额时，中职招生由峰值约 624 万降至约 251 万；高职招生约 2030 年达峰（约 683 万），2043 年降至约 274 万。</p>
+    <p><b>解释。</b>未来 15 年的学龄人口已经出生，这是职业教育规划中最确定的约束：2026–2032 年为学位紧张期，2033 年后进入学位过剩期。</p>
+  </section>
+</section>
+
+<section id="s4">
+  <h2>4 讨论</h2>
+  <h3>4.1 八个核心命题</h3>
+  <div class="concl">
+    <div><b>① 重心上移</b><p>从“以中职为主体的分流体系”转向“以高职为重心的层级体系”。</p></div>
+    <div><b>② 逆人口退潮</b><p>2020 年后的中职收缩来自分流率下降，而非学龄人口减少。</p></div>
+    <div><b>③ 制度锚定</b><p>职普结构由各省制度安排决定，与产业结构脱钩；条件随财力变化。</p></div>
+    <div><b>④ 类型地位未兑现</b><p>财政平价逆转、企业师资退潮、技工“双轨”管理。</p></div>
+    <div><b>⑤ 过程短板</b><p>获证率收缩、约一成流失、职称积压、半数学生处于双短板省份。</p></div>
+    <div><b>⑥ 出口回报偏低</b><p>高职起薪与农民工平均收入相当，职业本科远未达标。</p></div>
+    <div><b>⑦ 先挤后空</b><p>2027 年前后达峰、2040 年减少约六成，规划须以队列为硬约束。</p></div>
+    <div><b>⑧ 河南放大样本</b><p>河南集中呈现全部问题，人口断崖更陡。</p></div>
+  </div>
+  <h3>4.2 与已有研究的对话</h3>
+  <p>“逆人口退潮”与社会学的“最大化维持不平等”机制相呼应<a class="cite" href="#refs">[12]</a>：普高学位扩张时，优势群体率先占据新增机会，分流的社会选择性可能转为更隐蔽的“有效维持不平等”<a class="cite" href="#refs">[13]</a>，差异从“上不上普高”转为“上哪类普高、能否进入优质高职”。“制度锚定”呼应集体技能形成理论关于制度路径依赖的判断<a class="cite" href="#refs">[15, 16]</a>。“出口回报偏低”与已有关于中职技能增益有限的证据相互印证<a class="cite" href="#refs">[7–9]</a>，也是职业教育社会地位困境的经济根源<a class="cite" href="#refs">[14]</a>。</p>
+  <h3>4.3 机制链条</h3>
+  <p>把各节结果串联起来，可以得到一条自洽的循环机制（概念示意，箭头表示由本文证据支持的推断关系，非因果估计）：</p>
+  <ol class="chain">
+    <li><b>出口回报偏低</b><span>高职起薪≈农民工平均收入；职业本科仅 2.7%（3.6）</span></li>
+    <li><b>家庭偏好普高—本科</b><span>普高吸纳新增学龄人口（3.6）</span></li>
+    <li><b>分流率下降</b><span>省份制度锚定，−190 万（3.1、3.3）</span></li>
+    <li><b>投入相对不足</b><span>财政平价 0.92；企业师资退潮（3.4）</span></li>
+    <li><b>过程质量短板</b><span>流失、获证、条件双短板（3.5）</span></li>
+  </ol>
+  <p>这一循环的终点又回到出口回报偏低。打破循环，需要在出口端（上升通道、薪酬挂钩）与投入端（财政平价、企业师资）同时发力。</p>
+</section>
+
+<section id="s5">
+  <h2>5 政策启示与发展路径</h2>
+  <ul class="paths">
+    <li><b>治理目标从比例转向出口</b><span>不设全国统一职普比；以升学与就业去向、对口就业与薪酬、职业本科学位认可为考核重点，省级比例公开备案。</span></li>
+    <li><b>财政平价写入制度</b><span>中职生均拨款标准不低于普高并年度监测；2023 年中职/普高仅为 0.92。</span></li>
+    <li><b>企业师资实质化</b><span>以税费抵扣、职称互认与专项经费吸引企业人员任教；企业来源教师比例已由 14.4% 降至 10.5%。</span></li>
+    <li><b>提升教学过程质量</b><span>一年级巩固率纳入考核并建立学籍追踪；为“未定职级”新教师设置企业实践与职称衔接通道；理顺技能等级证书与毕业要求。</span></li>
+    <li><b>打通上升通道</b><span>扩大职业本科、专升本与中本贯通，向 10% 目标靠拢；推动技能等级与薪酬挂钩，公开分专业就业与薪酬数据。</span></li>
+    <li><b>峰谷弹性规划</b><span>2026–2032 年以集团化办学与共享实训基地应对学位紧张；2033 年后推动学校转型为综合高中、社区学院与终身学习机构。</span></li>
+    <li><b>专业与产业数据联动</b><span>提高装备制造、新能源与数字类专业比重，引导受冲击专业转向托育、养老与城市运维。</span></li>
+    <li><b>“双轨”数据与资源整合</b><span>打通教育与人社两套体系的学籍、经费、证书与质量数据，恢复含技工学校的完整中职统计。</span></li>
+  </ul>
+  <div class="callout"><b>河南路径</b><p>以 2027 年峰值为界：近期以集团化办学与共享实训基地补足生均设备，不新建永久性中职校舍；把一年级巩固率纳入县域考核并开展学籍核查；用好对口招生与中本贯通试点，扩大职业本科布点，把高职规模优势转为层次优势；2033 年后推动县域中职向综合高中与技能培训中心转型。</p></div>
+</section>
+
+<section id="s6">
+  <h2>6 局限与展望</h2>
+  <p>（1）观察性研究，结论为关联而非因果，后续可利用省级中考政策变化开展双重差分或断点回归；（2）分省协变量缺少财政教育支出与劳动力市场技能需求；（3）年级巩固率为流失代理，证书口径 2021 年变化；（4）起薪为抽样调查，与农民工收入人群不同，就业率与对口度缺少连续序列；（5）分省分析不含技工学校，高职在校生按学校所在地统计；（6）年鉴数据经 OCR 转录并逐行校验，仍可能存在个别误差；（7）出生数采用七普修订口径，河南 2020 年出生为推算值，推演存在不确定性。</p>
+</section>
+
+<section id="s7">
+  <h2>7 结论</h2>
+  <p>2012–2025 年，中国职业教育经历了“规模收缩、重心上移、区域分化”三重转变。新一轮中职收缩来自分流率下降而非人口减少；省际职普结构由制度锚定，办学条件随财力变化；财政平价逆转、企业师资退潮、技工“双轨”管理与过程质量短板，共同构成“类型教育”定位在资源配置层面的落差；出口回报偏低是吸引力不足的经济根源；已出生队列决定了“先挤后空”的硬约束，河南是上述问题最集中的省份。下一阶段的职业教育改革，应以质量与出口为治理目标，以财政与师资平等为制度底线，以人口周期为规划约束，按省域模式分类施策。</p>
+</section>
+
+<section id="refs">
+  <h2>参考文献</h2>
+  <ol class="reflist">
+    <li>国务院. 关于加快发展现代职业教育的决定（国发〔2014〕19号）. <a href="https://www.gov.cn/zhengce/content/2014-06/22/content_8901.htm" target="_blank" rel="noopener">gov.cn</a></li>
+    <li>国务院. 国家职业教育改革实施方案（国发〔2019〕4号）. <a href="https://www.gov.cn/zhengce/content/2019-02/13/content_5365341.htm" target="_blank" rel="noopener">gov.cn</a></li>
+    <li>中办、国办. 关于推动现代职业教育高质量发展的意见（2021）. <a href="https://www.gov.cn/zhengce/2021-10/12/content_5642120.htm" target="_blank" rel="noopener">gov.cn</a></li>
+    <li>全国人大常委会. 中华人民共和国职业教育法（2022 年修订）. <a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202204/t20220421_620064.html" target="_blank" rel="noopener">moe.gov.cn</a></li>
+    <li>中办、国办. 关于深化现代职业教育体系建设改革的意见（2022）. <a href="https://www.gov.cn/zhengce/2022-12/21/content_5732986.htm" target="_blank" rel="noopener">gov.cn</a></li>
+    <li>教育部.《中国职业教育发展白皮书》发布（2022）. <a href="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202208/t20220820_654207.html" target="_blank" rel="noopener">moe.gov.cn</a></li>
+    <li>Loyalka P, et al. The impact of vocational schooling on human capital development in developing countries: Evidence from China. <i>World Bank Economic Review</i>, 2016, 30(1): 143–170. <a href="https://doi.org/10.1093/wber/lhv050" target="_blank" rel="noopener">doi:10.1093/wber/lhv050</a></li>
+    <li>Yi H, et al. Assessing the quality of upper-secondary vocational education and training: Evidence from China. <i>Comparative Education Review</i>, 2018, 62(2): 199–230. <a href="https://doi.org/10.1086/696920" target="_blank" rel="noopener">doi:10.1086/696920</a></li>
+    <li>Hanushek E A, et al. General education, vocational education, and labor-market outcomes over the lifecycle. <i>Journal of Human Resources</i>, 2017, 52(1): 48–87. <a href="https://doi.org/10.3368/jhr.52.1.0415-7074R" target="_blank" rel="noopener">doi</a></li>
+    <li>Shavit Y, Müller W. Vocational secondary education: Where diversion and where safety net? <i>European Societies</i>, 2000, 2(1): 29–50. <a href="https://doi.org/10.1080/146166900360710" target="_blank" rel="noopener">doi</a></li>
+    <li>Brunello G, Checchi D. Does school tracking affect equality of opportunity? <i>Economic Policy</i>, 2007, 22(52): 782–861. <a href="https://doi.org/10.1111/j.1468-0327.2007.00189.x" target="_blank" rel="noopener">doi</a></li>
+    <li>Raftery A E, Hout M. Maximally maintained inequality. <i>Sociology of Education</i>, 1993, 66(1): 41–62. <a href="https://doi.org/10.2307/2112784" target="_blank" rel="noopener">doi</a></li>
+    <li>Lucas S R. Effectively maintained inequality. <i>American Journal of Sociology</i>, 2001, 106(6): 1642–1690. <a href="https://doi.org/10.1086/321300" target="_blank" rel="noopener">doi</a></li>
+    <li>Ling M. “Bad students go to vocational schools!”: Education, social reproduction and migrant youth in urban China. <i>The China Journal</i>, 2015, 73: 108–131. <a href="https://doi.org/10.1086/679271" target="_blank" rel="noopener">doi</a></li>
+    <li>Busemeyer M R, Trampusch C. <i>The Political Economy of Collective Skill Formation</i>. Oxford University Press, 2011. <a href="https://doi.org/10.1093/acprof:oso/9780199599431.001.0001" target="_blank" rel="noopener">doi</a></li>
+    <li>Thelen K. <i>How Institutions Evolve</i>. Cambridge University Press, 2004. <a href="https://doi.org/10.1017/CBO9780511790997" target="_blank" rel="noopener">doi</a></li>
+    <li>Khor N, et al. China's looming human capital crisis. <i>The China Quarterly</i>, 2016, 228: 905–926. <a href="https://doi.org/10.1017/S0305741016001119" target="_blank" rel="noopener">doi</a></li>
+    <li>Li H, et al. Human capital and China's future growth. <i>Journal of Economic Perspectives</i>, 2017, 31(1): 25–48. <a href="https://doi.org/10.1257/jep.31.1.25" target="_blank" rel="noopener">doi</a></li>
+    <li>Muggeo V M R. Estimating regression models with unknown break-points. <i>Statistics in Medicine</i>, 2003, 22(19): 3055–3071. <a href="https://doi.org/10.1002/sim.1545" target="_blank" rel="noopener">doi</a></li>
+    <li>Ang B W. The LMDI approach to decomposition analysis: A practical guide. <i>Energy Policy</i>, 2005, 33(7): 867–871. <a href="https://doi.org/10.1016/j.enpol.2003.10.010" target="_blank" rel="noopener">doi</a></li>
+    <li>Anselin L. Local indicators of spatial association—LISA. <i>Geographical Analysis</i>, 1995, 27(2): 93–115. <a href="https://doi.org/10.1111/j.1538-4632.1995.tb00338.x" target="_blank" rel="noopener">doi</a></li>
+    <li>Shorrocks A F. The class of additively decomposable inequality measures. <i>Econometrica</i>, 1980, 48(3): 613–625. <a href="https://doi.org/10.2307/1913126" target="_blank" rel="noopener">doi</a></li>
+    <li>Barro R J, Sala-i-Martin X. Convergence. <i>Journal of Political Economy</i>, 1992, 100(2): 223–251. <a href="https://doi.org/10.1086/261816" target="_blank" rel="noopener">doi</a></li>
+    <li>Breiman L. Random forests. <i>Machine Learning</i>, 2001, 45(1): 5–32. <a href="https://doi.org/10.1023/A:1010933404324" target="_blank" rel="noopener">doi</a></li>
+  </ol>
+  <p class="note">统计数据来源见表 1；全部来源网址存于仓库 <span class="mono">raw/*/SOURCE_URLS.txt</span>。</p>
+</section>
+
+<section id="appx">
+  <h2>附录</h2>
+  <h3>附录 A　出版级图件</h3>
+  <p class="note">配套研究报告的 10 幅多面板静态图（附图 S1–S10），600 dpi PNG 与矢量 PDF 见仓库 figures 目录。</p>
+  <div class="figs">
+    <figure><img src="figs/Fig1_national_dynamics.jpg" alt="附图S1 全国时间演变" loading="lazy"><figcaption>附图 S1 时间演变</figcaption></figure>
+    <figure><img src="figs/Fig2_spatial_maps.jpg" alt="附图S2 省际空间格局" loading="lazy"><figcaption>附图 S2 空间格局</figcaption></figure>
+    <figure><img src="figs/Fig3_inequality_convergence.jpg" alt="附图S3 不平等与收敛" loading="lazy"><figcaption>附图 S3 不平等与收敛</figcaption></figure>
+    <figure><img src="figs/Fig4_drivers.jpg" alt="附图S4 驱动机制" loading="lazy"><figcaption>附图 S4 驱动机制</figcaption></figure>
+    <figure><img src="figs/Fig5_structural_problems.jpg" alt="附图S5 结构性矛盾" loading="lazy"><figcaption>附图 S5 结构性矛盾</figcaption></figure>
+    <figure><img src="figs/Fig6_demographic_projection.jpg" alt="附图S6 人口情景" loading="lazy"><figcaption>附图 S6 人口情景</figcaption></figure>
+    <figure><img src="figs/Fig7_typology.jpg" alt="附图S7 省域模式" loading="lazy"><figcaption>附图 S7 省域模式</figcaption></figure>
+    <figure><img src="figs/Fig8_teaching_quality.jpg" alt="附图S8 教育教学难点" loading="lazy"><figcaption>附图 S8 教育教学难点</figcaption></figure>
+    <figure><img src="figs/Fig9_progression_wages.jpg" alt="附图S9 升学就业与收入" loading="lazy"><figcaption>附图 S9 升学、就业与收入</figcaption></figure>
+    <figure><img src="figs/Fig10_henan.jpg" alt="附图S10 河南专题" loading="lazy"><figcaption>附图 S10 河南专题</figcaption></figure>
+  </div>
+  <h3>附录 B　数据与代码</h3>
+  <p>原始网页与图片表、来源清单、人工核读记录、协调后的面板数据、Python 与 R 分析代码及全部结果表见 <a href="https://github.com/dingchenchen6/china-vocational-education-atlas" target="_blank" rel="noopener">GitHub 仓库</a>。一键复现脚本为 <span class="mono">run_all.sh</span>。</p>
+</section>
+
+</article>
+</div>
+
+<footer><div class="ft-in">数据截至 2025 年统计公报（2026 年发布）。推演为情景分析而非预测。数据与分析可由仓库代码复现。</div></footer>
+<div id="tip" hidden></div>

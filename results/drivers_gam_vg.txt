@@ -1,0 +1,33 @@
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+y_vg ~ s(lgdp, k = 5) + s(ind2, k = 5) + s(urban, k = 5) + s(cohort, 
+    k = 5) + year_f + s(region_f, bs = "re")
+
+Parametric coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.65357    0.05622 -11.626  < 2e-16 ***
+year_f2018  -0.03275    0.03092  -1.059   0.2907    
+year_f2019  -0.01445    0.03537  -0.409   0.6833    
+year_f2020   0.01770    0.04032   0.439   0.6610    
+year_f2021  -0.00714    0.04661  -0.153   0.8784    
+year_f2022  -0.06860    0.05109  -1.343   0.1808    
+year_f2023  -0.14957    0.05540  -2.700   0.0075 ** 
+year_f2024  -0.29202    0.06530  -4.472 1.27e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Approximate significance of smooth terms:
+               edf Ref.df      F p-value    
+s(lgdp)      1.000  1.001  0.611   0.435    
+s(ind2)      1.000  1.000  1.233   0.268    
+s(urban)     1.741  2.068  0.757   0.479    
+s(cohort)    1.000  1.000  0.441   0.508    
+s(region_f) 27.342 30.000 26.213  <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+R-sq.(adj) =  0.825   Deviance explained = 85.3%
+-REML = -97.537  Scale est. = 0.0139    n = 248

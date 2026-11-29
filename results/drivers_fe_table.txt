@@ -1,0 +1,33 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variables: & \multicolumn{2}{c}{y\_vg} & \multicolumn{2}{c}{y\_hv} & \multicolumn{2}{c}{y\_eq}\\
+   Model:       & (1)          & (2)      & (3)            & (4)            & (5)             & (6)\\  
+   \midrule
+   \emph{Variables}\\
+   lgdp\_z      & 0.1047       & 0.0337   & -0.2029$^{*}$  & -0.0527        & 0.1988$^{*}$    & -0.1748$^{***}$\\   
+                & (0.0757)     & (0.0723) & (0.1108)       & (0.0706)       & (0.1101)        & (0.0410)\\   
+   ind2\_z      & 0.0154       & 0.0140   & 0.1132$^{*}$   & -0.0034        & -0.1656$^{***}$ & 0.0669$^{*}$\\   
+                & (0.0622)     & (0.0391) & (0.0614)       & (0.0289)       & (0.0583)        & (0.0365)\\   
+   urban\_z     & -0.0262      & 0.1522   & 0.3065$^{*}$   & 0.5579$^{***}$ & 0.0478          & 0.4005$^{**}$\\   
+                & (0.0610)     & (0.1729) & (0.1666)       & (0.1520)       & (0.1672)        & (0.1570)\\   
+   cohort\_z    & 0.1265$^{*}$ & -0.0767  & 0.1984$^{***}$ & 0.0254         & -0.2403$^{**}$  & -0.0822\\   
+                & (0.0636)     & (0.1006) & (0.0719)       & (0.0402)       & (0.0879)        & (0.0680)\\   
+   \midrule
+   \emph{Fixed-effects}\\
+   year         & Yes          & Yes      & Yes            & Yes            & Yes             & Yes\\  
+   region       &              & Yes      &                & Yes            &                 & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations & 248          & 248      & 248            & 248            & 248             & 248\\  
+   R$^2$        & 0.25783      & 0.85579  & 0.48305        & 0.96987        & 0.74075         & 0.97483\\  
+   Within R$^2$ & 0.14729      & 0.03601  & 0.37668        & 0.20295        & 0.72361         & 0.13148\\  
+   \midrule \midrule
+   \multicolumn{7}{l}{\emph{Clustered (region) standard-errors in parentheses}}\\
+   \multicolumn{7}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+

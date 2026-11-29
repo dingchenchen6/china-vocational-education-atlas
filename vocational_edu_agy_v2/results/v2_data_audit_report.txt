@@ -1,0 +1,9 @@
+[PASS] 2024 HE Full-time Teachers (T21-15): sum=2,149,939 | official=2,149,939 | diff=0
+[PASS] 2024 HE Senior Prof (T21-15): sum=260,809 | official=260,809 | diff=0
+[PASS] 2024 HE Assoc Prof (T21-15): sum=606,422 | official=606,422 | diff=0
+[PASS] 2024 Primary Enrolment (T21-19): sum=105,843,743 | official=105,843,743 | diff=0
+[PASS] 2024 Primary Urban Enr (T21-19): sum=50,680,942 | official=50,680,942 | diff=0
+[PASS] 2021 Primary Enrolment (T21-19): sum=107,799,349 | official=107,799,349 | diff=0
+[PASS] provincial_master_v2_2024.csv written (31 provinces, 74 audited variables)
+[PASS] industry_private_wages_2010_2024.csv written (CSY-2025 Table 4-13)
+[PASS] Henan deep-dive datasets (timeseries, zsb, funding) written

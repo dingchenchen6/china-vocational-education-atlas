@@ -1,0 +1,15 @@
+var,label_cn,label_en,henan,national_mean,central_mean,east_top3_mean,rank_desc_of_31,percentile_pct,z_score
+hve_enr,高职专科在校生(万人),HVE Enrolment (10k),160.16,56.92,88.87,125.63,1,100,2.46
+jr_enr_total,初中在校生源池(万人),Junior HS Cohort (10k),507.73,173.75,255.64,398.89,1,100,2.49
+sve_enr,中职在校生(万人),SVE Enrolment (10k),97.19,39.66,57.57,83.36,2,96.8,1.95
+hve_share_adm,高职承载率(%),HVE Share of HE (%),62.6,50.68,55.78,57.19,3,93.5,1.12
+edu_tuition_share_pct,家庭学费占教育经费(%),Tuition Share of Edu (%),18.68,12.73,14.97,17.21,2,96.8,1.32
+jr_nonurban_pct,镇乡初中生源占比(%),Non-urban Junior HS (%),69.09,52.31,60.69,45.02,5,87.1,0.98
+str_sve_2024,中职生师比,SVE Student-Teacher Ratio,18.51,17.73,17.45,16.04,10,71,0.1
+sve_share_adm,中职分流率(%),SVE Share of HS (%),25.88,28.1,28.26,28.52,22,32.3,-0.4
+voc_bach_share,职业本科占高职招生(%),Voc. Bach. Share (%),1.02,2.14,1.74,1.98,21,35.5,-0.58
+pri_chg_21_24_pct,21→24小学在校生增速(%),Primary Cohort Shift 21-24 (%),-9.48,-0.98,-5.17,2.56,27,16.1,-1.36
+fiscal_self_suff_pct,地方财政自给率(%),Fiscal Self-Sufficiency (%),38.32,43.78,42.47,66.66,20,38.7,-0.3
+gdp_pc_yuan,人均GDP(元),GDP per Capita (RMB),64888,95038.9,80211.67,123138.33,25,22.6,-0.7
+he_senior_pct,高校正高职称占比(%),HE Full-Prof Share (%),6.62,12.51,9.13,12.06,31,3.2,-1.3
+wage_priv_mfg_mo,制造业私营月均工资(元),Private Mfg Wage (RMB/mo),4355,5573.88,4996.26,6240.44,30,6.5,-0.95

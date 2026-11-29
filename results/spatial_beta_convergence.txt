@@ -1,0 +1,21 @@
+β-convergence, 中职生均仪器设备值 (2017–2024 年均对数增长 ~ 初始对数水平):
+
+t test of coefficients:
+
+              Estimate Std. Error t value Pr(>|t|)   
+(Intercept)  0.2171748  0.0787020  2.7595 0.009926 **
+l0_equip    -0.0162381  0.0086545 -1.8763 0.070715 . 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+R2 = 0.08416605 ; half-life (yrs) = 40.21155 
+
+β-convergence, 每万人高职在校生:
+
+t test of coefficients:
+
+             Estimate Std. Error t value Pr(>|t|)
+(Intercept) -0.088852   0.090197 -0.9851   0.3327
+l0_hv        0.034932   0.020810  1.6787   0.1040
+
+R2 = 0.1452598 

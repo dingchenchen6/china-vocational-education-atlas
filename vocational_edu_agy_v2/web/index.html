@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国职业教育跨学科时空评估与河南省深度专题（v2.0 升级版）</title>
+<style>
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F3F5F8;
+  --ink: #1E242B;
+  --ink-soft: #4B5563;
+  --muted: #6E7781;
+  --border: #E2E7EE;
+  --steel: #2F527A;
+  --steel-lt: #5F85AE;
+  --ice: #D6E3F0;
+  --sage: #377677;
+  --sage-lt: #7BB1B0;
+  --terra: #BC4E46;
+  --henan: #A82E28;
+  --ochre: #C28A38;
+  --plum: #6C5582;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(24, 39, 64, 0.06);
+  --shadow-lg: 0 10px 30px rgba(24, 39, 64, 0.12);
+  --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.72;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--steel); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header & Hero */
+.hero {
+  background: linear-gradient(135deg, #182C46 0%, #26486E 55%, #2B5E64 100%);
+  color: #F7F9FB;
+  padding: 46px 24px 36px;
+  border-bottom: 4px solid var(--ochre);
+}
+.hero-inner { max-width: 1280px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(255,255,255,0.12); padding: 5px 12px; border-radius: 99px;
+  margin-bottom: 14px; color: #E2EEF7;
+}
+.hero-kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: #7ED4C8; }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700; line-height: 1.3; margin-bottom: 12px; color: #FFFFFF;
+}
+.hero-sub {
+  font-size: 15.5px; color: #D7E3EE; max-width: 980px; margin-bottom: 24px;
+}
+.hero-kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+}
+.kpi-card {
+  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 10px; padding: 13px 15px; backdrop-filter: blur(4px);
+}
+.kpi-card.alert { background: rgba(188, 78, 70, 0.25); border-color: rgba(255, 168, 160, 0.45); }
+.kpi-label { font-size: 11.5px; color: #C9DAEA; margin-bottom: 4px; }
+.kpi-val { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: #FFFFFF; line-height: 1.2; }
+.kpi-note { font-size: 11px; color: #B9CDE0; margin-top: 4px; }
+
+/* Sticky Navigation */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; padding: 8px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn {
+  border: 1px solid transparent; background: transparent; color: var(--ink-soft);
+  padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 13.5px; font-weight: 600;
+  transition: all 0.18s ease;
+}
+.tab-btn:hover { background: #EDF2F7; color: var(--steel); }
+.tab-btn.active { background: var(--steel); color: #FFFFFF; box-shadow: 0 2px 8px rgba(47,82,122,0.22); }
+.tab-btn.henan-tab.active { background: var(--henan); box-shadow: 0 2px 8px rgba(168,46,40,0.28); }
+.tab-btn.henan-tab { color: var(--henan); border-color: rgba(168,46,40,0.22); }
+.mode-toggle {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft);
+  padding: 6px 11px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+}
+.mode-toggle:hover { border-color: var(--steel); color: var(--steel); }
+
+/* Main container & sections */
+.container { max-width: 1280px; margin: 0 auto; padding: 26px 20px 64px; }
+.panel { display: none; animation: fadeIn 0.25s ease; }
+.panel.active, body.read-all .panel { display: block; margin-bottom: 42px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.sec-header {
+  border-left: 4px solid var(--steel); padding: 4px 0 4px 16px; margin-bottom: 20px;
+}
+.sec-header.henan { border-left-color: var(--henan); }
+.sec-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
+.sec-header.henan .sec-tag { color: var(--henan); }
+.sec-header h2 { font-family: var(--serif); font-size: 24px; margin: 3px 0 6px; color: var(--ink); }
+.sec-header p { color: var(--ink-soft); font-size: 14.5px; max-width: 980px; }
+
+/* Cards & Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.grid-asymm { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; margin-bottom: 18px; }
+@media (max-width: 960px) {
+  .grid-2, .grid-3, .grid-4, .grid-asymm { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.grid-2 .card, .grid-3 .card, .grid-4 .card, .grid-asymm .card { margin-bottom: 0; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card-sub { font-size: 12.8px; color: var(--muted); margin-bottom: 14px; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+  border-radius: 99px; background: #EDF3F9; color: var(--steel);
+}
+.badge.red { background: #FBECEA; color: var(--henan); }
+.badge.sage { background: #E9F4F4; color: var(--sage); }
+.badge.ochre { background: #FBF4E7; color: #94631C; }
+
+/* Prose & Callouts */
+.prose p { margin-bottom: 11px; color: var(--ink); text-align: justify; }
+.prose ul { padding-left: 20px; margin-bottom: 10px; }
+.prose li { margin-bottom: 6px; }
+.callout {
+  background: #F4F7FB; border-left: 3.5px solid var(--steel);
+  padding: 13px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 14px;
+}
+.callout.warn { background: #FDF3F2; border-left-color: var(--henan); }
+.callout.sage { background: #EFF7F7; border-left-color: var(--sage); }
+.callout strong { color: var(--ink); }
+
+.rq-card {
+  border-top: 3px solid var(--steel); background: var(--surface); border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border); border-left: 1px solid var(--border);
+  border-radius: 10px; padding: 16px; box-shadow: var(--shadow);
+}
+.rq-card.sage { border-top-color: var(--sage); }
+.rq-card.ochre { border-top-color: var(--ochre); }
+.rq-card.henan { border-top-color: var(--henan); }
+.rq-num { font-size: 11.5px; font-weight: 800; color: var(--steel); letter-spacing: 0.06em; margin-bottom: 5px; }
+.rq-card.sage .rq-num { color: var(--sage); }
+.rq-card.ochre .rq-num { color: #9A671A; }
+.rq-card.henan .rq-num { color: var(--henan); }
+.rq-card h4 { font-size: 15px; margin-bottom: 7px; line-height: 1.4; }
+.rq-card p { font-size: 13.3px; color: var(--ink-soft); }
+
+/* Controls & Sliders */
+.ctrl-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.pill-btn {
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink-soft);
+  padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.pill-btn.active { background: var(--steel); color: #fff; border-color: var(--steel); }
+.pill-btn:hover:not(.active) { border-color: var(--steel-lt); color: var(--steel); }
+.slider-box {
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+}
+.slider-item { margin-bottom: 12px; }
+.slider-item:last-child { margin-bottom: 0; }
+.slider-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.slider-head span.val { font-family: var(--mono); color: var(--steel); font-weight: 700; }
+input[type="range"] { width: 100%; accent-color: var(--steel); cursor: pointer; }
+
+/* SVG Chart Containers */
+.chart-box { width: 100%; position: relative; }
+.chart-box svg { width: 100%; height: auto; display: block; overflow: visible; }
+.svg-note { font-size: 11.8px; color: var(--muted); margin-top: 8px; }
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 999;
+  background: rgba(24, 34, 48, 0.95); color: #F9FAFB;
+  padding: 9px 12px; border-radius: 8px; font-size: 12.3px; line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22); max-width: 280px; display: none;
+}
+
+/* Province Matrix */
+.prov-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 7px;
+}
+.prov-tile {
+  border-radius: 8px; padding: 8px 6px; text-align: center; cursor: pointer;
+  border: 2px solid transparent; transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.prov-tile:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.prov-tile.selected { border-color: #111827; box-shadow: 0 0 0 2px rgba(17,24,39,0.2); }
+.prov-tile.is-henan { box-shadow: inset 0 0 0 2px var(--henan); }
+.prov-tile .pn { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.prov-tile .pv { font-size: 12px; font-family: var(--mono); margin-top: 2px; font-weight: 600; }
+.prov-tile .pr { font-size: 10px; opacity: 0.82; }
+
+/* Henan Banner */
+.henan-banner {
+  background: linear-gradient(125deg, #6E1D19 0%, #9E2A24 55%, #B8523B 100%);
+  color: #FFF7F5; border-radius: var(--radius); padding: 24px 26px; margin-bottom: 18px;
+  box-shadow: var(--shadow-lg);
+}
+.henan-banner h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 8px; color: #FFFFFF; }
+.henan-banner p { font-size: 14.3px; color: #FCEAE7; max-width: 1020px; }
+.hn-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 16px;
+}
+.hn-stat {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 8px; padding: 10px 12px;
+}
+.hn-stat .l { font-size: 11px; color: #FADAD5; }
+.hn-stat .v { font-size: 20px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.hn-stat .s { font-size: 11px; color: #F7C7C0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+th, td { padding: 9px 11px; border-bottom: 1px solid #EEF1F5; text-align: left; white-space: nowrap; }
+th { background: #F5F7FA; color: var(--ink); font-weight: 700; position: sticky; top: 0; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { background: #E9EFF6; color: var(--steel); }
+tr:hover td { background: #F9FBFD; }
+tr.row-henan td { background: #FDF1F0 !important; font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12.5px; }
+
+/* Gallery & Lightbox */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.fig-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.fig-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.fig-thumb { width: 100%; height: 185px; object-fit: contain; background: #FFFFFF; padding: 8px; border-bottom: 1px solid var(--border); }
+.fig-meta { padding: 11px 13px; }
+.fig-meta .ftag { font-size: 11px; color: var(--steel); font-weight: 700; }
+.fig-meta .ftitle { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 3px; line-height: 1.45; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 35, 0.90);
+  display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; background: #fff; border-radius: 8px; padding: 6px; box-shadow: 0 14px 44px rgba(0,0,0,0.45); }
+.lb-bar {
+  width: min(1100px, 94vw); display: flex; justify-content: space-between; align-items: center;
+  color: #F3F4F6; margin-top: 12px; gap: 12px;
+}
+.lb-btn {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+  padding: 6px 14px; border-radius: 7px; cursor: pointer; font-weight: 600;
+}
+.lb-btn:hover { background: rgba(255,255,255,0.28); }
+
+/* Policy Timeline */
+.phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+@media (max-width: 900px) { .phase-grid { grid-template-columns: 1fr; } }
+.phase-box {
+  background: var(--surface-alt); border-radius: 10px; padding: 16px; border-top: 4px solid var(--steel);
+}
+.phase-box.p2 { border-top-color: var(--ochre); }
+.phase-box.p3 { border-top-color: var(--sage); }
+.phase-box h4 { font-size: 15px; margin-bottom: 6px; color: var(--ink); }
+.phase-box p { font-size: 13.3px; color: var(--ink-soft); }
+
+footer {
+  border-top: 1px solid var(--border); background: var(--surface);
+  padding: 24px 20px; color: var(--muted); font-size: 12.6px; text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker"><span class="dot"></span> 跨学科实证评估报告 v2.0 · 45 项官方原始数据零误差审计 · 含河南省深度专题</div>
+    <h1>中国职业教育的时空演变、产教耦合、教学就业薪资与2035治理路径</h1>
+    <p class="hero-sub">融合理科空间计量、熵权耦合模型与人口队列外推，贯通教育学、社会学、劳动经济学与公共财政学四重视角，系统解构 2000–2025 年全国与 31 省（区、市）职业教育结构转型，并深度解剖第一生源大省河南省的“五重锁定陷阱”与破局路径。</p>
+    <div class="hero-kpis" id="hero-kpis"></div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="t1">一、背景、问题与方法</button>
+      <button class="tab-btn" data-tab="t2">二、26年演变与2036悬崖</button>
+      <button class="tab-btn" data-tab="t3">三、31省格局与产教耦合</button>
+      <button class="tab-btn" data-tab="t4">四、教学难点、升学与薪资</button>
+      <button class="tab-btn henan-tab" data-tab="t5">五、河南省深度专题</button>
+      <button class="tab-btn" data-tab="t6">六、驱动机制、结论与图库</button>
+    </div>
+    <button class="mode-toggle" id="mode-toggle" title="切换分页浏览或完整白皮书连续阅读模式">切换：全文连续阅读模式</button>
+  </div>
+</div>
+
+<main class="container">
+
+<!-- ==================== TAB 1: 背景、问题与方法 ==================== -->
+<section class="panel active" id="t1">
+  <div class="sec-header">
+    <div class="sec-tag">Section 01 · Research Context, Scientific Questions &amp; Methodology</div>
+    <h2>研究背景、知识空缺、科学问题与跨学科分析框架</h2>
+    <p>职业教育正处于“制造强国技能升级”与“学龄人口急速达峰转折”的历史交汇点。现有公共讨论往往混淆统计口径、忽视省内分化与薪酬引力，亟需基于可复现一手数据的跨学科系统诊断。</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card prose">
+      <div class="card-title">一、战略背景与四大现实知识空缺 <span class="badge">问题提出</span></div>
+      <p>自 2019 年《国家职业教育改革实施方案》启动高职百万扩招、2022 年新修订《中华人民共和国职业教育法》确立“与普通教育具有同等重要地位”的类型定位，至 2025 年《教育强国建设规划纲要（2024–2035年）》与第二期“双高计划”全面落地，中国已建成全球规模最大的职业教育体系（2025 年高职专科招生 569.6 万、职业本科院校增至 87 所）。</p>
+      <p>然而，既有政策评述与经验研究普遍存在<strong>四个尚未打通的结构性盲区</strong>：</p>
+      <ul>
+        <li><strong>口径幻觉盲区</strong>：2021 年起教育部全国教育事业统计公报不再单列人社部门主管的技工学校，导致表观中职占比出现断崖假象，掩盖了技工学校逆势升至全口径中职 29.7% 的制度韧性。</li>
+        <li><strong>空间尺度误判盲区</strong>：长期以“东—中—西”宏观四大板块解释职教失衡，却未量化“区域内省际分化”在师资超载与分流差异中占据 82% 以上的主导权重。</li>
+        <li><strong>教学—就业—薪酬割裂盲区</strong>：教育学讨论多止步于招生规模，缺乏将高校高级职称密度、民办师资依赖、升学立交桥、细分专业技能溢价与 15 年私营行业薪酬变化纳入统一产教耦合框架的计量证据。</li>
+        <li><strong>人口大省范式盲区</strong>：对河南这类“在校生规模全国居首，但正高职称、生均拨款与制造业月薪沉入全国后六名”的超大规模承载省，尚缺少将其置于 31 省坐标与 2030 后生源断崖下的定量解剖。</li>
+      </ul>
+    </div>
+
+    <div class="card prose">
+      <div class="card-title">二、四学科交汇的理论透镜与零误差数据审计 <span class="badge sage">45/45 PASS</span></div>
+      <p>本研究将<strong>理科数据挖掘与空间计量方法</strong>深度嵌入教育学、社会学、劳动经济学与公共政策分析：</p>
+      <ul>
+        <li><strong>空间计量与生态统计</strong>：采用自然资源部标准地图审图号 <code>GS(2024)0650</code>，联合 Queen 邻接与 4-KNN 权重检验全局/局部 Moran's <em>I</em>（LISA），借鉴生态学 <code>vegan::varpart</code> 分解产业、人口、财政三大支柱的纯效应与共变效应，并以 1,000 次 Bootstrap 与 31 省留一法（LOSO）严审稳健性。</li>
+        <li><strong>熵权产教耦合协调度（CCD）</strong>：构建由职教供给质量子系统（<em>U</em><sub>1</sub>）与区域产业薪酬引力子系统（<em>U</em><sub>2</sub>）组成的耦合协调模型，并与等权方案交叉验证（Spearman <em>&rho;</em> = 0.8823, <em>P</em> = 2.50&times;10<sup>&minus;7</sup>）。</li>
+        <li><strong>教育学与公共财政视角</strong>：量化“成本—拨款倒挂悖论”（实训密集型中职生均预算反低于普通高中与初中），审计高职生师比突破 18:1、职业本科民办专任教师达 43.59% 等教学隐忧。</li>
+        <li><strong>社会学与劳动经济学视角</strong>：剥离“高职承载率由非城镇初中生源驱动”的城乡分层机制，结合麦可思追踪数据与《中国统计年鉴-2025》表 4-12/4-13 检验技能溢价与跨省薪酬虹吸效应。</li>
+      </ul>
+      <div class="callout sage">
+        <strong>数据溯源与零误差纪律</strong>：全部核心原始数据直接采自国家统计局《中国统计年鉴-2025》（表 21-5、21-15、21-19、21-22、4-12、4-13）与 2022 基线、2000–2025 年国民经济与教育事业统计公报、河南省 2021–2025 官方公报及麦可思就业报告；经 R 自动化脚本完成 <strong>45 项国家/省级大数加总核验（误差全部为 0）</strong>。省级统计范围统一为中国大陆 31 个省、自治区、直辖市（不含香港、澳门和台湾地区）。
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="rq-card">
+      <div class="rq-num">RQ1 · 时空体制与生源波浪</div>
+      <h4>剥离口径断裂后，中国职教 26 年经历了怎样的体制转折？2036 生源悬崖何时触及各级职教？</h4>
+      <p><strong>核心假说 H1</strong>：中职萎缩兼具统计口径剥离与普高扩招双因；受 2016–2017 二孩峰值与随后出生率急降传导，高中阶段将于 2027 年达峰、高职滞后 3 年于 2030 年达峰，2036 年面临近半数萎缩。</p>
+    </div>
+    <div class="rq-card sage">
+      <div class="rq-num">RQ2 · 空间耦合与驱动机制</div>
+      <h4>31 省职教差异主要是“东中西板块差”还是“区域内省际差”？谁主导高职承载与师资质量？</h4>
+      <p><strong>核心假说 H2</strong>：教育内部生师比与承载率以省际分化为主，而产教耦合度（CCD）与私营制造业薪酬呈强烈东部集聚；城乡初中生源结构而非工业占比，是驱动高职承载与高校高级职称稀释的首要结构力量。</p>
+    </div>
+    <div class="rq-card ochre">
+      <div class="rq-num">RQ3 · 教学、升学与薪酬回报</div>
+      <h4>教学负荷与民办依赖如何制约质量？高职“专业技能溢价”能否打破学历折价与内卷？</h4>
+      <p><strong>核心假说 H3</strong>：职教呈现“专科超载、职本重民办、中职低硕研”的三重教学梗阻；但高匹配度轨道交通与新能源专业在起薪上已弥合逾七成本科差距，且 15 年私营制造业薪酬增速历史性反超建筑与教育业。</p>
+    </div>
+    <div class="rq-card henan">
+      <div class="rq-num">RQ4 · 河南省五重锁定专题</div>
+      <h4>为什么高职体量全国第一的河南，反而陷入产教耦合倒数第 6、正高倒数第 1 与专升本公办萎缩？</h4>
+      <p><strong>核心假说 H4</strong>：河南处于“超大规模承载 × 经费倒挂 × 师资稀释 × 专升本民办化 × 本地薪酬洼地”五重自强化锁死结构，叠加小学 3 年净减 95.9 万，2030 年后面临比全国更陡峭的产能出清危机。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: 26年演变与2036悬崖 ==================== -->
+<section class="panel" id="t2">
+  <div class="sec-header">
+    <div class="sec-tag">Section 02 · 26-Year Temporal Regimes, Accounting Split &amp; 2036 Demographic Cliff</div>
+    <h2>26 年体制转折、口径重构、成本拨款倒挂与 2036 生源悬崖实验室</h2>
+    <p>通过重构 2000–2025 年全口径时间序列并基于 2024 在校小学/学前队列向前递推至 2036 年，量化“中职下行、高职高位稳态、技工逆势扩张”与未来十年产能过剩风险。</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">2000–2025 中国职业教育双轨结构演进 <span class="badge">GAM 全口径 R² = 0.983</span></div>
+      <div class="card-sub">悬停查看各年精准数值；点击下方按钮在“中职口径分裂视图”与“高职重心上移+技工韧性视图”间切换</div>
+      <div class="ctrl-row">
+        <button class="pill-btn active" data-t2mode="sve">视图 A：中职全口径 vs 教育部口径分裂</button>
+        <button class="pill-btn" data-t2mode="hve">视图 B：高职占高教比例与技工学校韧性</button>
+      </div>
+      <div class="chart-box" id="chart-t2-history"></div>
+      <div class="svg-note">数据来源：国家统计局 2000–2025 国民经济和社会发展统计公报、教育部教育事业发展统计公报、人社部人力资源和社会保障事业发展统计公报。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2026–2036 学龄人口悬崖与职教供需政策模拟器 <span class="badge red">实时交互模拟</span></div>
+      <div class="card-sub">基于 CSY-2025 分学段在校生递推（学前→小学 0.987、小学→初中 0.978、初中→高中 0.970），拖动滑块测试政策情景</div>
+      <div class="slider-box">
+        <div class="slider-item">
+          <div class="slider-head"><span>情景参数 1：全口径中职占高中阶段招生比例</span><span class="val" id="val-sve-rate">32.9%</span></div>
+          <input type="range" id="sl-sve-rate" min="22" max="45" step="0.5" value="32.9">
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>情景参数 2：高职（含职本）占高等教育招生比例</span><span class="val" id="val-hve-rate">53.0%</span></div>
+          <input type="range" id="sl-hve-rate" min="40" max="62" step="0.5" value="53.0">
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>情景参数 3：高中阶段毕业生进入普通高教转化系数</span><span class="val" id="val-he-conv">72.0%</span></div>
+          <input type="range" id="sl-he-conv" min="60" max="85" step="1" value="72">
+        </div>
+      </div>
+      <div class="chart-box" id="chart-t2-sim"></div>
+      <div class="callout warn" id="sim-readout"></div>
+    </div>
+  </div>
+
+  <div class="grid-asymm">
+    <div class="card">
+      <div class="card-title">“成本—拨款倒挂悖论”：实训高耗材的中职生均财政反低于普高 <span class="badge red">倒挂扩大 11 倍</span></div>
+      <div class="card-sub">2016–2023 年国家教育经费执行统计公告（元/生）；2018 年起转为一般公共预算教育经费全口径</div>
+      <div class="chart-box" id="chart-t2-funding"></div>
+    </div>
+    <div class="card prose">
+      <div class="card-title">实证结果深度解读（教育学 × 人口学 × 公共财政学）</div>
+      <p><strong>1. 四个体制周期与统计断裂的去伪存真</strong>：全口径中职占比历经扩张达峰期（2000–2010，峰值 51.0%）、结构回调期（2011–2018，降至 41.6%）、百万扩招政策脉冲期（2019–2021）及 2021 年后的高速分化期。2025 年教育部单口径（25.57%）与含 157 万技工招生的全口径（32.89%）相差 <strong>7.32 个百分点</strong>。若仅凭单口径误判“中职崩塌”，就会忽略技工院校占全口径中职比重从 2015 年 20.2% 逆势跃升至 2025 年 <strong>29.7%</strong> 的制度信号——市场化的技能等级直通车与校企订单培养正在抢占传统学历中职的生态位。</p>
+      <p><strong>2. 滞后三年的“波峰—悬崖”时间差陷阱</strong>：高中阶段入学总规模将于 <strong>2027 年触顶 1,793 万</strong>，随后在 2036 年骤降至 <strong>908 万（较峰值锐减 49.3%）</strong>；高职需求因三年学制滞后，将于 <strong>2030 年触顶 687 万</strong>。这意味着 2026–2030 年地方政府若为应对短期普高/高职学位紧张而盲目大举举债新建校园，将在 2033 年后迅速演变为巨额沉淀资产与生源空心化危机。</p>
+      <p><strong>3. 为什么职业教育社会认同难以仅靠宣传扭转？</strong>根据国际职教经济学规律，含工位、耗材、实训设备的职业教育合理生均成本应为普通高中的 1.3–1.5 倍。但中国官方经费公告证实，2018 至 2023 年中职生均一般公共预算不仅低于普通高中，且逆差由 &minus;141 元扩大 11 倍至 <strong>&minus;1,592 元</strong>（17,869 元 vs 19,461 元，甚至低于普通初中 18,261 元）。<strong>经费倒挂直接导致实训更新滞后与生师比恶化，将部分中职推入“低投入→低质量→低声誉”的负向循环。</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 3: 31省格局与产教耦合 ==================== -->
+<section class="panel" id="t3">
+  <div class="sec-header">
+    <div class="sec-tag">Section 03 · 31-Province Spatial Atlas, Coupling Coordination (CCD) &amp; Inequality</div>
+    <h2>31 省空间格局、产教耦合协调度（CCD）与全息省份诊断台</h2>
+    <p>产教耦合协调度（CCD）呈现所有指标中最强的全国空间集聚（Queen Moran's <em>I</em> = 0.409, <em>P</em> = 0.0002），而中职分流与生师比不平等有 82%–84% 源于宏观大区内部的省际分化。</p>
+  </div>
+
+  <div class="grid-asymm">
+    <div class="card">
+      <div class="card-title">31 省交互空间指标矩阵（点击任意省份即刻下钻全息诊断） <span class="badge">默认聚焦：河南</span></div>
+      <div class="card-sub">切换 8 项核心指标动态着色；红框标记河南省坐标，点击任意省块查看右侧 4 年轨迹与政策处方</div>
+      <div class="ctrl-row" id="metric-switcher">
+        <button class="pill-btn active" data-metric="ccd_D">产教耦合 CCD</button>
+        <button class="pill-btn" data-metric="hve_share_adm">高职承载率(%)</button>
+        <button class="pill-btn" data-metric="sve_share_adm">中职分流率(%)</button>
+        <button class="pill-btn" data-metric="str_sve_2024">中职生师比</button>
+        <button class="pill-btn" data-metric="he_senior_pct">高校正高职称(%)</button>
+        <button class="pill-btn" data-metric="wage_priv_mfg_mo">制造业私营月薪</button>
+        <button class="pill-btn" data-metric="pri_chg_21_24_pct">小学3年增速(%)</button>
+        <button class="pill-btn" data-metric="archetype_code">四类生态型</button>
+      </div>
+      <div class="prov-grid" id="prov-matrix"></div>
+      <div class="svg-note">注：数据严格覆盖中国大陆 31 个省、自治区、直辖市（不含香港、澳门和台湾地区）；色阶按当前选中指标分位数自动映射。</div>
+    </div>
+
+    <div class="card" id="prov-inspector">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">自然资源部 GS(2024)0650 标准底图空间分布（点击高清全屏放大） <span class="badge sage">Albers 等积投影</span></div>
+      <div class="card-sub">中职分流(a)、高职承载(b)、中职生师比超载带(c)与产教耦合协调度 CCD(d)，含完整十段线与南海诸岛附图</div>
+      <img src="../figures/Fig2_China_Spatial_Patterns_CCD_GS20240650.png" alt="Fig2 China Standard Map" style="width:100%;border-radius:8px;border:1px solid var(--border);cursor:pointer;" onclick="openLightboxById('Fig2')">
+    </div>
+
+    <div class="card">
+      <div class="card-title">扩展泰尔指数（Theil）不平等分解：大区间 vs 大区内省际分化 <span class="badge">2024 跨维度对比</span></div>
+      <div class="card-sub">教育内部指标（生师比/分流/高职承载）82%–84% 为大区内分化，而产教耦合与薪酬呈现出鲜明的东西板块断层</div>
+      <div class="chart-box" id="chart-t3-theil"></div>
+      <div class="callout" style="margin-top:12px;">
+        <strong>核心空间机制解读</strong>：为什么中职生师比极差高达 <strong>5.05 倍</strong>（吉林 8.4:1 vs 贵州 42.6:1），但四大板块间差异仅占 18.2%？因为同处西部既有生源极度收缩的甘肃/东北式低负荷省，又有少子化滞后且财政薄弱的贵州、青海与海南（三省生师比均超 31:1）。相反，一旦引入产业研发与制造业薪酬构成产教耦合度（CCD），东西板块间差异骤升至 <strong>50.3%</strong>，形成由上海(0.820)、北京(0.749)、浙江(0.733)、江苏(0.704)、广东(0.690)引领的长三角—东南沿海 High-High 耦合极核。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 4: 教学难点、升学与薪资 ==================== -->
+<section class="panel" id="t4">
+  <div class="sec-header">
+    <div class="sec-tag">Section 04 · Teaching Bottlenecks, Vertical Progression &amp; 15-Year Earnings Returns</div>
+    <h2>教育教学难点审计、升学立交桥扩张与 15 年行业及专业薪资回报</h2>
+    <p>打通“校内师资教学负荷 → 纵向升学通道 → 劳动力市场专业与行业薪酬回报”全链条，用一手年鉴与麦可思微数据破解职教质量与吸引力之谜。</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">教学难点 1：四层级生师比负荷与民办专任教师依赖 <span class="badge red">职本民办 43.6% · 高职 18.46:1</span></div>
+      <div class="card-sub">源自 CSY-2025 表 21-5 与教育部 2024/2025 公报；中职双师型达 57.5%，但硕研学历占比仅 9.4%（2023）</div>
+      <div class="chart-box" id="chart-t4-tiers"></div>
+      <div class="callout warn" style="margin-top:10px;">
+        <strong>三重教学结构性梗阻</strong>：① <strong>高职专科教学超载</strong>：2025 年生师比升至 18.46:1，突破 18:1 合格底线且显著重于普通高中（12.70:1）；② <strong>职业本科“民办扛大旗”</strong>：2024 年职业本科民办专任教师占比高达 <strong>43.59%</strong>（在校生民办占比 65.57%），公共财力托举严重滞后于牌照审批速度；③ <strong>镇乡生源稀释高校高级职称</strong>：截面控制回归证实，非城镇初中生源每增 1 SD，本省高校副高及以上职称占比显著下降 <strong>&minus;3.94 个百分点</strong>（<em>P</em> = 0.018, Bootstrap CI [&minus;7.08, &minus;0.61]）。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">教学难点 2：产教耦合（CCD）U<sub>1</sub> 职教质量 vs U<sub>2</sub> 产业引力四象限 <span class="badge">31 省同步性审计</span></div>
+      <div class="card-sub">虚线为 U<sub>1</sub> = U<sub>2</sub> 同步线；气泡面积映射职教总在校生规模，悬停查看任意省份精确耦合参数</div>
+      <div class="chart-box" id="chart-t4-ccd"></div>
+      <div class="svg-note">解读：京沪苏粤位于右下象限（产业高度超前、职教质量供给相对滞后）；东北与西藏/青海多处左上滞后带；河南（0.527, #26）气泡最庞大却深陷“双低锁定区”。</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">升学立交桥：五年制贯通转入与高职专升本跃迁（2019–2025） <span class="badge sage">专升本率 7.6% → 20.7%</span></div>
+      <div class="card-sub">柱形：五年制高职转入专科招生（万人，教育部）；折线：高职毕业生专升本比例（%，麦可思）</div>
+      <div class="chart-box" id="chart-t4-prog"></div>
+      <p style="font-size:13.3px;color:var(--ink-soft);margin-top:10px;"><strong>从“终结性教育”转向“升学预科”的制度张力</strong>：当前全国中职毕业生升入高职/本科比例已达 <strong>60%–65%</strong>（直接就业压至约 35%），高职专升本比例亦在五年内近乎三倍跃升至 <strong>20.7%</strong>，职业本科专升本招生由 2024 年 4.41 万微增至 2025 年 4.66 万。升学通道畅通显著缓解了家长的“断头路”焦虑，但若公办本科与公办职业本科供给跟不上，就会在河南等生源大省诱发“高学费民办专升本内卷”与技能实训被应试化挤出的次生风险。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">就业与起薪：高职“专业技能溢价”超越“学历溢价” <span class="badge ochre">弥合 70%+ 本科起薪差</span></div>
+      <div class="card-sub">麦可思毕业半年后月收入与就业满意度对比（元/月）；王牌轨道交通与新能源专业相关度高达 82%</div>
+      <div class="chart-box" id="chart-t4-mycos"></div>
+      <p style="font-size:13.3px;color:var(--ink-soft);margin-top:10px;"><strong>打破“职教低薪刻板印象”的微观铁证</strong>：虽然全国高职整体均值（2023 届 4,683 元、2025 届 4,882 元，专业相关度 59%）低于本科均值（2024 届 6,199 元、2025 届 6,435 元），但高技能壁垒且产教紧耦合的专业（铁道机车 5,833 元/满意度 81%、铁道交通运营管理 5,781 元、铁道工程 5,725 元、动车组检修 5,611 元、新能源汽车技术 5,118 元）已将与本科均值的起薪差收窄 <strong>70% 以上</strong>。这证明决定毕业回报的不是“专科标签”，而是<strong>专业与高附加值产业链的耦合深度</strong>。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">15 年长期回报：2010–2024 城镇私营单位分行业年均工资演进（CSY-2025 表 4-13） <span class="badge">制造业 9.49% CAGR 历史性反超</span></div>
+    <div class="card-sub">超过 73% 的高职毕业生流向民营/私营企业，私营部门行业薪酬走势比国企非私营口径更真实刻画职教毕业生的长期职业回报</div>
+    <div class="grid-asymm" style="margin-bottom:0;">
+      <div class="chart-box" id="chart-t4-wages"></div>
+      <div class="prose" style="font-size:13.8px;">
+        <p><strong>1. 私营制造业 15 年薪酬实现“双重反超”</strong>：2010 至 2024 年，中国城镇私营制造业年均工资从 20,090 元跃升至 <strong>71,467 元（5,956 元/月）</strong>，14 年复合增速（CAGR）高达 <strong>9.49%</strong>，历史性反超全私营行业均值（69,476 元，CAGR 9.01%）、传统建筑业（63,574 元，CAGR 7.79%）与教育业（60,719 元，CAGR 7.57%），仅次于信息传输软件业（123,193 元，CAGR 10.30%）和卫生社会工作（75,287 元，CAGR 9.34%）。</p>
+        <p><strong>2. 跨省制造业薪酬虹吸机制</strong>：截面控制回归（<code>Wage_PrivMfg_2024</code>, Adj. <em>R</em><sup>2</sup> = 0.595, <em>P</em> = 2.77&times;10<sup>&minus;5</sup>, 残差无空间自相关）揭示，区域非城镇初中生源占比每高 1 SD，本地私营制造业月薪显著低 <strong>&minus;824 元/月</strong>（<em>P</em> = 0.0035），人口规模每高 1 SD 低 <strong>&minus;513 元/月</strong>（<em>P</em> = 0.038）。沿海高薪制造业中心正持续以每月 1,500–2,500 元的级差虹吸中西部人口大省耗费地方财政培养的技术技能人才，构成区域产教失衡最深层的经济学根源。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 5: 河南省深度专题 ==================== -->
+<section class="panel" id="t5">
+  <div class="sec-header henan">
+    <div class="sec-tag">Section 05 · Special Focus: Henan Province Deep-Dive Diagnosis</div>
+    <h2>河南省深度专题：全国第一职教大省的“五重锁定陷阱”与破局方略</h2>
+    <p>河南是检验中国职业教育成败最具样本意义的“压力测试场”：它承载全国最多的初中生源与高职在校生，却同时承受着高校正高职称全国垫底、制造业私营月薪倒数第二、中职生均预算仅为全国 55.4% 与专升本公办录取率跌穿 8.2% 的极致反差。</p>
+  </div>
+
+  <div class="henan-banner">
+    <h3>河南省“规模极顶 vs 质量/投入/回报谷底”的极端倒挂全景</h3>
+    <p>基于国家统计局《中国统计年鉴-2025》、2021–2025 年河南省国民经济与教育事业统计公报、2022–2023 年河南教育经费公告及 2023–2025 年河南专升本官方计划的交叉审计，我们识别出锁死河南从“职教大省”跃升为“职教强省”的<strong>五重自强化陷阱</strong>。</p>
+    <div class="hn-stats">
+      <div class="hn-stat"><div class="l">高职专科院校 / 在校生</div><div class="v">116 所 · 160.2 万</div><div class="s">均居全国 #1（唯一破百所）</div></div>
+      <div class="hn-stat"><div class="l">初中生源池 / 家庭学费占比</div><div class="v">507.7 万 · 18.7%</div><div class="s">生源 #1 · 学费转嫁 #2</div></div>
+      <div class="hn-stat"><div class="l">高校正高职称占比</div><div class="v">6.62%</div><div class="s">全国 #31 倒数第 1（副高+正高 #29）</div></div>
+      <div class="hn-stat"><div class="l">制造业私营月均工资</div><div class="v">4,355 元/月</div><div class="s">全国 #30（较苏浙粤低 1,885 元）</div></div>
+      <div class="hn-stat"><div class="l">2023 中职生均公共预算</div><div class="v">9,891 元</div><div class="s">仅全国 55.4% · 倒挂普高 81.6%</div></div>
+      <div class="hn-stat"><div class="l">2025 专升本公办录取率</div><div class="v">8.2%</div><div class="s">25 万报考抢 2.05 万公办 · 民办占 74.9%</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">陷阱一：普高破百万与中职急跌 &minus;29.6% 的“双轨剪刀差” <span class="badge red">2021–2025 河南实证</span></div>
+      <div class="card-sub">河南普通高中招生由 85.11 万跃升至 100.98 万（+18.6%），教育部口径中职由 44.25 万跌至 31.17 万</div>
+      <div class="chart-box" id="chart-t5-hnts"></div>
+      <p style="font-size:13.2px;color:var(--ink-soft);margin-top:8px;">2024 年若计入 12.39 万技工学校招生，河南全口径中职为 46.70 万（占高中阶段 32.22%），凸显人社技工板块在河南承担了关键托底作用；但公办普通中职生源严重流失与 2025 年才实现首所公办职业本科（黄河水利职业技术大学）零突破形成强烈反差。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">陷阱二 &amp; 三：专升本公办急缩（8.2%）+ 中职经费跌穿万元 <span class="badge red">双重公共托举赤字</span></div>
+      <div class="card-sub">左：2023–2025 河南专升本公办/民办计划结构；右：2023 河南 vs 全国生均一般公共预算对比（元/生）</div>
+      <div class="chart-box" id="chart-t5-zsb-fund"></div>
+      <p style="font-size:13.2px;color:var(--ink-soft);margin-top:8px;">2023–2025 年，河南专升本公办普通计划从 3.70 万连降至 <strong>2.05 万</strong>，民办计划反而扩至 <strong>6.14 万（占比由 59.3% 飙升至 74.9%）</strong>；家庭学费占教育总经费比重达 <strong>18.68%（全国第 2，仅次于广东）</strong>，与 9,891 元的中职生均财政形成鲜明对比，形成对县域与农村职教家庭的“高学费转嫁”。</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">陷阱四：河南 14 维全国标准化指纹（Z-score）与产教双低锁定 <span class="badge red">CCD = 0.527 (#26/31)</span></div>
+      <div class="card-sub">零线右侧为规模与家庭负荷（Z = +1.0 至 +2.5），左侧为师资、经费、薪酬与生源后劲（Z = &minus;0.6 至 &minus;1.4）</div>
+      <div class="chart-box" id="chart-t5-zscore"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">陷阱五：小学在校生 3 年净减 95.9 万（&minus;9.48%）的先发悬崖预警 <span class="badge red">2025 出生再跌 &minus;19.8%</span></div>
+      <div class="card-sub">2021→2024 年 31 省小学在校生变化率（%）；作为未来 6–12 年职教生源的刚性先行指标，河南排名全国第 27</div>
+      <div class="chart-box" id="chart-t5-primary"></div>
+      <div class="callout warn" style="margin-top:10px;">
+        <strong>最紧迫的预警</strong>：河南小学在校生已由 2021 年 1,012.0 万降至 2024 年 916.1 万（净减 <strong>95.91 万</strong>），2025 年全年出生人口更从 76.2 万急坠至 <strong>61.1 万（&minus;19.8%）</strong>。这意味着 116 所高职院校当前“人满为患”的局面只是 2027–2030 年达峰前的最后窗口，2032 年后河南将爆发全国最剧烈的县域中职与民办高职退场潮！
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">面向河南省“从职教大省迈向职教强省”的五大靶向破局方略 <span class="badge sage">可操作政策工具箱</span></div>
+    <div class="grid-3" style="margin-top:10px;margin-bottom:0;">
+      <div class="phase-box" style="border-top-color:var(--henan);">
+        <h4>1. 止住中职生均拨款失血与公办职本提速</h4>
+        <p>将中职生均一般公共预算从 9,891 元分三年硬性拉升至不低于本省普通高中 1.15 倍（1.4 万元以上），优先向工科实训耗材倾斜；以黄河水利职业技术大学为标杆，推动 8–10 所国家“双高”公办高职有序升本，将职业本科招生占比由 1.02% 提至 6% 以上。</p>
+      </div>
+      <div class="phase-box" style="border-top-color:var(--steel);">
+        <h4>2. 重构专升本与师资职称“双托底”机制</h4>
+        <p>扭转专升本公办萎缩、民办占 75% 的失衡格局，扩大公办应用型本科与职业本科面向高职毕业生的技能测试专项计划；设立省级“职教高级职称单列评审池”与企业高工兼职特聘岗，打破河南高校正高占比 6.62% 全国垫底的晋升天花板。</p>
+      </div>
+      <div class="phase-box" style="border-top-color:var(--sage);">
+        <h4>3. 薪酬锚定产教融合与 2030 产能提前软着陆</h4>
+        <p>围绕郑州航空港新能源汽车（比亚迪等）、洛阳高端装备、许昌电力装备与食品精深加工集群，推广“订单班起薪保底协议”（对标 5,500+ 元技能岗），以薪酬增量留住高职人才；严禁再批新设民办高职，趁 2026–2030 生源峰值期将 116 所高职优化整合为区域技能实训中心与终身再培训基地。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 6: 驱动机制、结论、数据与图库 ==================== -->
+<section class="panel" id="t6">
+  <div class="sec-header">
+    <div class="sec-tag">Section 06 · Multivariate Drivers, Synthesis, 2035 Pathways, Data Explorer &amp; Gallery</div>
+    <h2>多学科统计驱动引擎、研究总结论、2035 治理路径与全量数据库</h2>
+    <p>检验 6 组正交截面回归（全部 max VIF &le; 4.48、残差 Moran's <em>I</em> <em>P</em> &gt; 0.40）、1,000 次 Bootstrap 与 31 省 LOSO 稳健性，汇总结论与四类生态型 2035 治理矩阵。</p>
+  </div>
+
+  <div class="grid-asymm">
+    <div class="card">
+      <div class="card-title">六大机制回归森林图（OLS 95% CI + 1,000&times;Bootstrap + 31 省 LOSO 审计） <span class="badge">可切换 6 组模型</span></div>
+      <div class="card-sub">实心圆为标准化回归系数（自变量每增 1 SD 带来的因变量变化），粗线为 OLS 95% CI，细延伸线为 Bootstrap 95% CI</div>
+      <div class="ctrl-row" id="model-switcher">
+        <button class="pill-btn active" data-mod="HVE_Share_2024">高职承载率</button>
+        <button class="pill-btn" data-mod="HE_AdvTitle_2024">高校高级职称%</button>
+        <button class="pill-btn" data-mod="Wage_PrivMfg_2024">制造业私营月薪</button>
+        <button class="pill-btn" data-mod="Tuition_Share_23">家庭学费占比</button>
+        <button class="pill-btn" data-mod="SVE_Suppression">中职分流压制</button>
+        <button class="pill-btn" data-mod="Log_SVE_STR_2024">中职对数生师比</button>
+      </div>
+      <div class="chart-box" id="chart-t6-forest"></div>
+      <div class="callout" id="model-diag-bar" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card prose">
+      <div class="card-title">多学科生态方差分解（vegan::varpart）与理论综合</div>
+      <div class="card-sub">5 维职教体系响应矩阵（9,999 次置换检验）</div>
+      <div class="chart-box" id="chart-t6-varpart"></div>
+      <p style="margin-top:10px;font-size:13.6px;"><strong>为何“人口与城乡生源结构”胜出“工业化率”？</strong>置换检验证实，人口城乡支柱是唯一边际显著的宏观驱动器（Adj. <em>R</em><sup>2</sup> = 13.6%, <em>P</em> = 0.012），且三支柱共同解释 7.4%。这意味着当代中国职业教育在省域配置上仍带有浓厚的<strong>“城乡生源吸纳与社会分流缓冲器”</strong>属性（人口与农村生源越多，高职承载越高、学费转嫁越重、高校高级职称与本地制造业月薪却越低），尚未完全转化为以产业研发密度为先导的技能供给体系。</p>
+    </div>
+  </div>
+
+  <div class="card prose">
+    <div class="card-title">核心研究总结论与面向 2035 的分型三阶段政策启示 <span class="badge sage">Conclusions &amp; 2035 Roadmap</span></div>
+    <div class="grid-2" style="margin-top:10px;margin-bottom:14px;">
+      <div class="callout">
+        <strong>六大核心实证结论</strong>
+        <ul style="margin-top:6px;">
+          <li><strong>口径真相</strong>：2025 年全口径中职占比为 32.89%（高出教育部单口径 7.32 pp），技工学校逆势占全口径 29.7%，高职稳守高教半壁江山（53.0%）。</li>
+          <li><strong>成本拨款倒挂</strong>：中职生均预算与普高逆差 5 年扩大 11 倍至 &minus;1,592 元，河南更低至 9,891 元（仅为全国 55.4%）。</li>
+          <li><strong>空间双层结构</strong>：教学负荷与分流 82%–84% 为大区内省际分化；产教耦合（CCD, <em>I</em> = 0.409）与私营制造业薪酬则呈东部强集聚。</li>
+          <li><strong>教学三重梗阻</strong>：高职生师比 18.46:1 超载、职本民办师资占 43.59%、非城镇生源每增 1 SD 稀释高校高级职称 &minus;3.94 pp。</li>
+          <li><strong>技能溢价破局</strong>：王牌轨道/新能源高职起薪 5,118–5,833 元弥合逾七成本科差距；15 年私营制造业薪酬（9.49% CAGR）反超建筑与教育业。</li>
+          <li><strong>人口悬崖与河南警报</strong>：2027 高中达峰（1,793 万）、2030 高职达峰（687 万）、2036 锐减 49.3%；河南小学已先跌 95.9 万，面临最陡峭产能出清。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>职教生态型（Ward.D2 聚类）</th><th>省份数</th><th>均 CCD</th><th>均月薪(元)</th><th>核心治理抓手</th></tr>
+            </thead>
+            <tbody id="arch-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-grid">
+      <div class="phase-box">
+        <h4>阶段一（2026–2028）：排雷补短与止跌托底</h4>
+        <p>全国统一“含技工全口径”职教统计；对生师比超 20:1 的 8 省及中职生均拨款低于全国 70% 的省份实施中央专项转移支付；确立实训导向的 1.2–1.3 倍生均公用经费基准；严控新设民办高职审批。</p>
+      </div>
+      <div class="phase-box p2">
+        <h4>阶段二（2029–2032）：借峰提质与产教锁薪</h4>
+        <p>利用 2027–2030 年高中与高职生源峰值窗口，在河南、四川、广东、山东等人口承载大省扩大公办职业本科供给，打通跨省技能认证与学分银行，建立“校企合作起薪透明榜单”以薪酬倒逼专业洗牌。</p>
+      </div>
+      <div class="phase-box p3">
+        <h4>阶段三（2033–2036）：减量提质与终身转型</h4>
+        <p>顺应 2032 后学龄人口断崖，启动县域“小散弱”中职向高水平高职与区域产教实训中心整合；将富余校舍与双师型师资大规模转向 AI 时代在职产业工人再技能化（Reskilling）与银发照护/康养培训。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>31 省全维度实证数据库（可检索、可筛选、可排序、一键导出 CSV）</span>
+      <div class="ctrl-row" style="margin-bottom:0;">
+        <input type="text" id="tbl-search" placeholder="搜索省份（如 河南 / 江苏）..." style="padding:6px 10px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;">
+        <select id="tbl-region" style="padding:6px 10px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;">
+          <option value="ALL">全部大区 (31省)</option>
+          <option value="East">东部地区</option>
+          <option value="Central">中部地区</option>
+          <option value="West">西部地区</option>
+          <option value="Northeast">东北地区</option>
+        </select>
+        <button class="pill-btn active" id="btn-export-csv">导出筛选数据 CSV</button>
+      </div>
+    </div>
+    <div class="card-sub">点击表头任意列名可实时升降序排列；浅红高亮行为河南省坐标</div>
+    <div class="table-wrap" style="max-height:460px;">
+      <table id="prov-full-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-key="prov">省份</th>
+            <th class="sortable" data-key="region_cn">大区</th>
+            <th class="sortable" data-key="archetype_code">生态型</th>
+            <th class="sortable num" data-key="ccd_D">产教CCD</th>
+            <th class="sortable num" data-key="hve_enr_10k">高职在校(万)</th>
+            <th class="sortable num" data-key="hve_share_adm">高职承载(%)</th>
+            <th class="sortable num" data-key="sve_share_adm">中职分流(%)</th>
+            <th class="sortable num" data-key="str_sve_2024">中职生师比</th>
+            <th class="sortable num" data-key="he_senior_pct">正高职称(%)</th>
+            <th class="sortable num" data-key="wage_priv_mfg_mo">制造月薪(元)</th>
+            <th class="sortable num" data-key="edu_tuition_share_pct">学费占比(%)</th>
+            <th class="sortable num" data-key="pri_chg_21_24_pct">小学增速(%)</th>
+          </tr>
+        </thead>
+        <tbody id="prov-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">10 幅 450 dpi 顶刊出版级图件全屏画廊（点击缩略图全屏缩放查看） <span class="badge">PNG + PDF + 可编辑 PPTX 三件套</span></div>
+    <div class="card-sub">涵盖 8 幅主图与 2 幅扩展诊断图，全部遵循 Nature 低饱和低噪点美学及自然资源部 GS(2024)0650 标准底图规范</div>
+    <div class="gallery-grid" id="fig-gallery"></div>
+  </div>
+</section>
+
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <img id="lb-img" src="" alt="">
+  <div class="lb-bar">
+    <span id="lb-caption" style="font-size:14px;font-weight:600;"></span>
+    <div style="display:flex;gap:8px;">
+      <button class="lb-btn" onclick="stepLightbox(-1)">上一张</button>
+      <button class="lb-btn" onclick="stepLightbox(1)">下一张</button>
+      <button class="lb-btn" onclick="closeLightbox()">关闭 (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>中国职业教育跨学科时空评估与河南省深度专题 v2.0 ｜ 数据来源：国家统计局《中国统计年鉴-2025》、教育部与人社部历年统计公报、河南省统计与教育公报、麦可思研究报告</p>
+  <p style="margin-top:4px;">所有数值 100% 源自 R 统计脚本（<code>01_build_v2_datasets.R</code> → <code>02_advanced_models_v2.R</code> → <code>04_export_web_data_v2.R</code>）实时持久化输出，省级数据为中国大陆 31 个省、自治区、直辖市（不含香港、澳门和台湾地区）。</p>
+</footer>
+
+<script src="data_bundle_v2.js"></script>
+<script>
+(function() {
+  const D = window.VOC_DATA_V2;
+  if (!D) {
+    document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif;color:#A82E28;">未能加载 data_bundle_v2.js，请确认文件位于同一目录。</div>';
+    return;
+  }
+
+  const tip = document.getElementById('tooltip');
+  function showTip(evt, html) {
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    const pad = 14;
+    let x = evt.clientX + pad, y = evt.clientY + pad;
+    if (x + 290 > window.innerWidth) x = evt.clientX - 290;
+    if (y + 180 > window.innerHeight) y = evt.clientY - 140;
+    tip.style.left = Math.max(8, x) + 'px';
+    tip.style.top = Math.max(8, y) + 'px';
+  }
+  function hideTip() { tip.style.display = 'none'; }
+
+  const PAL = {
+    steel: '#2F527A', steelLt: '#6C91B5', ice: '#C4D7EA', sage: '#377677',
+    terra: '#BC4E46', henan: '#A82E28', ochre: '#C28A38', plum: '#6C5582',
+    ink: '#1E242B', slate: '#6E7781', grid: '#E6EBF1'
+  };
+  const ARCH_COL = {
+    'Type I': '#2F527A', 'Type II': '#377677', 'Type III': '#C28A38', 'Type IV': '#BC4E46'
+  };
+
+  // ---------- 1. Hero KPIs ----------
+  const kpiList = [
+    { l: '2025 全口径中职占比', v: D.kpi.sve_share_2025_all + '%', n: '教育部口径 25.6%（技工差 7.3 pp）' },
+    { l: '2025 高职占高教招生', v: D.kpi.hve_share_2025 + '%', n: '招生 569.6 万 · 职业本科 87 所' },
+    { l: '产教耦合空间集聚 (CCD)', v: 'I = ' + D.kpi.ccd_moran_I, n: 'Queen Moran\'s I (P = 0.0002)' },
+    { l: '教学负荷与民办依赖', v: '18.46:1 / 43.6%', n: '高职生师比破线 · 职本民办师资占比' },
+    { l: '私营制造业 15 年 CAGR', v: D.kpi.mfg_cagr_10_24 + '%', n: '2024 年 7.15 万反超建筑与教育业' },
+    { l: '河南聚焦：体量 vs 耦合', v: '#1 vs #26', n: '高职 160.2 万 #1 · CCD 0.527 #26', alert: true }
+  ];
+  document.getElementById('hero-kpis').innerHTML = kpiList.map(k =>
+    `<div class="kpi-card ${k.alert ? 'alert' : ''}">
+      <div class="kpi-label">${k.l}</div>
+      <div class="kpi-val">${k.v}</div>
+      <div class="kpi-note">${k.n}</div>
+    </div>`
+  ).join('');
+
+  // ---------- 2. Navigation Tabs & Read-All Toggle ----------
+  const tabs = document.querySelectorAll('#main-tabs .tab-btn');
+  const panels = document.querySelectorAll('main .panel');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (document.body.classList.contains('read-all')) {
+        document.getElementById(btn.dataset.tab).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        return;
+      }
+      tabs.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  const modeBtn = document.getElementById('mode-toggle');
+  modeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('read-all');
+    const isAll = document.body.classList.contains('read-all');
+    modeBtn.textContent = isAll ? '切换：分页专题模式' : '切换：全文连续阅读模式';
+  });
+
+  // Helper to create SVG elements cleanly
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // ---------- 3. TAB 2: 26-Year History Chart ----------
+  let t2Mode = 'sve';
+  function renderT2History() {
+    const box = document.getElementById('chart-t2-history');
+    box.innerHTML = '';
+    const W = 580, H = 310, ml = 46, mr = 22, mt = 24, mb = 36;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = yr => ml + (yr - 2000) / 25 * pw;
+
+    const yMin = t2Mode === 'sve' ? 20 : 10;
+    const yMax = t2Mode === 'sve' ? 56 : 64;
+    const ys = v => mt + ph - (v - yMin) / (yMax - yMin) * ph;
+
+    // Regime bands for SVE view
+    if (t2Mode === 'sve') {
+      const bands = [
+        [2000, 2010, '#EEF3F9', 'I.扩张'],
+        [2010, 2018, '#FAF5EC', 'II.回调'],
+        [2018, 2021, '#EDF6F5', 'III.脉冲'],
+        [2021, 2025, '#FBF0EE', 'IV.分化']
+      ];
+      bands.forEach(([x1, x2, c, lbl]) => {
+        svg.appendChild(svgEl('rect', { x: xs(x1), y: mt, width: xs(x2) - xs(x1), height: ph, fill: c, opacity: 0.85 }));
+        svg.appendChild(svgEl('text', { x: (xs(x1) + xs(x2)) / 2, y: mt + 13, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate, 'font-weight': 700 }, lbl));
+      });
+    }
+
+    // Y gridlines
+    const step = t2Mode === 'sve' ? 5 : 10;
+    for (let yv = yMin; yv <= yMax; yv += step) {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(yv), y2: ys(yv), stroke: PAL.grid, 'stroke-dasharray': '3,3' }));
+      svg.appendChild(svgEl('text', { x: ml - 7, y: ys(yv) + 3.5, 'text-anchor': 'end', 'font-size': 10.5, fill: PAL.slate }, yv + '%'));
+    }
+    [2000, 2005, 2010, 2015, 2020, 2025].forEach(yr => {
+      svg.appendChild(svgEl('text', { x: xs(yr), y: H - 12, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, yr));
+    });
+    svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: mt + ph, y2: mt + ph, stroke: '#9CA3AF' }));
+
+    const series = t2Mode === 'sve'
+      ? [
+          { key: 'sve_share_hs_total_adm', name: '全口径中职占比（含技工）', color: PAL.steel, dash: '' },
+          { key: 'sve_share_hs_moe_adm', name: '教育部单口径（不含技工）', color: PAL.terra, dash: '5,3' }
+        ]
+      : [
+          { key: 'hve_voc_share_he_adm', name: '高职（含职本）占高教招生 %', color: PAL.steel, dash: '' },
+          { key: 'tech_share_in_sve_adm', name: '技工学校占全口径中职招生 %', color: PAL.ochre, dash: '' }
+        ];
+
+    series.forEach((s, idx) => {
+      const pts = D.nat_ts.filter(d => d[s.key] !== null && d[s.key] !== undefined);
+      const pathD = pts.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs(d.year).toFixed(1)} ${ys(d[s.key]).toFixed(1)}`).join(' ');
+      svg.appendChild(svgEl('path', { d: pathD, fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-dasharray': s.dash }));
+      pts.forEach(d => {
+        const c = svgEl('circle', { cx: xs(d.year), cy: ys(d[s.key]), r: 3.6, fill: idx === 1 && t2Mode === 'sve' ? '#fff' : s.color, stroke: s.color, 'stroke-width': 1.6, style: 'cursor:pointer' });
+        c.addEventListener('mousemove', e => showTip(e,
+          `<strong>${d.year} 年全国数据</strong><br>${s.name}：<strong>${Number(d[s.key]).toFixed(2)}%</strong>` +
+          (t2Mode === 'sve'
+            ? `<br>全口径中职招生：${Number(d.sve_total_adm).toFixed(1)} 万<br>其中技工学校：${Number(d.tech_sch_adm).toFixed(1)} 万<br>普通高中招生：${Number(d.gen_hs_adm).toFixed(1)} 万`
+            : `<br>高职专科招生：${Number(d.hve_assoc_adm).toFixed(1)} 万<br>普通本专科总招生：${Number(d.he_ug_assoc_adm).toFixed(1)} 万`)
+        ));
+        c.addEventListener('mouseleave', hideTip);
+        svg.appendChild(c);
+      });
+    });
+
+    // Legend
+    series.forEach((s, i) => {
+      const lx = ml + 14 + i * 225, ly = mt + ph - 14;
+      svg.appendChild(svgEl('line', { x1: lx, x2: lx + 18, y1: ly, y2: ly, stroke: s.color, 'stroke-width': 2.6, 'stroke-dasharray': s.dash }));
+      svg.appendChild(svgEl('text', { x: lx + 23, y: ly + 3.5, 'font-size': 11, fill: PAL.ink, 'font-weight': 600 }, s.name));
+    });
+    box.appendChild(svg);
+  }
+
+  document.querySelectorAll('[data-t2mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-t2mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      t2Mode = btn.dataset.t2mode;
+      renderT2History();
+    });
+  });
+
+  // ---------- 4. TAB 2: 2026-2036 Cohort Simulator ----------
+  function renderT2Sim() {
+    const sveRate = parseFloat(document.getElementById('sl-sve-rate').value) / 100;
+    const hveRate = parseFloat(document.getElementById('sl-hve-rate').value) / 100;
+    const heConv  = parseFloat(document.getElementById('sl-he-conv').value) / 100;
+    document.getElementById('val-sve-rate').textContent = (sveRate * 100).toFixed(1) + '%';
+    document.getElementById('val-hve-rate').textContent = (hveRate * 100).toFixed(1) + '%';
+    document.getElementById('val-he-conv').textContent  = (heConv * 100).toFixed(1) + '%';
+
+    const rows = D.cohort_fc.map((d, idx) => {
+      const hsM = d.hs_total_adm / 100;
+      const isFc = d.year >= 2026;
+      const sveM = isFc ? hsM * sveRate : d.sve_proj_base / 100;
+      const lagHs = idx >= 3 ? D.cohort_fc[idx - 3].hs_total_adm / 100 : hsM;
+      const hveM = isFc ? lagHs * heConv * hveRate : d.hve_proj_base / 100;
+      return { year: d.year, hsM, sveM, hveM, isFc };
+    });
+
+    const box = document.getElementById('chart-t2-sim');
+    box.innerHTML = '';
+    const W = 560, H = 250, ml = 42, mr = 18, mt = 18, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const minY = rows[0].year, maxY = rows[rows.length - 1].year;
+    const xs = yr => ml + (yr - minY) / (maxY - minY) * pw;
+    const ys = v => mt + ph - (v / 20) * ph;
+
+    svg.appendChild(svgEl('rect', { x: xs(2025.5), y: mt, width: xs(maxY) - xs(2025.5), height: ph, fill: '#F1F5FA' }));
+    svg.appendChild(svgEl('line', { x1: xs(2025.5), x2: xs(2025.5), y1: mt, y2: mt + ph, stroke: PAL.slate, 'stroke-dasharray': '4,3' }));
+    [0, 5, 10, 15, 20].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 6, y: ys(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.slate }, v + 'M'));
+    });
+    [2015, 2018, 2021, 2024, 2027, 2030, 2033, 2036].forEach(yr => {
+      svg.appendChild(svgEl('text', { x: xs(yr), y: H - 10, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, yr));
+    });
+
+    const lines = [
+      { key: 'hsM', name: '高中阶段总生源(百万)', color: PAL.ink, dash: '' },
+      { key: 'hveM', name: '高职潜在招生需求(滞后3年)', color: PAL.sage, dash: '' },
+      { key: 'sveM', name: '全口径中职潜在需求', color: PAL.terra, dash: '5,3' }
+    ];
+    lines.forEach(s => {
+      const dPath = rows.map((r, i) => `${i === 0 ? 'M' : 'L'} ${xs(r.year).toFixed(1)} ${ys(r[s.key]).toFixed(1)}`).join(' ');
+      svg.appendChild(svgEl('path', { d: dPath, fill: 'none', stroke: s.color, 'stroke-width': 2.3, 'stroke-dasharray': s.dash }));
+      rows.forEach(r => {
+        const pt = svgEl('circle', { cx: xs(r.year), cy: ys(r[s.key]), r: r.year === 2027 || r.year === 2030 || r.year === 2036 ? 3.8 : 2.5, fill: s.color, style: 'cursor:pointer' });
+        pt.addEventListener('mousemove', e => showTip(e, `<strong>${r.year} 年（${r.isFc ? '队列预测' : '实际观测'}）</strong><br>高中阶段总生源：<strong>${(r.hsM * 100).toFixed(0)} 万</strong><br>全口径中职需求：<strong>${(r.sveM * 100).toFixed(0)} 万</strong><br>高职潜在需求：<strong>${(r.hveM * 100).toFixed(0)} 万</strong>`));
+        pt.addEventListener('mouseleave', hideTip);
+        svg.appendChild(pt);
+      });
+    });
+    lines.forEach((s, i) => {
+      const lx = ml + 6 + i * 172, ly = mt + 10;
+      svg.appendChild(svgEl('line', { x1: lx, x2: lx + 14, y1: ly, y2: ly, stroke: s.color, 'stroke-width': 2.3, 'stroke-dasharray': s.dash }));
+      svg.appendChild(svgEl('text', { x: lx + 18, y: ly + 3.5, 'font-size': 10, fill: PAL.ink, 'font-weight': 600 }, s.name));
+    });
+    box.appendChild(svg);
+
+    const r2027 = rows.find(r => r.year === 2027);
+    const r2030 = rows.find(r => r.year === 2030);
+    const r2036 = rows.find(r => r.year === 2036);
+    const sveDrop = ((r2036.sveM - r2027.sveM) / r2027.sveM * 100).toFixed(1);
+    const hveSurplus = ((5.70 - r2036.hveM) * 100).toFixed(0);
+    document.getElementById('sim-readout').innerHTML =
+      `<strong>当前情景推演结论</strong>：2027 年高中阶段达峰 <strong>${(r2027.hsM*100).toFixed(0)} 万</strong>（中职需求 <strong>${(r2027.sveM*100).toFixed(0)} 万</strong>）；2030 年高职需求触顶 <strong>${(r2030.hveM*100).toFixed(0)} 万</strong>；至 2036 年全口径中职需求将较峰值骤降 <strong>${sveDrop}%</strong> 至 ${(r2036.sveM*100).toFixed(0)} 万，高职需求回落至 ${(r2036.hveM*100).toFixed(0)} 万（若 2025 年 570 万高职产能不缩减，将产生约 <strong>${hveSurplus > 0 ? hveSurplus + ' 万富余学位' : '供需紧平衡'}</strong>）。`;
+  }
+  ['sl-sve-rate', 'sl-hve-rate', 'sl-he-conv'].forEach(id => document.getElementById(id).addEventListener('input', renderT2Sim));
+
+  // ---------- 5. TAB 2: Funding Paradox Chart ----------
+  function renderT2Funding() {
+    const box = document.getElementById('chart-t2-funding');
+    box.innerHTML = '';
+    const W = 600, H = 260, ml = 50, mr = 20, mt = 20, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = yr => ml + (yr - 2016) / 7 * pw;
+    const ys = v => mt + ph - (v - 11000) / 14500 * ph;
+
+    [12000, 15000, 18000, 21000, 24000].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 7, y: ys(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.slate }, (v / 1000) + 'k'));
+    });
+    D.funding_ts.forEach(d => svg.appendChild(svgEl('text', { x: xs(d.year), y: H - 10, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, d.year)));
+
+    // Shaded inverted gap 2018-2023
+    const sub = D.funding_ts.filter(d => d.year >= 2018);
+    const polyPts = sub.map(d => `${xs(d.year)},${ys(d.gen_hs_per_student)}`).concat(sub.slice().reverse().map(d => `${xs(d.year)},${ys(d.sve_per_student)}`)).join(' ');
+    svg.appendChild(svgEl('polygon', { points: polyPts, fill: PAL.terra, opacity: 0.22 }));
+    svg.appendChild(svgEl('line', { x1: xs(2017.5), x2: xs(2017.5), y1: mt, y2: mt + ph, stroke: PAL.slate, 'stroke-dasharray': '3,3' }));
+    svg.appendChild(svgEl('text', { x: xs(2017.65), y: mt + 12, 'font-size': 10, fill: PAL.slate }, '2018起转一般公共预算全口径'));
+
+    const fs = [
+      { k: 'he_per_student', n: '普通高校全口径', c: PAL.steel },
+      { k: 'gen_hs_per_student', n: '普通高中', c: PAL.sage },
+      { k: 'sve_per_student', n: '中等职业教育', c: PAL.terra }
+    ];
+    fs.forEach(s => {
+      const pD = D.funding_ts.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs(d.year)} ${ys(d[s.k])}`).join(' ');
+      svg.appendChild(svgEl('path', { d: pD, fill: 'none', stroke: s.c, 'stroke-width': 2.5 }));
+      D.funding_ts.forEach(d => {
+        const pt = svgEl('circle', { cx: xs(d.year), cy: ys(d[s.k]), r: 3.8, fill: s.c, style: 'cursor:pointer' });
+        pt.addEventListener('mousemove', e => showTip(e,
+          `<strong>${d.year} 年生均一般公共预算</strong><br>普通高校：${Math.round(d.he_per_student).toLocaleString()} 元<br>普通高中：${Math.round(d.gen_hs_per_student).toLocaleString()} 元<br>中等职业：<strong>${Math.round(d.sve_per_student).toLocaleString()} 元</strong><br>中职减普高：<span style="color:#FCA5A5;">${Math.round(d.sve_minus_genhs)} 元</span>`
+        ));
+        pt.addEventListener('mouseleave', hideTip);
+        svg.appendChild(pt);
+      });
+    });
+    fs.forEach((s, i) => {
+      const lx = ml + 12 + i * 155, ly = mt + ph - 12;
+      svg.appendChild(svgEl('circle', { cx: lx, cy: ly - 3, r: 4, fill: s.c }));
+      svg.appendChild(svgEl('text', { x: lx + 8, y: ly, 'font-size': 10.8, fill: PAL.ink, 'font-weight': 600 }, s.n));
+    });
+    box.appendChild(svg);
+  }
+
+  // ---------- 6. TAB 3: 31-Province Matrix & Inspector ----------
+  let activeMetric = 'ccd_D';
+  let selectedProv = '河南';
+
+  const METRIC_META = {
+    ccd_D: { name: '产教耦合度 CCD', fmt: v => Number(v).toFixed(3), highGood: true },
+    hve_share_adm: { name: '高职承载率', fmt: v => v + '%', highGood: null },
+    sve_share_adm: { name: '中职分流率', fmt: v => v + '%', highGood: null },
+    str_sve_2024: { name: '中职生师比', fmt: v => v + ':1', highGood: false },
+    he_senior_pct: { name: '高校正高职称', fmt: v => v + '%', highGood: true },
+    wage_priv_mfg_mo: { name: '制造业私营月薪', fmt: v => '¥' + Number(v).toLocaleString(), highGood: true },
+    pri_chg_21_24_pct: { name: '小学3年增速', fmt: v => (v > 0 ? '+' : '') + v + '%', highGood: true },
+    archetype_code: { name: '四类生态型', fmt: v => v, highGood: null }
+  };
+
+  function colorScale(val, min, max, highGood) {
+    const t = Math.max(0, Math.min(1, (val - min) / (max - min || 1)));
+    const p = highGood === false ? 1 - t : t;
+    // Soft Nature diverging palette: terracotta -> warm ivory -> teal/steel
+    const stops = [
+      [196, 98, 90], [233, 193, 152], [242, 244, 245], [136, 184, 184], [47, 82, 122]
+    ];
+    const idx = p * (stops.length - 1);
+    const lo = Math.floor(idx), hi = Math.min(stops.length - 1, lo + 1), f = idx - lo;
+    const rgb = stops[lo].map((c, j) => Math.round(c + (stops[hi][j] - c) * f));
+    const dark = (rgb[0]*0.299 + rgb[1]*0.587 + rgb[2]*0.114) < 145;
+    return { bg: `rgb(${rgb.join(',')})`, fg: dark ? '#FFFFFF' : '#1E242B' };
+  }
+
+  function renderProvMatrix() {
+    const wrap = document.getElementById('prov-matrix');
+    const meta = METRIC_META[activeMetric];
+    let sorted = D.provinces.slice();
+    if (activeMetric === 'archetype_code') {
+      sorted.sort((a, b) => a.archetype_code.localeCompare(b.archetype_code) || b.ccd_D - a.ccd_D);
+    } else {
+      sorted.sort((a, b) => b[activeMetric] - a[activeMetric]);
+    }
+    const vals = activeMetric === 'archetype_code' ? [] : sorted.map(d => d[activeMetric]);
+    const min = Math.min(...vals), max = Math.max(...vals);
+
+    wrap.innerHTML = sorted.map((d, i) => {
+      let bg, fg;
+      if (activeMetric === 'archetype_code') {
+        bg = ARCH_COL[d.archetype_code]; fg = '#FFFFFF';
+      } else {
+        ({ bg, fg } = colorScale(d[activeMetric], min, max, meta.highGood));
+      }
+      const cls = ['prov-tile', d.prov === selectedProv ? 'selected' : '', d.prov === '河南' ? 'is-henan' : ''].join(' ');
+      return `<div class="${cls}" data-prov="${d.prov}" style="background:${bg};color:${fg};">
+        <div class="pn">${d.prov}</div>
+        <div class="pv">${meta.fmt(d[activeMetric])}</div>
+        <div class="pr">${activeMetric === 'archetype_code' ? d.region_cn : '#' + (i + 1) + ' · ' + d.region_cn}</div>
+      </div>`;
+    }).join('');
+
+    wrap.querySelectorAll('.prov-tile').forEach(el => {
+      el.addEventListener('click', () => {
+        selectedProv = el.dataset.prov;
+        renderProvMatrix();
+        renderProvInspector();
+      });
+    });
+  }
+
+  function renderProvInspector() {
+    const p = D.provinces.find(x => x.prov === selectedProv) || D.provinces[0];
+    const traj = D.panel_by_prov.filter(x => x.prov === p.prov);
+    const rxMap = {
+      'Type I': '处于东部高研发高耦合前沿：重点推进职教课程与高端制造/AI标准同步，扩容公办职业本科并输出跨省技能标准。',
+      'Type II': '属人口与工业承载主力型：核心矛盾是规模巨大但师资职称与本地制造业薪酬偏低，亟需补足生均公用经费、扩建公办职本并以产业起薪留住技能人才。',
+      'Type III': '属收缩低负荷型：学龄人口快速萎缩但高校师资存量充裕，应提前撤并低效中职并转向东北/西北在职产业工人技能重塑。',
+      'Type IV': '属高分流师资超载警报区：中职生师比突破 30:1 红线，须优先实施中央财政专项转移支付与特岗双师型教师紧急补充。'
+    };
+
+    const box = document.getElementById('prov-inspector');
+    box.innerHTML = `
+      <div class="card-title">
+        <span>${p.prov}（${p.prov_en}）· 全息诊断卡</span>
+        <span class="badge ${p.prov === '河南' ? 'red' : ''}">${p.archetype_cn}</span>
+      </div>
+      <div class="card-sub">所在板块：${p.region_cn} ｜ 产教耦合分级：${p.ccd_grade}（${p.ccd_balance}）</div>
+      <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+        <div class="slider-box" style="margin-bottom:0;padding:10px 12px;">
+          <div style="font-size:11.5px;color:var(--muted);">产教耦合 CCD (全31省排名)</div>
+          <div style="font-size:20px;font-weight:800;color:var(--steel);">${p.ccd_D.toFixed(3)} <span style="font-size:12.5px;color:var(--muted);">#${p.ccd_rank}/31</span></div>
+          <div style="font-size:11.5px;color:var(--ink-soft);">职教质量 U₁=${p.ccd_U1.toFixed(2)} ｜ 产业引力 U₂=${p.ccd_U2.toFixed(2)}</div>
+        </div>
+        <div class="slider-box" style="margin-bottom:0;padding:10px 12px;">
+          <div style="font-size:11.5px;color:var(--muted);">制造业私营月薪 / 高校正高职称</div>
+          <div style="font-size:20px;font-weight:800;color:${p.wage_rank >= 25 ? 'var(--henan)' : 'var(--sage)'};">¥${p.wage_priv_mfg_mo.toLocaleString()} <span style="font-size:12.5px;color:var(--muted);">#${p.wage_rank}</span></div>
+          <div style="font-size:11.5px;color:var(--ink-soft);">正高 ${p.he_senior_pct}% (#${p.prof_rank}) · 副高+正高 ${p.he_adv_title_pct}%</div>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:12px;">
+        <table>
+          <tr><th>高职在校生</th><td class="num">${p.hve_enr_10k} 万</td><th>高职承载率</th><td class="num">${p.hve_share_adm}% (#${p.hve_rank})</td></tr>
+          <tr><th>中职分流率</th><td class="num">${p.sve_share_adm}% (#${p.sve_rank})</td><th>中职生师比</th><td class="num">${p.str_sve_2024}:1 (普高 ${p.str_gen_hs_2024})</td></tr>
+          <tr><th>家庭学费占比</th><td class="num">${p.edu_tuition_share_pct}%</td><th>财政自给率</th><td class="num">${p.fiscal_self_suff_pct}%</td></tr>
+          <tr><th>镇乡初中生源</th><td class="num">${p.jr_nonurban_pct}%</td><th>21→24 小学增速</th><td class="num">${p.pri_chg_21_24_pct > 0 ? '+' : ''}${p.pri_chg_21_24_pct}% (#${p.pri_rank})</td></tr>
+        </table>
+      </div>
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">2021–2024 四年高职承载率 vs 中职分流率轨迹</div>
+      <div class="chart-box" id="prov-mini-chart"></div>
+      <div class="callout ${p.prov === '河南' || p.archetype_code === 'Type IV' ? 'warn' : 'sage'}" style="margin-top:10px;margin-bottom:0;font-size:13px;">
+        <strong>靶向治理建议</strong>：${rxMap[p.archetype_code]}
+      </div>
+    `;
+
+    // Render mini 4-year sparkline
+    const mbox = document.getElementById('prov-mini-chart');
+    const W = 400, H = 108, ml = 34, mr = 16, mt = 14, mb = 22;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = yr => ml + (yr - 2021) / 3 * pw;
+    const ys = v => mt + ph - (v - 10) / 62 * ph;
+    [20, 40, 60].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 5, y: ys(v) + 3, 'text-anchor': 'end', 'font-size': 9.5, fill: PAL.slate }, v + '%'));
+    });
+    traj.forEach(d => svg.appendChild(svgEl('text', { x: xs(d.year), y: H - 5, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, d.year)));
+    [['hve_share_adm', PAL.sage, '高职%'], ['sve_share_adm', PAL.terra, '中职%']].forEach(([k, c, lbl]) => {
+      const dP = traj.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs(d.year)} ${ys(d[k])}`).join(' ');
+      svg.appendChild(svgEl('path', { d: dP, fill: 'none', stroke: c, 'stroke-width': 2.2 }));
+      traj.forEach(d => {
+        svg.appendChild(svgEl('circle', { cx: xs(d.year), cy: ys(d[k]), r: 3.3, fill: c }));
+        svg.appendChild(svgEl('text', { x: xs(d.year), y: ys(d[k]) - 6, 'text-anchor': 'middle', 'font-size': 9.5, fill: c, 'font-weight': 700 }, d[k].toFixed(1)));
+      });
+    });
+    mbox.appendChild(svg);
+  }
+
+  document.querySelectorAll('#metric-switcher .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#metric-switcher .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeMetric = btn.dataset.metric;
+      renderProvMatrix();
+    });
+  });
+
+  // ---------- 7. TAB 3: Theil Decomposition Chart ----------
+  function renderT3Theil() {
+    const box = document.getElementById('chart-t3-theil');
+    const keep = [
+      ['sve_str_calc', '中职生师比'], ['sve_share_adm', '中职分流率'], ['hve_share_adm', '高职承载率'],
+      ['he_senior_pct', '高校正高职称%'], ['wage_priv_mfg_mo', '私营制造业月薪'], ['ccd_D', '产教耦合 CCD']
+    ];
+    const rows = keep.map(([m, cn]) => {
+      const r = D.theil.find(x => x.year === 2024 && x.metric === m);
+      return { cn, within: r.within_share_pct, between: r.between_share_pct, T: r.theil_total };
+    });
+    const W = 540, H = 240, ml = 108, mr = 58, mt = 14, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const rh = ph / rows.length;
+    rows.forEach((r, i) => {
+      const y = mt + i * rh + 6, bh = rh - 12;
+      const wIn = pw * r.within / 100, wBt = pw * r.between / 100;
+      svg.appendChild(svgEl('text', { x: ml - 8, y: y + bh / 2 + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: PAL.ink, 'font-weight': 600 }, r.cn));
+      const b1 = svgEl('rect', { x: ml, y, width: wIn, height: bh, fill: PAL.steel, rx: 2 });
+      const b2 = svgEl('rect', { x: ml + wIn, y, width: wBt, height: bh, fill: PAL.ochre, rx: 2 });
+      svg.appendChild(b1); svg.appendChild(b2);
+      svg.appendChild(svgEl('text', { x: ml + wIn / 2, y: y + bh / 2 + 4, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#fff', 'font-weight': 700 }, r.within.toFixed(1) + '%'));
+      if (r.between > 17) svg.appendChild(svgEl('text', { x: ml + wIn + wBt / 2, y: y + bh / 2 + 4, 'text-anchor': 'middle', 'font-size': 10, fill: '#fff', 'font-weight': 700 }, r.between.toFixed(1) + '%'));
+      svg.appendChild(svgEl('text', { x: ml + pw + 6, y: y + bh / 2 + 4, 'font-size': 10.5, fill: PAL.slate, 'font-family': 'monospace' }, 'T=' + r.T.toFixed(3)));
+    });
+    svg.appendChild(svgEl('rect', { x: ml, y: H - 16, width: 12, height: 10, fill: PAL.steel }));
+    svg.appendChild(svgEl('text', { x: ml + 16, y: H - 7, 'font-size': 11, fill: PAL.ink }, '大区内省际分化（Within）'));
+    svg.appendChild(svgEl('rect', { x: ml + 178, y: H - 16, width: 12, height: 10, fill: PAL.ochre }));
+    svg.appendChild(svgEl('text', { x: ml + 194, y: H - 7, 'font-size': 11, fill: PAL.ink }, '东/中/西/东北板块差（Between）'));
+    box.appendChild(svg);
+  }
+
+  // ---------- 8. TAB 4: Teaching Tiers, CCD Scatter, Progression, MyCOS, 15-Yr Wages ----------
+  function renderT4Tiers() {
+    const box = document.getElementById('chart-t4-tiers');
+    const W = 540, H = 245, ml = 48, mr = 24, mt = 18, mb = 36;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = v => ml + (v - 11.5) / 8.5 * pw;
+    const ys = v => mt + ph - (v - 12) / 38 * ph;
+
+    [15, 25, 35, 45].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 7, y: ys(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.slate }, v + '%'));
+    });
+    [12, 14, 16, 18, 20].forEach(v => {
+      svg.appendChild(svgEl('text', { x: xs(v), y: H - 12, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, v + ':1'));
+    });
+    svg.appendChild(svgEl('line', { x1: xs(18), x2: xs(18), y1: mt, y2: mt + ph, stroke: PAL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('text', { x: xs(18) + 4, y: mt + 12, 'font-size': 10.5, fill: PAL.terra, 'font-weight': 700 }, '高职合格红线 18:1'));
+    svg.appendChild(svgEl('text', { x: W / 2, y: H - 1, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, '全国生师比（生/师）'));
+
+    const cols = { '职业本科': PAL.plum, '高职专科': PAL.terra, '中等职业教育': PAL.ochre, '普通高中': PAL.sage };
+    D.teaching_tiers.forEach(d => {
+      const cx = xs(d.str_val), cy = ys(d.private_teacher_pct), c = cols[d.tier_cn];
+      const pt = svgEl('circle', { cx, cy, r: 9.5, fill: c, opacity: 0.9, stroke: '#fff', 'stroke-width': 2, style: 'cursor:pointer' });
+      pt.addEventListener('mousemove', e => showTip(e,
+        `<strong>${d.tier_cn}</strong><br>全国生师比（${d.str_year}）：<strong>${d.str_val}:1</strong><br>2024 专任教师总数：${d.total_teachers_2024.toLocaleString()} 人<br>其中民办专任教师：${d.private_teachers_2024.toLocaleString()} 人（<strong>${d.private_teacher_pct}%</strong>）`
+      ));
+      pt.addEventListener('mouseleave', hideTip);
+      svg.appendChild(pt);
+      const dy = d.tier_cn === '中等职业教育' ? 20 : -14;
+      svg.appendChild(svgEl('text', { x: cx, y: cy + dy, 'text-anchor': 'middle', 'font-size': 11, fill: c, 'font-weight': 700 }, `${d.tier_cn} (${d.str_val}:1 | 民办 ${d.private_teacher_pct}%)`));
+    });
+    box.appendChild(svg);
+  }
+
+  function renderT4CCD() {
+    const box = document.getElementById('chart-t4-ccd');
+    const W = 540, H = 285, ml = 46, mr = 20, mt = 16, mb = 36;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = v => ml + (v - 0.14) / 0.68 * pw;
+    const ys = v => mt + ph - (v - 0.16) / 0.50 * ph;
+
+    // 45-deg sync line
+    svg.appendChild(svgEl('line', { x1: xs(0.16), y1: ys(0.16), x2: xs(0.66), y2: ys(0.66), stroke: PAL.slate, 'stroke-dasharray': '4,3' }));
+    [0.2, 0.3, 0.4, 0.5, 0.6].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 6, y: ys(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.slate }, v.toFixed(1)));
+    });
+    [0.2, 0.4, 0.6, 0.8].forEach(v => svg.appendChild(svgEl('text', { x: xs(v), y: H - 14, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, v.toFixed(1))));
+    svg.appendChild(svgEl('text', { x: ml + pw / 2, y: H - 1, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, '区域产业与薪酬引力子系统 U₂ →'));
+    svg.appendChild(svgEl('text', { x: xs(0.16), y: mt + 14, 'font-size': 10.5, fill: PAL.terra, 'font-weight': 700 }, '职教相对超前 / 产业偏弱'));
+    svg.appendChild(svgEl('text', { x: xs(0.80), y: mt + ph - 8, 'text-anchor': 'end', 'font-size': 10.5, fill: PAL.steel, 'font-weight': 700 }, '产业高度超前 / 职教质量滞后'));
+
+    const lblSet = new Set(['上海', '北京', '浙江', '江苏', '广东', '山东', '河南', '四川', '重庆', '贵州', '黑龙江', '云南', '天津']);
+    D.provinces.forEach(p => {
+      const cx = xs(p.ccd_U2), cy = ys(p.ccd_U1);
+      const r = 4 + Math.sqrt((p.hve_enr_10k + p.sve_enr_10k) / 260) * 10;
+      const isHn = p.prov === '河南';
+      const fill = ARCH_COL[p.archetype_code];
+      const c = svgEl('circle', { cx, cy, r, fill, opacity: isHn ? 0.95 : 0.78, stroke: isHn ? PAL.henan : '#fff', 'stroke-width': isHn ? 2.6 : 1.1, style: 'cursor:pointer' });
+      c.addEventListener('mousemove', e => showTip(e,
+        `<strong>${p.prov}（CCD 排名 #${p.ccd_rank}/31）</strong><br>产教耦合度 D：<strong>${p.ccd_D.toFixed(3)}</strong>（${p.ccd_grade}）<br>职教质量 U₁ = ${p.ccd_U1.toFixed(3)} ｜ 产业引力 U₂ = ${p.ccd_U2.toFixed(3)}<br>类型：${p.ccd_balance}<br>职教在校总规模：${(p.hve_enr_10k + p.sve_enr_10k).toFixed(1)} 万人`
+      ));
+      c.addEventListener('mouseleave', hideTip);
+      svg.appendChild(c);
+      if (lblSet.has(p.prov)) {
+        svg.appendChild(svgEl('text', { x: cx, y: cy - r - 3, 'text-anchor': 'middle', 'font-size': isHn ? 11.5 : 9.8, fill: isHn ? PAL.henan : PAL.ink, 'font-weight': isHn ? 800 : 600 }, p.prov));
+      }
+    });
+    box.appendChild(svg);
+  }
+
+  function renderT4Prog() {
+    const box = document.getElementById('chart-t4-prog');
+    const rows = D.progression.filter(d => d.year >= 2019);
+    const W = 540, H = 240, ml = 42, mr = 44, mt = 18, mb = 30;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = yr => ml + (yr - 2018.5) / 7 * pw;
+    const ysL = v => mt + ph - (v / 26) * ph;
+    const ysR = v => mt + ph - (v / 72) * ph;
+
+    [0, 5, 10, 15, 20, 25].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ysL(v), y2: ysL(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 6, y: ysL(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.terra }, v + '%'));
+    });
+    [0, 20, 40, 60].forEach(v => svg.appendChild(svgEl('text', { x: W - mr + 6, y: ysR(v) + 3.5, 'font-size': 10, fill: PAL.steel }, v + '万')));
+
+    rows.forEach(d => {
+      svg.appendChild(svgEl('text', { x: xs(d.year), y: H - 9, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, d.year));
+      if (d.five_yr_transfer_10k) {
+        const bh = mt + ph - ysR(d.five_yr_transfer_10k);
+        const rect = svgEl('rect', { x: xs(d.year) - 16, y: ysR(d.five_yr_transfer_10k), width: 32, height: bh, fill: PAL.ice, rx: 3, style: 'cursor:pointer' });
+        rect.addEventListener('mousemove', e => showTip(e, `<strong>${d.year} 年升学通道</strong><br>五年制转入高职招生：<strong>${d.five_yr_transfer_10k} 万人</strong>` + (d.hve_zsb_rate_pct ? `<br>麦可思高职专升本比例：<strong>${d.hve_zsb_rate_pct}%</strong>` : '')));
+        rect.addEventListener('mouseleave', hideTip);
+        svg.appendChild(rect);
+        svg.appendChild(svgEl('text', { x: xs(d.year), y: mt + ph - bh * 0.45, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.steel, 'font-weight': 700 }, d.five_yr_transfer_10k.toFixed(1) + '万'));
+      }
+    });
+
+    const zsbPts = rows.filter(d => d.hve_zsb_rate_pct);
+    const pD = zsbPts.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs(d.year)} ${ysL(d.hve_zsb_rate_pct)}`).join(' ');
+    svg.appendChild(svgEl('path', { d: pD, fill: 'none', stroke: PAL.terra, 'stroke-width': 2.6 }));
+    zsbPts.forEach(d => {
+      svg.appendChild(svgEl('circle', { cx: xs(d.year), cy: ysL(d.hve_zsb_rate_pct), r: 4, fill: PAL.terra }));
+      svg.appendChild(svgEl('text', { x: xs(d.year), y: ysL(d.hve_zsb_rate_pct) - 8, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.terra, 'font-weight': 700 }, d.hve_zsb_rate_pct + '%'));
+    });
+    box.appendChild(svg);
+  }
+
+  function renderT4Mycos() {
+    const box = document.getElementById('chart-t4-mycos');
+    const rows = D.mycos_majors.slice().sort((a, b) => b.monthly_wage_rmb - a.monthly_wage_rmb);
+    const W = 540, H = 250, ml = 132, mr = 78, mt = 14, mb = 26;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = v => ml + (v - 4000) / 2800 * pw;
+    const rh = ph / rows.length;
+
+    svg.appendChild(svgEl('line', { x1: xs(4683), x2: xs(4683), y1: mt, y2: mt + ph, stroke: PAL.ochre, 'stroke-dasharray': '3,3' }));
+    svg.appendChild(svgEl('line', { x1: xs(6435), x2: xs(6435), y1: mt, y2: mt + ph, stroke: PAL.terra, 'stroke-dasharray': '4,3' }));
+    [4000, 5000, 6000].forEach(v => svg.appendChild(svgEl('text', { x: xs(v), y: H - 7, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, '¥' + v)));
+
+    rows.forEach((d, i) => {
+      const y = mt + i * rh + rh / 2;
+      const isUG = d.category.includes('UG'), isHVE = d.category.includes('HVE');
+      const col = isUG ? PAL.terra : isHVE ? PAL.ochre : d.category.includes('NEV') ? PAL.sage : PAL.steel;
+      svg.appendChild(svgEl('text', { x: ml - 8, y: y + 3.5, 'text-anchor': 'end', 'font-size': 11, fill: PAL.ink, 'font-weight': isUG || isHVE ? 700 : 500 }, d.major_cn));
+      svg.appendChild(svgEl('line', { x1: ml, x2: xs(d.monthly_wage_rmb), y1: y, y2: y, stroke: col, 'stroke-width': 3, opacity: 0.85 }));
+      const pt = svgEl('circle', { cx: xs(d.monthly_wage_rmb), cy: y, r: 4.5, fill: col, style: 'cursor:pointer' });
+      pt.addEventListener('mousemove', e => showTip(e,
+        `<strong>${d.major_cn}</strong>（${d.category}）<br>毕业半年月均收入：<strong>¥${d.monthly_wage_rmb.toLocaleString()}</strong>` +
+        (d.satisfaction_pct ? `<br>就业满意度：<strong>${d.satisfaction_pct}%</strong>` : '') +
+        (d.relevance_pct ? `<br>工作与专业相关度：<strong>${d.relevance_pct}%</strong>` : '')
+      ));
+      pt.addEventListener('mouseleave', hideTip);
+      svg.appendChild(pt);
+      svg.appendChild(svgEl('text', { x: xs(d.monthly_wage_rmb) + 7, y: y + 3.5, 'font-size': 10.2, fill: PAL.ink, 'font-weight': 600 },
+        '¥' + d.monthly_wage_rmb.toLocaleString() + (d.satisfaction_pct ? ` (满${d.satisfaction_pct}%)` : '')
+      ));
+    });
+    box.appendChild(svg);
+  }
+
+  function renderT4Wages() {
+    const box = document.getElementById('chart-t4-wages');
+    const W = 620, H = 265, ml = 46, mr = 142, mt = 16, mb = 30;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = yr => ml + (yr - 2010) / 14 * pw;
+    const ys = v => mt + ph - (v - 15000) / 122000 * ph;
+
+    [20000, 40000, 60000, 80000, 100000, 120000].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 6, y: ys(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.slate }, (v / 10000) + '万'));
+    });
+    [2010, 2014, 2018, 2022, 2024].forEach(yr => svg.appendChild(svgEl('text', { x: xs(yr), y: H - 9, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, yr)));
+
+    const inds = [
+      { k: 'it_software', n: '信息软件 (10.3%)', c: PAL.plum, dy: 0 },
+      { k: 'health_care', n: '卫生社会 (9.3%)', c: PAL.sage, dy: -6 },
+      { k: 'manufacturing', n: '制造业 (9.5% 反超)', c: PAL.terra, dy: 2 },
+      { k: 'all_private', n: '私营均值 (9.0%)', c: PAL.ink, dash: '4,3', dy: 12 },
+      { k: 'transport_log', n: '交运物流 (8.4%)', c: PAL.steel, dy: 23 },
+      { k: 'construction', n: '建筑业 (7.8%)', c: PAL.ochre, dy: 34 },
+      { k: 'education', n: '教育业 (7.6%)', c: PAL.steelLt, dy: 45 }
+    ];
+    inds.forEach(s => {
+      const pD = D.industry_wages.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs(d.year)} ${ys(d[s.k])}`).join(' ');
+      svg.appendChild(svgEl('path', { d: pD, fill: 'none', stroke: s.c, 'stroke-width': s.k === 'manufacturing' ? 2.8 : 2.0, 'stroke-dasharray': s.dash || '' }));
+      const last = D.industry_wages[D.industry_wages.length - 1];
+      const pt = svgEl('circle', { cx: xs(last.year), cy: ys(last[s.k]), r: 3.6, fill: s.c, style: 'cursor:pointer' });
+      pt.addEventListener('mousemove', e => showTip(e, `<strong>${s.n}</strong><br>2010 年：¥${D.industry_wages[0][s.k].toLocaleString()}<br>2024 年：<strong>¥${last[s.k].toLocaleString()} / 年（¥${Math.round(last[s.k]/12).toLocaleString()}/月）</strong>`));
+      pt.addEventListener('mouseleave', hideTip);
+      svg.appendChild(pt);
+      svg.appendChild(svgEl('text', { x: xs(2024) + 7, y: ys(last[s.k]) + 3 + (s.dy || 0) * 0.4, 'font-size': 10.2, fill: s.c, 'font-weight': s.k === 'manufacturing' ? 800 : 600 }, s.n));
+    });
+    box.appendChild(svg);
+  }
+
+  // ---------- 9. TAB 5: Henan Deep-Dive Charts ----------
+  function renderT5HenanTS() {
+    const box = document.getElementById('chart-t5-hnts');
+    const W = 540, H = 245, ml = 46, mr = 24, mt = 18, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = yr => ml + (yr - 2021) / 4 * pw;
+    const ys = v => mt + ph - (v - 20) / 92 * ph;
+
+    [20, 40, 60, 80, 100].forEach(v => {
+      svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: ys(v), y2: ys(v), stroke: PAL.grid }));
+      svg.appendChild(svgEl('text', { x: ml - 6, y: ys(v) + 3.5, 'text-anchor': 'end', 'font-size': 10, fill: PAL.slate }, v + '万'));
+    });
+    D.henan_ts.forEach(d => svg.appendChild(svgEl('text', { x: xs(d.year), y: H - 10, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, d.year)));
+
+    [['gen_hs_adm_10k', PAL.steel, '河南普通高中招生'], ['sve_moe_adm_10k', PAL.henan, '河南教育部口径中职招生']].forEach(([k, c, lbl]) => {
+      const pD = D.henan_ts.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs(d.year)} ${ys(d[k])}`).join(' ');
+      svg.appendChild(svgEl('path', { d: pD, fill: 'none', stroke: c, 'stroke-width': 2.8 }));
+      D.henan_ts.forEach(d => {
+        const pt = svgEl('circle', { cx: xs(d.year), cy: ys(d[k]), r: 4.3, fill: c, style: 'cursor:pointer' });
+        pt.addEventListener('mousemove', e => showTip(e, `<strong>${d.year} 年河南省高中阶段招生</strong><br>普通高中：<strong>${d.gen_hs_adm_10k} 万</strong><br>教育部口径中职：<strong>${d.sve_moe_adm_10k} 万</strong>` + (d.sve_full_adm_10k ? `<br>含技工全口径中职：<strong>${d.sve_full_adm_10k} 万</strong>` : '')));
+        pt.addEventListener('mouseleave', hideTip);
+        svg.appendChild(pt);
+        svg.appendChild(svgEl('text', { x: xs(d.year), y: ys(d[k]) + (k === 'gen_hs_adm_10k' ? -9 : 16), 'text-anchor': 'middle', 'font-size': 10.5, fill: c, 'font-weight': 700 }, d[k].toFixed(1) + '万'));
+      });
+    });
+    // 2024 Full SVE triangle
+    const d24 = D.henan_ts.find(d => d.year === 2024);
+    if (d24 && d24.sve_full_adm_10k) {
+      const cx = xs(2024), cy = ys(d24.sve_full_adm_10k);
+      svg.appendChild(svgEl('polygon', { points: `${cx},${cy-6} ${cx-6},${cy+5} ${cx+6},${cy+5}`, fill: PAL.ochre }));
+      svg.appendChild(svgEl('text', { x: cx - 10, y: cy - 8, 'text-anchor': 'end', 'font-size': 10.5, fill: '#94631C', 'font-weight': 700 }, '2024含技工全口径: 46.7万'));
+    }
+    box.appendChild(svg);
+  }
+
+  function renderT5ZsbFund() {
+    const box = document.getElementById('chart-t5-zsb-fund');
+    const W = 540, H = 245;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    // Left half: ZSB 2023-2025 stacked bars
+    const lx0 = 38, lw = 215, mt = 24, ph = 182;
+    svg.appendChild(svgEl('text', { x: lx0 + lw / 2, y: 14, 'text-anchor': 'middle', 'font-size': 11, fill: PAL.ink, 'font-weight': 700 }, '河南专升本计划(万人)：公办萎缩 vs 民办扩张'));
+    const ysL = v => mt + ph - (v / 10.5) * ph;
+    D.henan_zsb.forEach((d, i) => {
+      const cx = lx0 + 36 + i * 72;
+      const hPub = (d.public_plan_10k / 10.5) * ph;
+      const hPri = (d.private_plan_10k / 10.5) * ph;
+      svg.appendChild(svgEl('rect', { x: cx - 22, y: mt + ph - hPub, width: 44, height: hPub, fill: PAL.steel }));
+      svg.appendChild(svgEl('rect', { x: cx - 22, y: mt + ph - hPub - hPri, width: 44, height: hPri, fill: PAL.terra }));
+      svg.appendChild(svgEl('text', { x: cx, y: mt + ph - hPub / 2 + 4, 'text-anchor': 'middle', 'font-size': 10, fill: '#fff', 'font-weight': 700 }, d.public_plan_10k + '万'));
+      svg.appendChild(svgEl('text', { x: cx, y: mt + ph - hPub - hPri / 2 + 4, 'text-anchor': 'middle', 'font-size': 10, fill: '#fff', 'font-weight': 700 }, d.private_plan_10k + '万'));
+      svg.appendChild(svgEl('text', { x: cx, y: mt + ph - hPub - hPri - 5, 'text-anchor': 'middle', 'font-size': 9.8, fill: PAL.henan, 'font-weight': 700 }, '公办率' + d.public_rate_pct + '%'));
+      svg.appendChild(svgEl('text', { x: cx, y: mt + ph + 15, 'text-anchor': 'middle', 'font-size': 10.5, fill: PAL.slate }, d.year));
+    });
+
+    // Right half: 2023 Per-student Public Budget Henan vs National
+    const rx0 = 298, rw = 225;
+    svg.appendChild(svgEl('text', { x: rx0 + rw / 2, y: 14, 'text-anchor': 'middle', 'font-size': 11, fill: PAL.ink, 'font-weight': 700 }, '2023 生均一般公共预算对比(元/生)'));
+    const fRows = [
+      { l: '中职·河南', v: 9891, c: PAL.henan },
+      { l: '普高·河南', v: 12124, c: PAL.ochre },
+      { l: '中职·全国', v: 17869, c: PAL.steelLt },
+      { l: '普高·全国', v: 19461, c: PAL.steel }
+    ];
+    const rh = ph / fRows.length;
+    fRows.forEach((r, i) => {
+      const y = mt + i * rh + 9, bw = (r.v / 22000) * (rw - 68);
+      svg.appendChild(svgEl('text', { x: rx0 + 54, y: y + 14, 'text-anchor': 'end', 'font-size': 10.5, fill: PAL.ink, 'font-weight': 600 }, r.l));
+      svg.appendChild(svgEl('rect', { x: rx0 + 60, y, width: bw, height: 22, fill: r.c, rx: 3 }));
+      svg.appendChild(svgEl('text', { x: rx0 + 64 + bw, y: y + 15, 'font-size': 10.5, fill: r.c, 'font-weight': 700 }, r.v.toLocaleString()));
+    });
+    box.appendChild(svg);
+  }
+
+  function renderT5Zscore() {
+    const box = document.getElementById('chart-t5-zscore');
+    const rows = D.henan_profile.slice().sort((a, b) => b.z_score - a.z_score);
+    const W = 560, H = 370, ml = 180, mr = 46, mt = 14, mb = 28;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = z => ml + (z + 1.65) / 4.45 * pw;
+    const rh = ph / rows.length;
+
+    svg.appendChild(svgEl('line', { x1: xs(0), x2: xs(0), y1: mt, y2: mt + ph, stroke: PAL.ink, 'stroke-width': 1.2 }));
+    [-1.5, -0.5, 0, 0.5, 1.5, 2.5].forEach(z => svg.appendChild(svgEl('text', { x: xs(z), y: H - 8, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, z > 0 ? '+' + z : z)));
+
+    rows.forEach((d, i) => {
+      const y = mt + i * rh + rh / 2;
+      const col = d.z_score >= 0 ? PAL.steel : PAL.henan;
+      svg.appendChild(svgEl('text', { x: ml - 8, y: y + 3.5, 'text-anchor': 'end', 'font-size': 10.8, fill: PAL.ink, 'font-weight': 600 }, `${d.label_cn} [#${d.rank_desc_of_31}]`));
+      svg.appendChild(svgEl('line', { x1: xs(0), x2: xs(d.z_score), y1: y, y2: y, stroke: col, 'stroke-width': 3.2 }));
+      const pt = svgEl('circle', { cx: xs(d.z_score), cy: y, r: 4.5, fill: col, style: 'cursor:pointer' });
+      pt.addEventListener('mousemove', e => showTip(e,
+        `<strong>${d.label_cn}</strong><br>河南实测：<strong>${d.henan}</strong>（全国第 <strong>#${d.rank_desc_of_31}/31</strong>）<br>31 省均值：${d.national_mean} ｜ 中部均值：${d.central_mean}<br>苏粤鲁均值：${d.east_top3_mean}<br>Z-score：<strong>${d.z_score > 0 ? '+' : ''}${d.z_score}</strong>`
+      ));
+      pt.addEventListener('mouseleave', hideTip);
+      svg.appendChild(pt);
+      svg.appendChild(svgEl('text', { x: xs(d.z_score) + (d.z_score >= 0 ? 7 : -7), y: y + 3.5, 'text-anchor': d.z_score >= 0 ? 'start' : 'end', 'font-size': 10, fill: col, 'font-weight': 700 }, (d.z_score >= 0 ? '+' : '') + d.z_score.toFixed(2)));
+    });
+    box.appendChild(svg);
+  }
+
+  function renderT5Primary() {
+    const box = document.getElementById('chart-t5-primary');
+    const rows = D.provinces.slice().sort((a, b) => b.pri_chg_21_24_pct - a.pri_chg_21_24_pct);
+    const W = 540, H = 370, ml = 58, mr = 28, mt = 10, mb = 28;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = v => ml + (v + 16.5) / 31 * pw;
+    const rh = ph / rows.length;
+    svg.appendChild(svgEl('line', { x1: xs(0), x2: xs(0), y1: mt, y2: mt + ph, stroke: PAL.ink, 'stroke-width': 1 }));
+    [-15, -10, -5, 0, 5, 10].forEach(v => svg.appendChild(svgEl('text', { x: xs(v), y: H - 8, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, v + '%')));
+
+    rows.forEach((p, i) => {
+      const y = mt + i * rh;
+      const isHn = p.prov === '河南';
+      const col = isHn ? PAL.henan : p.pri_chg_21_24_pct >= 0 ? PAL.sage : '#B8CDE0';
+      const x1 = Math.min(xs(0), xs(p.pri_chg_21_24_pct));
+      const bw = Math.abs(xs(p.pri_chg_21_24_pct) - xs(0));
+      svg.appendChild(svgEl('text', { x: ml - 5, y: y + rh * 0.78, 'text-anchor': 'end', 'font-size': isHn ? 10.5 : 9.2, fill: isHn ? PAL.henan : PAL.ink, 'font-weight': isHn ? 800 : 500 }, p.prov));
+      const rect = svgEl('rect', { x: x1, y: y + 1.5, width: Math.max(1.5, bw), height: rh - 3, fill: col, rx: 1.5, style: 'cursor:pointer' });
+      rect.addEventListener('mousemove', e => showTip(e, `<strong>${p.prov} 小学在校生变化（2021→2024）</strong><br>2021 年：${p.pri_enr_2021_10k} 万 → 2024 年：${p.pri_enr_2024_10k} 万<br>变化率：<strong>${p.pri_chg_21_24_pct > 0 ? '+' : ''}${p.pri_chg_21_24_pct}%</strong>（排名 #${p.pri_rank}/31）`));
+      rect.addEventListener('mouseleave', hideTip);
+      svg.appendChild(rect);
+    });
+    box.appendChild(svg);
+  }
+
+  // ---------- 10. TAB 6: Driver Forest Plot, VarPart, Archetypes, Table & Gallery ----------
+  let activeMod = 'HVE_Share_2024';
+  const TERM_CN = {
+    z_nonurb: '镇乡初中生源占比 (+1 SD)', z_fisc: '地方财政自给率 (+1 SD)',
+    z_pop: '常住人口对数 (+1 SD)', z_rd: '工业 R&D 强度 (+1 SD)',
+    z_edushr: '财政教育支出占比 (+1 SD)', z_sec: '第二产业 GDP 占比 (+1 SD)'
+  };
+
+  function renderT6Forest() {
+    const box = document.getElementById('chart-t6-forest');
+    box.innerHTML = '';
+    const rows = D.cs_coef.filter(d => d.model === activeMod);
+    const diag = D.cs_diag.find(d => d.model === activeMod);
+    const allV = rows.flatMap(d => [d['conf.low'], d['conf.high'], d.boot_ci_low, d.boot_ci_high, 0]);
+    const minV = Math.min(...allV) * 1.12, maxV = Math.max(...allV) * 1.12;
+
+    const W = 580, H = 225, ml = 165, mr = 46, mt = 14, mb = 28;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const xs = v => ml + (v - minV) / (maxV - minV || 1) * pw;
+    const rh = ph / rows.length;
+
+    svg.appendChild(svgEl('line', { x1: xs(0), x2: xs(0), y1: mt, y2: mt + ph, stroke: PAL.slate, 'stroke-dasharray': '4,3', 'stroke-width': 1.2 }));
+    svg.appendChild(svgEl('text', { x: xs(0), y: H - 8, 'text-anchor': 'middle', 'font-size': 10, fill: PAL.slate }, '0 (无效应)'));
+
+    rows.forEach((d, i) => {
+      const y = mt + i * rh + rh / 2;
+      const pval = d['p.value'];
+      const col = pval < 0.05 ? PAL.terra : pval < 0.10 ? PAL.ochre : PAL.steelLt;
+      svg.appendChild(svgEl('text', { x: ml - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11.2, fill: PAL.ink, 'font-weight': pval < 0.05 ? 700 : 500 }, TERM_CN[d.term] || d.term));
+      svg.appendChild(svgEl('line', { x1: xs(d.boot_ci_low), x2: xs(d.boot_ci_high), y1: y, y2: y, stroke: col, 'stroke-width': 1.6, opacity: 0.55 }));
+      svg.appendChild(svgEl('line', { x1: xs(d['conf.low']), x2: xs(d['conf.high']), y1: y, y2: y, stroke: col, 'stroke-width': 4.0 }));
+      const pt = svgEl('circle', { cx: xs(d.estimate), cy: y, r: 5, fill: col, style: 'cursor:pointer' });
+      pt.addEventListener('mousemove', e => showTip(e,
+        `<strong>${TERM_CN[d.term]}</strong><br>标准化系数 β：<strong>${d.estimate.toFixed(3)}</strong> (P = ${pval.toFixed(4)})<br>OLS 95% CI：[${d['conf.low'].toFixed(2)}, ${d['conf.high'].toFixed(2)}]<br>1000×Boot CI：[${d.boot_ci_low.toFixed(2)}, ${d.boot_ci_high.toFixed(2)}]<br>31省 LOSO 符号稳定率：<strong>${d.same_sign_rate.toFixed(1)}%</strong>`
+      ));
+      pt.addEventListener('mouseleave', hideTip);
+      svg.appendChild(pt);
+      svg.appendChild(svgEl('text', { x: W - mr + 4, y: y + 4, 'font-size': 10, fill: col, 'font-weight': 700 }, pval < 0.05 ? 'P<0.05*' : pval < 0.10 ? 'P<0.10' : 'NS'));
+    });
+    box.appendChild(svg);
+
+    document.getElementById('model-diag-bar').innerHTML =
+      `<strong>模型完备诊断（n = 31 省）</strong>：<em>R</em><sup>2</sup> = <strong>${diag.R2.toFixed(3)}</strong> ｜ Adj. <em>R</em><sup>2</sup> = <strong>${diag.adj_R2.toFixed(3)}</strong> ｜ 模型 <em>P</em> = ${diag.model_p < 0.0001 ? '<0.0001' : diag.model_p.toFixed(4)} ｜ 最大 VIF = <strong>${diag.max_VIF.toFixed(2)}</strong>（无共线性） ｜ 残差 Moran's <em>I</em> = ${diag.resid_moran_I.toFixed(3)}（<em>P</em> = ${diag.resid_moran_p.toFixed(3)}，空间自相关已完全吸收） ｜ Shapiro 正态检验 <em>P</em> = ${diag.shapiro_p.toFixed(3)}。`;
+  }
+
+  document.querySelectorAll('#model-switcher .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#model-switcher .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeMod = btn.dataset.mod;
+      renderT6Forest();
+    });
+  });
+
+  function renderT6Varpart() {
+    const box = document.getElementById('chart-t6-varpart');
+    const items = [
+      { l: '人口与城乡支柱 (总边际, P=0.012*)', v: 13.55, c: PAL.steel },
+      { l: '财政与治理支柱 (总边际, P=0.070)', v: 9.39, c: PAL.steel },
+      { l: '产业与研发支柱 (总边际, P=0.157)', v: 4.44, c: PAL.steelLt },
+      { l: '三支柱共同解释份额 [g]', v: 7.41, c: PAL.sage },
+      { l: '人口城乡纯效应 [b]', v: 3.96, c: PAL.sage },
+      { l: '财政治理纯效应 [c]', v: 2.01, c: PAL.sage }
+    ];
+    const W = 440, H = 175, ml = 186, mr = 42, mt = 8, mb = 16;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const rh = ph / items.length;
+    items.forEach((d, i) => {
+      const y = mt + i * rh + rh / 2;
+      const xEnd = ml + (d.v / 16) * pw;
+      svg.appendChild(svgEl('text', { x: ml - 7, y: y + 3.5, 'text-anchor': 'end', 'font-size': 10.5, fill: PAL.ink, 'font-weight': i === 0 ? 700 : 500 }, d.l));
+      svg.appendChild(svgEl('line', { x1: ml, x2: xEnd, y1: y, y2: y, stroke: d.c, 'stroke-width': 3.5 }));
+      svg.appendChild(svgEl('circle', { cx: xEnd, cy: y, r: 4.5, fill: d.c }));
+      svg.appendChild(svgEl('text', { x: xEnd + 7, y: y + 3.5, 'font-size': 10.5, fill: d.c, 'font-weight': 700 }, d.v.toFixed(1) + '%'));
+    });
+    box.appendChild(svg);
+  }
+
+  // Archetypes summary table
+  const archPresc = {
+    'Type I': '产教前沿标准输出 + 公办职本扩优',
+    'Type II': '补足生均经费 + 扩容职本 + 薪酬锚定留才',
+    'Type III': '提前撤并小散弱 + 转向在职成人再培训',
+    'Type IV': '中央专项拨款 + 紧急补足中职双师编额'
+  };
+  document.getElementById('arch-table-body').innerHTML = D.archetypes.map(a =>
+    `<tr>
+      <td><strong style="color:${ARCH_COL[a.archetype_code]};">${a.archetype_cn}</strong><div style="font-size:11px;color:var(--muted);white-space:normal;">${a.provs}</div></td>
+      <td class="num">${a.n_prov}</td>
+      <td class="num">${a.mean_ccd.toFixed(3)}</td>
+      <td class="num">¥${a.mean_mfg_wage.toLocaleString()}</td>
+      <td style="white-space:normal;font-size:12.2px;">${archPresc[a.archetype_code]}</td>
+    </tr>`
+  ).join('');
+
+  // Sortable & filterable 31-province table + CSV export
+  let sortKey = 'ccd_D', sortAsc = false;
+  function getFilteredProvs() {
+    const q = document.getElementById('tbl-search').value.trim().toLowerCase();
+    const reg = document.getElementById('tbl-region').value;
+    return D.provinces.filter(p => {
+      if (reg !== 'ALL' && p.region !== reg) return false;
+      if (q && !(p.prov.includes(q) || p.prov_en.toLowerCase().includes(q) || p.archetype_cn.includes(q))) return false;
+      return true;
+    }).sort((a, b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (typeof av === 'string') return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortAsc ? av - bv : bv - av;
+    });
+  }
+  function renderProvTable() {
+    const rows = getFilteredProvs();
+    document.getElementById('prov-table-body').innerHTML = rows.map(p =>
+      `<tr class="${p.prov === '河南' ? 'row-henan' : ''}">
+        <td><strong>${p.prov}</strong></td>
+        <td>${p.region_cn}</td>
+        <td><span class="badge" style="background:${ARCH_COL[p.archetype_code]}1A;color:${ARCH_COL[p.archetype_code]};">${p.archetype_code}</span></td>
+        <td class="num">${p.ccd_D.toFixed(3)}</td>
+        <td class="num">${p.hve_enr_10k.toFixed(1)}</td>
+        <td class="num">${p.hve_share_adm.toFixed(1)}%</td>
+        <td class="num">${p.sve_share_adm.toFixed(1)}%</td>
+        <td class="num">${p.str_sve_2024.toFixed(1)}</td>
+        <td class="num">${p.he_senior_pct.toFixed(2)}%</td>
+        <td class="num">¥${p.wage_priv_mfg_mo.toLocaleString()}</td>
+        <td class="num">${p.edu_tuition_share_pct.toFixed(1)}%</td>
+        <td class="num">${p.pri_chg_21_24_pct > 0 ? '+' : ''}${p.pri_chg_21_24_pct.toFixed(1)}%</td>
+      </tr>`
+    ).join('');
+  }
+  document.querySelectorAll('#prov-full-table th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.key;
+      if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = false; }
+      renderProvTable();
+    });
+  });
+  document.getElementById('tbl-search').addEventListener('input', renderProvTable);
+  document.getElementById('tbl-region').addEventListener('change', renderProvTable);
+  document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const rows = getFilteredProvs();
+    const cols = ['prov','prov_en','region_cn','archetype_code','ccd_D','ccd_rank','hve_enr_10k','hve_share_adm','sve_share_adm','str_sve_2024','he_senior_pct','wage_priv_mfg_mo','edu_tuition_share_pct','pri_chg_21_24_pct'];
+    const csv = '\uFEFF' + cols.join(',') + '\n' + rows.map(r => cols.map(c => r[c]).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'china_vet_31provinces_v2.csv';
+    a.click();
+  });
+
+  // Gallery & Lightbox
+  let lbIdx = 0;
+  document.getElementById('fig-gallery').innerHTML = D.figures.map((f, i) =>
+    `<div class="fig-card" onclick="openLightbox(${i})">
+      <img class="fig-thumb" src="${f.file}" alt="${f.title_cn}" loading="lazy">
+      <div class="fig-meta">
+        <div class="ftag">${f.id} · ${f.tag}</div>
+        <div class="ftitle">${f.title_cn}</div>
+      </div>
+    </div>`
+  ).join('');
+
+  window.openLightbox = function(idx) {
+    lbIdx = (idx + D.figures.length) % D.figures.length;
+    const f = D.figures[lbIdx];
+    document.getElementById('lb-img').src = f.file;
+    document.getElementById('lb-caption').textContent = `${f.id}｜${f.title_cn}`;
+    document.getElementById('lightbox').classList.add('open');
+  };
+  window.openLightboxById = function(id) {
+    const idx = D.figures.findIndex(f => f.id === id);
+    if (idx >= 0) window.openLightbox(idx);
+  };
+  window.stepLightbox = function(d) { window.openLightbox(lbIdx + d); };
+  window.closeLightbox = function() { document.getElementById('lightbox').classList.remove('open'); };
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') window.closeLightbox();
+    if (e.key === 'ArrowRight') window.stepLightbox(1);
+    if (e.key === 'ArrowLeft') window.stepLightbox(-1);
+  });
+
+  // Initial render of all interactive visualizations
+  renderT2History();
+  renderT2Sim();
+  renderT2Funding();
+  renderProvMatrix();
+  renderProvInspector();
+  renderT3Theil();
+  renderT4Tiers();
+  renderT4CCD();
+  renderT4Prog();
+  renderT4Mycos();
+  renderT4Wages();
+  renderT5HenanTS();
+  renderT5ZsbFund();
+  renderT5Zscore();
+  renderT5Primary();
+  renderT6Forest();
+  renderT6Varpart();
+  renderProvTable();
+})();
+</script>
+</body>
+</html>

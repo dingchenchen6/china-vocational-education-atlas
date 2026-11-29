@@ -1,0 +1,23 @@
+Davies test for a change in slope (中职含技工招生份额, 2012–2025):
+
+	Davies' test for a change in the slope
+
+data:  formula = share_sv_incl ~ year ,   method = lm 
+model = gaussian , link = identity  
+segmented variable = year
+'best' at = 2022.8, n.points = 10, p-value = 0.002853
+alternative hypothesis: two.sided
+
+
+Breakpoints (95% CI):
+             Est. CI(95%).low CI(95%).up
+psi1.year 2014.61     2013.54    2015.68
+psi2.year 2021.78     2021.23    2022.33
+
+Segment slopes (份额/年):
+             Est.    St.Err.  t value  CI(95%).l   CI(95%).u
+slope1 -0.0170650 0.00351660  -4.8527 -0.0251750 -0.00895580
+slope2 -0.0012853 0.00093986  -1.3675 -0.0034526  0.00088203
+slope3 -0.0267250 0.00222410 -12.0160 -0.0318540 -0.02159600
+
+Adj R2: 0.9810545 
