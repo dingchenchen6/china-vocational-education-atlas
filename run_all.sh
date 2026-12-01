@@ -14,6 +14,7 @@ Rscript R/06_typology.R
 Rscript R/08_quality_outcomes.R
 Rscript R/09_henan.R
 Rscript R/10_robustness.R
+Rscript R/13_journal_figures_jyyj.R
 Rscript R/07_export_geo_svg.R
 python3 scripts/09_export_web_data.py
 python3 scripts/10_build_web.py
